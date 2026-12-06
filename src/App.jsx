@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import raifaoraMonogram from './assets/raifaora-monogram.svg';
 import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Truck, ShieldCheck, Headphones, Mail, ChevronDown } from 'lucide-react';
 
 const categories = [
@@ -29,7 +30,7 @@ function App() {
     <div className="announcement">A LITTLE JOY, DELIVERED TO YOUR DOOR <span>✦</span> ঢাকাসহ সারা দেশে ডেলিভারি</div>
     <header className="header">
       <button className="icon-btn mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X/> : <Menu/>}</button>
-      <a className="brand" href="#"><img className="brand-monogram" src="/src/assets/raifaora-monogram.svg" alt="RAIFAORA logo"/><span className="brand-name">RAIFAORA<small>SMART SHOPPING. BETTER LIVING.</small></span></a>
+      <a className="brand" href="#"><img className="brand-monogram" src={raifaoraMonogram} alt="RAIFAORA logo"/><span className="brand-name">RAIFAORA<small>SMART SHOPPING. BETTER LIVING.</small></span></a>
       <nav className={menuOpen ? 'nav open' : 'nav'}>
         <a href="#shop" onClick={() => setMenuOpen(false)}>Shop <ChevronDown size={13}/></a><a href="#categories" onClick={() => setMenuOpen(false)}>Categories</a><a href="#story" onClick={() => setMenuOpen(false)}>Our Story</a><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
       </nav>
