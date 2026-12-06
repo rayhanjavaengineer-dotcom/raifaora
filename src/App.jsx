@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Star, Truck, ShieldCheck, Headphones, Instagram, Facebook, Mail, ChevronDown } from 'lucide-react';
+import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Star, Truck, ShieldCheck, Headphones, Instagram, Mail, ChevronDown } from 'lucide-react';
 
 const categories = [
   { name: 'Home & Living', bn: 'ঘর সাজানোর অনুষঙ্গ', image: 'photo-1600210492486-724fe5c67fb0' },
@@ -10,7 +10,7 @@ const products = [
   { name: 'Minimal Ceramic Table Set', category: 'Home & Living', price: 1890, old: 2290, image: 'photo-1603199506016-b9a594b593c0', tag: 'BESTSELLER' },
   { name: 'Modern Kitchen Organizer', category: 'Kitchen Essentials', price: 790, old: 990, image: 'photo-1556911220-bff31c812dba', tag: 'JUST IN' },
   { name: 'Everyday Carry Tote', category: 'Everyday Lifestyle', price: 650, old: null, image: 'photo-1590874103328-eac38a683ce7', tag: '' },
-  { name: 'Soft Touch Home Lamp', category: 'Home & Living', price: 1450, old: 1690, image: 'photo-150 свет', tag: 'POPULAR' },
+  { name: 'Soft Touch Home Lamp', category: 'Home & Living', price: 1450, old: 1690, image: 'photo-1507473885765-e6ed057f782c', tag: 'POPULAR' },
 ];
 const photo = (id, w=900) => id.includes(' ') ? 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w='+w+'&q=85' : 'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w='+w+'&q=85';
 const money = n => '৳' + n.toLocaleString('en-BD');
@@ -50,7 +50,7 @@ function App() {
       <section className="quote"><span>✦</span><h2>“A beautiful life is built<br/>from the little things.”</h2><p>THE RAIFAORA POINT OF VIEW</p></section>
       <section className="newsletter" id="contact"><div><span className="eyebrow light">A NOTE FROM US</span><h2>Good things, <em>in your inbox.</em></h2><p>New finds, thoughtful ideas and little moments of inspiration.</p></div><form onSubmit={e=>{e.preventDefault();setSubscribed(true)}}><div className="email-field"><Mail size={18}/><input type="email" placeholder="Your email address" required/><button aria-label="Subscribe"><ArrowRight/></button></div><small>{subscribed ? 'Thank you — you’re on the list!' : 'By subscribing, you agree to receive occasional updates from RAIFAORA.'}</small></form></section>
     </main>
-    <footer><div className="footer-top"><div className="footer-brand"><a className="brand footer-logo" href="#"><span className="brand-mark">R<span>.</span></span><span className="brand-name">RAIFAORA<small>SMART SHOPPING. BETTER LIVING.</small></span></a><p>Thoughtful essentials for a better everyday.</p><div className="social"><a href="#contact" aria-label="Instagram"><Instagram/></a><a href="#contact" aria-label="Facebook"><Facebook/></a></div></div><div><h4>EXPLORE</h4><a href="#shop">Shop all</a><a href="#categories">Categories</a><a href="#story">Our story</a></div><div><h4>HELP</h4><a href="#contact">Contact us</a><a href="#contact">Delivery information</a><a href="#contact">Returns & exchange</a></div><div><h4>GET IN TOUCH</h4><p>We’d love to hear from you.</p><a href="mailto:hello@raifaora.com">hello@raifaora.com</a><p>Bangladesh</p></div></div><div className="footer-bottom"><span>© 2026 RAIFAORA. ALL RIGHTS RESERVED.</span><span>MADE WITH CARE IN BANGLADESH ✦</span></div></footer>
+    <footer><div className="footer-top"><div className="footer-brand"><a className="brand footer-logo" href="#"><span className="brand-mark">R<span>.</span></span><span className="brand-name">RAIFAORA<small>SMART SHOPPING. BETTER LIVING.</small></span></a><p>Thoughtful essentials for a better everyday.</p><div className="social"><a href="#contact" aria-label="Instagram"><Instagram/></a><a href="#contact" aria-label="Facebook" className="facebook-mark">f</a></div></div><div><h4>EXPLORE</h4><a href="#shop">Shop all</a><a href="#categories">Categories</a><a href="#story">Our story</a></div><div><h4>HELP</h4><a href="#contact">Contact us</a><a href="#contact">Delivery information</a><a href="#contact">Returns & exchange</a></div><div><h4>GET IN TOUCH</h4><p>We’d love to hear from you.</p><a href="mailto:hello@raifaora.com">hello@raifaora.com</a><p>Bangladesh</p></div></div><div className="footer-bottom"><span>© 2026 RAIFAORA. ALL RIGHTS RESERVED.</span><span>MADE WITH CARE IN BANGLADESH ✦</span></div></footer>
   </div>;
 }
 export default App;
