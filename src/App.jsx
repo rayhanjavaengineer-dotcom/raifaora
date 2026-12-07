@@ -18,6 +18,11 @@ const products = [
   { id:'RAI-007', name:'Daily Essentials Pouch', category:'Everyday Lifestyle', price:490, old:null, image:'photo-151 handbag', tag:'', description:'A compact pouch to keep small everyday essentials together.', stock:25 },
   { id:'RAI-008', name:'Modern Serving Tray', category:'Kitchen Essentials', price:990, old:1190, image:'photo-1610701596007-11502861dcfa', tag:'', description:'A minimal serving tray for thoughtful hosting and everyday use.', stock:8 },
 ];
+const heroSlides = [
+  { image: 'photo-1556911220-bff31c812dba', alt: 'Real-life kitchen organisation and home essentials' },
+  { image: 'photo-1590874103328-eac38a683ce7', alt: 'Everyday lifestyle tote product photography' },
+  { image: 'photo-1507473885765-e6ed057f782c', alt: 'Warm home lighting product photography' },
+];
 const photo = (id,w=900) => id && id.startsWith('photo-') && !id.includes(' ') ? 'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w='+w+'&q=85' : 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w='+w+'&q=85';
 const money = n => '৳'+Number(n||0).toLocaleString('en-BD');
 const readCart = () => { try { return JSON.parse(localStorage.getItem('raifaora-cart')||'[]'); } catch { return []; } };
@@ -29,7 +34,13 @@ function App() {
   const [payment,setPayment]=useState('cod'), [notice,setNotice]=useState(''), [submitting,setSubmitting]=useState(false);
   const [form,setForm]=useState({name:'',phone:'',district:'',area:'',address:'',note:'',senderPhone:'',transactionId:''});
   const [orderResult,setOrderResult]=useState(null);
+  const [heroIndex,setHeroIndex]=useState(0);
   useEffect(()=>{localStorage.setItem('raifaora-cart',JSON.stringify(cart));},[cart]);
+  useEffect(()=>{
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const timer=setInterval(()=>setHeroIndex(index=>(index+1)%heroSlides.length),2000);
+    return ()=>clearInterval(timer);
+  },[]);
   const filtered=useMemo(()=>{
     let list=products.filter(p=>(category==='All products'||p.category===category)&& (p.name+' '+p.category).toLowerCase().includes(query.toLowerCase()));
     if(sort==='price-low') list=[...list].sort((a,b)=>a.price-b.price);
@@ -69,7 +80,7 @@ function App() {
     </header>
     {searchOpen&&<div className="searchbar"><Search size={18}/><input autoFocus placeholder="Search products..." value={query} onChange={e=>setQuery(e.target.value)}/><button onClick={()=>{setSearchOpen(false);setQuery('')}}><X size={18}/></button></div>}
     <main>
-      <section className="hero"><img className="hero-img" src={photo('photo-1600210492486-724fe5c67fb0',1800)} alt="Warm modern living room"/><div className="hero-shade"></div><div className="hero-content"><span className="eyebrow light">{bn?'প্রতিদিনের জীবনকে সুন্দর করে তোলার আয়োজন':'THE ART OF EVERYDAY LIVING'}</span><h1>{bn?<>জীবন হোক আরও<br/><em>সুন্দর ও স্বাচ্ছন্দ্যময়।</em></>:<>Make room for<br/><em>better living.</em></>}</h1><p>Thoughtful finds for your home, kitchen and the little moments that make life beautiful.</p><div className="hero-buttons"><a className="btn gold" href="#shop">EXPLORE COLLECTION <ArrowUpRight size={16}/></a><a className="text-link light-link" href="#story">Discover our story <ArrowRight size={15}/></a></div></div><div className="hero-note"><span>01 / 03</span><span className="note-line"></span><span>CURATED FOR YOU</span></div></section>
+      <section className="hero"><div className="hero-visual" aria-hidden="true">{heroSlides.map((slide,index)=><img key={slide.image} className={index===heroIndex?'hero-img active':'hero-img'} src={photo(slide.image,1800)} alt=""/>)}</div><div className="hero-shade"></div><div className="hero-content"><span className="eyebrow light">{bn?'প্রতিদিনের জীবনকে সুন্দর করে তোলার আয়োজন':'THE ART OF EVERYDAY LIVING'}</span><h1>{bn?<>জীবন হোক আরও<br/><em>সুন্দর ও স্বাচ্ছন্দ্যময়।</em></>:<>Make room for<br/><em>better living.</em></>}</h1><p>Thoughtful finds for your home, kitchen and the little moments that make life beautiful.</p><div className="hero-buttons"><a className="btn gold" href="#shop">EXPLORE COLLECTION <ArrowUpRight size={16}/></a><a className="text-link light-link" href="#story">Discover our story <ArrowRight size={15}/></a></div></div><div className="hero-note"><span>{String(heroIndex+1).padStart(2,'0')} / {String(heroSlides.length).padStart(2,'0')}</span><span className="note-line"></span><span>CURATED FOR YOU</span></div></section>
       <section className="promise"><div><Truck/><span><b>Nationwide Delivery</b><small>Across Bangladesh</small></span></div><div><ShieldCheck/><span><b>Secure Order Details</b><small>Customer-first service</small></span></div><div><Heart/><span><b>Made for Living</b><small>Everyday essentials</small></span></div><div><Headphones/><span><b>Here to Help</b><small>Friendly support</small></span></div></section>
       <section className="section categories" id="categories"><div className="section-head"><div><span className="eyebrow">FIND YOUR FAVOURITE</span><h2>{bn?<>পছন্দের <em>ক্যাটাগরি</em></>:<>Shop by <em>category</em></>}</h2><p>Small details. A more beautiful everyday.</p></div><a className="text-link" href="#shop">VIEW ALL PRODUCTS <ArrowUpRight size={15}/></a></div><div className="category-grid">{categories.slice(1).map((c,i)=><a className="category-card" href="#shop" key={c.name} onClick={()=>setCategory(c.name)}><img src={photo(c.image,900)} alt={c.name}/><div className="category-overlay"><span>0{i+1} / COLLECTION</span><h3>{c.name}</h3><p>{c.bn}</p><b>EXPLORE <ArrowUpRight size={15}/></b></div></a>)}</div></section>
       <section className="section products" id="shop"><div className="section-head"><div><span className="eyebrow">THE RAIFAORA COLLECTION</span><h2>{bn?<>বেছে নেওয়া <em>প্রয়োজনীয় পণ্য।</em></>:<>Picked with <em>purpose.</em></>}</h2><p>Thoughtful essentials for a better everyday.</p></div><span className="product-count">{filtered.length} PRODUCTS</span></div>
