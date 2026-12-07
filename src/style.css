@@ -72,3 +72,10 @@ button:disabled{cursor:not-allowed;opacity:1}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Bengali language typography */
+.lang-bn{font-family:'Hind Siliguri','DM Sans',sans-serif}
+.lang-bn h1,.lang-bn h2,.lang-bn h3,.lang-bn .eyebrow,.lang-bn .btn,.lang-bn .nav a{font-family:'Hind Siliguri','DM Sans',sans-serif}
+.lang-bn .hero h1,.lang-bn .section h2,.lang-bn .story h2,.lang-bn .newsletter h2{font-weight:600;line-height:1.25}
+.lang-bn .hero-content p,.lang-bn .story-copy p{font-family:'Hind Siliguri','DM Sans',sans-serif;font-size:16px}
