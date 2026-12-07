@@ -47,3 +47,28 @@ img{max-width:100%}
   .hero h1{font-size:41px}
   .hero-buttons{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Phase 1: premium-modern launch polish */
+:root{color-scheme:light}
+::selection{background:#d4af37;color:#0b3d2e}
+button:disabled{cursor:not-allowed;opacity:1}
+.quick-add:disabled{transform:none;background:#0b3d2e;color:#f8f6ee;letter-spacing:1.5px}
+.product-info{align-items:flex-start}
+.price{color:#92752f;font-size:10px;letter-spacing:.7px;text-transform:uppercase;font-weight:700}
+.contact-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.contact-actions .btn{min-height:48px}
+.footer-top>div:not(:first-child)>a[href^="tel:"],.footer-top>div:not(:first-child)>a[href^="https://wa.me/"]{color:#0b3d2e;font-weight:600}
+.footer-logo .brand-monogram{width:48px;height:48px}
+.category-card,.product-card{border-radius:2px}
+.category-card:focus-visible,.product-card:focus-within{outline:2px solid #d4af37;outline-offset:4px}
+@media(max-width:640px){
+ .contact-actions{align-items:flex-start;flex-direction:column;gap:12px}
+ .newsletter{gap:22px}
+ .newsletter p{line-height:1.8}
+ .footer-logo .brand-monogram{width:42px;height:42px}
+ .product-info{min-height:88px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
