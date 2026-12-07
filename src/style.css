@@ -163,3 +163,10 @@ button:disabled{cursor:not-allowed;opacity:1}
  .checkout-total{gap:12px}
  .checkout-total span{max-width:60%}
 }
+
+
+/* Real product-photo hero slideshow: 2-second rotation */
+.hero-visual{position:absolute;inset:0;overflow:hidden}
+.hero-img{opacity:0;transform:scale(1.035);transition:opacity .9s ease,transform 2s ease;will-change:opacity,transform}
+.hero-img.active{opacity:1;transform:scale(1)}
+@media(prefers-reduced-motion:reduce){.hero-img{transition:none;transform:none}.hero-img:not(.active){display:none}}
