@@ -79,3 +79,87 @@ button:disabled{cursor:not-allowed;opacity:1}
 .lang-bn h1,.lang-bn h2,.lang-bn h3,.lang-bn .eyebrow,.lang-bn .btn,.lang-bn .nav a{font-family:'Hind Siliguri','DM Sans',sans-serif}
 .lang-bn .hero h1,.lang-bn .section h2,.lang-bn .story h2,.lang-bn .newsletter h2{font-weight:600;line-height:1.25}
 .lang-bn .hero-content p,.lang-bn .story-copy p{font-family:'Hind Siliguri','DM Sans',sans-serif;font-size:16px}
+
+
+/* Dynamic storefront: catalogue, cart and checkout */
+.product-count{font-size:9px;letter-spacing:1.5px;color:#8c8063;font-weight:700}
+.catalog-tools{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:-12px 0 30px;flex-wrap:wrap}
+.category-pills{display:flex;gap:8px;flex-wrap:wrap}
+.category-pills button{border:1px solid #dcd8ca;background:transparent;color:#526056;padding:10px 14px;font-size:10px;cursor:pointer;transition:.2s}
+.category-pills button.active,.category-pills button:hover{background:#0b3d2e;color:#fff;border-color:#0b3d2e}
+.sort-control{display:flex;align-items:center;gap:8px;color:#687268;font-size:11px}
+.sort-control select{border:1px solid #dcd8ca;background:#f8f6ee;padding:10px;color:#263b31;font:inherit}
+.product-desc{font-size:10px;line-height:1.6;color:#85877f;margin:5px 0 0;max-width:240px}
+.product-info{gap:12px}
+.product-info h3{line-height:1.45}
+.product-image .quick-add{transform:translateY(100%)}
+.product-card:hover .quick-add,.product-image:focus-within .quick-add{transform:translateY(0)}
+.quick-add{cursor:pointer;border:0}
+.quick-add span{font-size:9px;letter-spacing:1.3px}
+.price{font-size:13px!important;letter-spacing:0!important;text-transform:none!important;white-space:nowrap}
+.price del{display:block;text-align:left}
+.shop-overlay{position:fixed;inset:0;z-index:30;background:rgba(8,22,16,.58);display:flex;justify-content:flex-end}
+.cart-panel{height:100%;width:min(490px,100%);background:#fbfaf5;display:flex;flex-direction:column;padding:28px 30px;box-shadow:-15px 0 45px #0002}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid #e7e2d6}
+.panel-head h2{font:500 27px 'Playfair Display',serif;color:#153c2e;margin:8px 0 0}
+.cart-items{overflow:auto;flex:1;padding:10px 0}
+.cart-item{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #e9e5d9}
+.cart-item>img{width:92px;height:104px;object-fit:cover}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-info>b{display:block;font-size:12px;color:#263b31;line-height:1.5}
+.cart-item-info>small{display:block;margin-top:7px;color:#8a7137;font-weight:700}
+.qty-control{display:flex;align-items:center;gap:13px;margin-top:13px}
+.qty-control button{width:27px;height:27px;border:1px solid #dcd8ca;background:transparent;color:#234333;display:grid;place-items:center;cursor:pointer}
+.qty-control span{font-size:12px}
+.qty-control .remove-item{margin-left:auto;border:0;color:#9a6c5f}
+.cart-summary{border-top:1px solid #e4dfd2;padding-top:18px}
+.cart-summary p{display:flex;justify-content:space-between;font-size:12px;color:#777e73;margin:10px 0}
+.cart-summary p b{color:#253d31}
+.cart-summary .grand-total{border-top:1px solid #e4dfd2;padding-top:15px;margin-top:15px;font-size:15px}
+.cart-summary .grand-total b{font-size:19px;color:#0b3d2e}
+.checkout-btn{width:100%;justify-content:center;margin-top:12px;cursor:pointer;border:0}
+.cart-summary>small{display:block;text-align:center;color:#96988e;font-size:9px;line-height:1.6;margin-top:12px}
+.empty-cart{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#788075}
+.empty-cart h3{font:500 24px 'Playfair Display',serif;color:#153c2e;margin:18px 0 5px}
+.empty-cart p{font-size:12px;margin:0 0 20px}
+.checkout-overlay{justify-content:center;align-items:flex-start;overflow:auto;padding:24px 12px}
+.checkout-panel{width:min(720px,100%);background:#fbfaf5;padding:28px 34px;margin:auto;box-shadow:0 20px 60px #0003}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0}
+.checkout-grid label,.payment-notice label{display:flex;flex-direction:column;gap:7px;font-size:10px;font-weight:700;color:#435448;letter-spacing:.3px}
+.checkout-grid input,.checkout-grid textarea,.payment-notice input{width:100%;border:1px solid #dedacd;background:#fff;padding:12px;color:#263b31;outline:none;font:12px 'DM Sans',sans-serif;resize:vertical}
+.checkout-grid input:focus,.checkout-grid textarea:focus,.payment-notice input:focus{border-color:#a88a42}
+.full-field{grid-column:1/-1}
+.payment-choice{border-top:1px solid #e5e0d5;padding-top:18px}
+.payment-choice h3{font:500 20px 'Playfair Display',serif;color:#153c2e;margin:0 0 12px}
+.payment-option{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #e1dccf;margin:8px 0;cursor:pointer}
+.payment-option.selected{border-color:#a58a49;background:#f5f1e5}
+.payment-option input{accent-color:#0b3d2e}
+.payment-option span b,.payment-option span small{display:block}
+.payment-option span b{font-size:12px;color:#294334}
+.payment-option span small{font-size:10px;color:#8a8d82;margin-top:3px}
+.payment-notice{background:#f0eee5;padding:14px;margin:12px 0}
+.payment-notice>b{font-size:12px;color:#8b6124}
+.payment-notice p{font-size:10px;line-height:1.6;color:#777e73}
+.payment-notice label{margin-top:10px}
+.checkout-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e2ddcf;margin-top:18px;padding-top:18px;font-size:12px;color:#657066}
+.checkout-total b{font-size:20px;color:#0b3d2e}
+.form-notice{background:#f8e9df;color:#8a3d26;padding:11px;font-size:11px;line-height:1.6}
+.checkout-disclaimer{text-align:center;color:#96988e;font-size:9px;line-height:1.6}
+.order-success{background:#fbfaf5;padding:48px 36px;margin:auto;text-align:center;width:min(440px,calc(100% - 30px));color:#0b3d2e}
+.order-success h2{font:500 32px 'Playfair Display',serif}
+.order-success p{font-size:12px;color:#6f796e;line-height:1.7}
+.toast{position:fixed;z-index:40;bottom:22px;left:50%;transform:translateX(-50%);background:#0b3d2e;color:white;padding:13px 16px;display:flex;align-items:center;gap:15px;max-width:calc(100% - 30px);font-size:11px;box-shadow:0 6px 25px #0003}
+.toast button{border:0;background:none;color:white;display:grid;place-items:center}
+@media(max-width:640px){
+ .catalog-tools{align-items:flex-start;flex-direction:column;margin-top:0}
+ .category-pills{flex-wrap:nowrap;overflow:auto;max-width:100%;padding-bottom:5px}
+ .category-pills button{white-space:nowrap}
+ .sort-control{align-self:flex-end}
+ .product-desc{font-size:9px}
+ .cart-panel{padding:22px 18px}
+ .checkout-panel{padding:22px 17px}
+ .checkout-grid{grid-template-columns:1fr;gap:12px}
+ .full-field{grid-column:auto}
+ .checkout-total{gap:12px}
+ .checkout-total span{max-width:60%}
+}
