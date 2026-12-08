@@ -222,7 +222,7 @@ function App() {
       <section className="quote"><h2>“A beautiful life is built<br/>from the little things.”</h2><p>THE RAIFAORA POINT OF VIEW</p></section>
       <section className="newsletter" id="contact"><div><span className="eyebrow light">LET’S STAY CONNECTED</span><h2>Something good is <em>on its way.</em></h2><p>For product enquiries and order support, reach us directly.</p></div><div className="contact-actions support-cards"><a className="support-card support-call" href="tel:+8801848607704"><span className="support-icon"><Headphones size={20}/></span><span><small>CUSTOMER HELPLINE</small><b>01848-607704</b><em>Call for order assistance</em></span><ArrowUpRight size={17}/></a><a className="support-card support-whatsapp" href="https://wa.me/8801744719959" target="_blank" rel="noreferrer"><span className="support-icon"><MessageCircle size={20}/></span><span><small>OFFICIAL WHATSAPP</small><b>01744-719959</b><em>Chat with our support team</em></span><ArrowUpRight size={17}/></a></div></section>
     </main>
-    <footer className="premium-footer" id="contact">
+    <footer className="premium-footer">
   <div className="footer-trust-strip">
     <div><span className="footer-trust-icon"><Truck size={19}/></span><span><b>Nationwide delivery</b><small>Across Bangladesh</small></span></div>
     <div><span className="footer-trust-icon"><Headphones size={19}/></span><span><b>Here to help</b><small>Customer support</small></span></div>
