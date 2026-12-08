@@ -435,3 +435,9 @@ button,a{-webkit-tap-highlight-color:transparent}
 .success-support .success-whatsapp,.success-call{margin:2px 0 10px;display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 8px;border:1px solid #d8e2d8;border-radius:3px;color:#245b3a;font-size:9px;font-weight:700;text-decoration:none;background:#f2f7f1}
 .rocket-icon{background:#f4e9f7;color:#852b8f}.upay-icon{background:#fff0e3;color:#dc7025}
 @media(max-width:640px){.support-cards{grid-template-columns:1fr}.support-card{padding:14px}.support-card b{font-size:15px}.success-support{grid-template-columns:1fr;gap:0}}
+
+
+/* Bangladesh demo catalogue safety labels */
+.catalog-demo-note{margin:0 0 24px;padding:14px 16px;background:#fff9e8;border-left:3px solid #d4af37;color:#62532c;font-size:11px;line-height:1.8}
+.quick-add:disabled{transform:none!important;cursor:not-allowed;background:#777d73;color:#fff;opacity:.92}
+.quick-add:disabled span{font-size:9px;color:#fff}
