@@ -638,3 +638,32 @@ button,a{-webkit-tap-highlight-color:transparent}
  .footer-back-top{grid-column:2;grid-row:1}
 }
 @media(prefers-reduced-motion:reduce){.footer-whatsapp-cta,.footer-link-column>a,.footer-link-column>a svg{transition:none}}
+
+
+/* RAIFAORA social community links */
+.footer-social-block{grid-column:1/-1;padding:25px 0 0;border-top:1px solid rgba(232,219,177,.16);display:grid;grid-template-columns:minmax(180px,1fr) minmax(260px,1.1fr);column-gap:28px;align-items:center}
+.footer-social-block>.footer-kicker{grid-column:1/-1}
+.footer-social-block h3{font:500 25px 'Playfair Display',serif;color:#f8f6ee;margin:8px 0}
+.footer-social-block>p{font-size:11px;line-height:1.7;color:rgba(248,246,238,.62);margin:0}
+.footer-social-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.footer-social-links>a,.footer-social-soon{min-width:0;display:flex;align-items:center;gap:10px;padding:12px 13px;border:1px solid rgba(232,219,177,.2);color:#f8f6ee;text-decoration:none;transition:border-color .2s,background .2s}
+.footer-social-links>a:hover{border-color:#d4af37;background:rgba(212,175,55,.08)}
+.footer-social-links>a>span:nth-child(2),.footer-social-soon>span:nth-child(2){display:grid;gap:4px;flex:1}
+.footer-social-links b,.footer-social-soon b{font-size:10px;letter-spacing:.5px}
+.footer-social-links small,.footer-social-soon small{font-size:8px;color:rgba(248,246,238,.55)}
+.footer-social-links>a>svg{color:#d4af37;flex:none}
+.social-icon{width:34px;height:34px;display:grid;place-items:center;flex:none;border:1px solid rgba(212,175,55,.5);color:#e2c66f;font-size:21px;font-weight:700}
+.social-facebook{font-family:Arial,sans-serif}
+.social-instagram{font-size:27px;font-weight:400}
+.footer-social-soon{opacity:.72}
+@media(max-width:640px){
+ .footer-social-block{grid-template-columns:1fr;gap:10px;padding-top:22px}
+ .footer-social-block h3{font-size:22px;margin:3px 0}
+ .footer-social-block>p{font-size:10px}
+ .footer-social-links{grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+ .footer-social-links>a,.footer-social-soon{padding:10px 8px;gap:7px}
+ .social-icon{width:29px;height:29px;font-size:18px}
+ .social-instagram{font-size:23px}
+ .footer-social-links b,.footer-social-soon b{font-size:9px}
+ .footer-social-links small,.footer-social-soon small{font-size:7px}
+}
