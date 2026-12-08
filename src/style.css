@@ -500,3 +500,62 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media(min-width:641px){
   .products.section{scroll-margin-top:24px}
 }
+
+
+/* Interactive product discovery, details and verified customer reviews */
+.interactive-product-card{cursor:pointer;transition:transform .22s ease,box-shadow .22s ease}
+.interactive-product-card:hover{transform:translateY(-4px)}
+.interactive-product-card:focus-visible{outline:2px solid #d4af37;outline-offset:4px}
+.product-view-hint{position:absolute;left:12px;bottom:12px;padding:8px 11px;background:#f8f6eeed;color:#0b3d2e;font-size:8px;letter-spacing:1.3px;font-weight:700;opacity:0;transform:translateY(5px);transition:.2s}
+.interactive-product-card:hover .product-view-hint,.interactive-product-card:focus-visible .product-view-hint{opacity:1;transform:translateY(0)}
+.product-card-rating,.detail-rating{display:flex;align-items:center;gap:7px;margin:7px 0;color:#0b3d2e}
+.product-card-rating .stars,.stars{color:#c49b27;letter-spacing:1px;font-size:12px}
+.product-card-rating b,.detail-rating b{font-size:11px}
+.product-card-rating small,.detail-rating small{font-size:9px;color:#85887e}
+.social-proof-empty{padding:18px 20px;background:#f8f6ee;border-left:2px solid #d4af37;color:#697268;font-size:12px;line-height:1.7}
+.product-detail-overlay{z-index:100}
+.product-detail-panel{width:min(920px,94vw);max-height:92vh;overflow:auto;background:#fffefa;padding:28px}
+.product-detail-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;padding:12px 0 28px;border-bottom:1px solid #e8e4d9}
+.product-detail-hero>img{width:100%;height:390px;object-fit:cover;background:#f2f0e8}
+.product-detail-copy{align-self:center}
+.product-detail-copy h2{font:500 clamp(27px,3vw,38px)/1.15 'Playfair Display',serif;color:#1f3329;margin:12px 0}
+.product-detail-copy>p{font-size:12px;line-height:1.8;color:#74796f}
+.detail-price{font:500 24px 'Playfair Display',serif;color:#173c2e;margin:17px 0}
+.detail-price del{font:400 13px Arial;color:#9b9b91;margin-left:10px}
+.detail-stock{font-size:10px!important;letter-spacing:.3px}
+.detail-reviews{padding-top:25px}
+.detail-review-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.detail-review-heading h3,.verified-review-form h3{font:500 25px 'Playfair Display',serif;color:#183d2e;margin:7px 0}
+.customer-review{padding:16px 0;border-bottom:1px solid #ece8de}
+.customer-review>div:first-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.customer-review>div:first-child>b{font-size:12px;color:#273c30}
+.verified-label{display:inline-flex;align-items:center;gap:4px;color:#26734f;font-size:8px;letter-spacing:.7px;font-weight:700}
+.customer-review p{font-size:12px;line-height:1.7;color:#61685f;margin:8px 0}
+.customer-review>small{font-size:9px;color:#9b9b91}
+.muted-stars{color:#ddd8c9}
+.verified-review-form{margin-top:25px;padding:22px;background:#f8f6ee}
+.verified-review-form>p{font-size:11px;color:#6e766c;line-height:1.7}
+.review-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.review-form-grid label,.review-text-label{display:flex;flex-direction:column;gap:7px;font-size:10px;color:#48564b}
+.review-form-grid input,.review-text-label textarea{width:100%;border:1px solid #dedbcc;background:white;padding:12px;font:inherit;font-size:12px;color:#243b30;outline:none}
+.review-form-grid input:focus,.review-text-label textarea:focus{border-color:#b89531}
+.review-star-picker{display:flex;align-items:center;gap:8px;margin:12px 0 16px}
+.review-star-picker>span{font-size:10px;color:#48564b;margin-right:6px}
+.review-star-picker button{border:0;background:transparent;padding:2px;color:#d7d2c5;font-size:25px;line-height:1;cursor:pointer}
+.review-star-picker button.selected{color:#c49b27}
+.review-star-picker b{font-size:10px;color:#304638}
+.review-text-label{margin-bottom:14px}
+.review-text-label textarea{resize:vertical}
+.verified-review-form .btn{margin-top:5px}
+.top-rated-section{background:#fbfaf5}
+@media(max-width:640px){
+ .product-detail-panel{width:100%;max-height:94vh;padding:17px}
+ .product-detail-hero{grid-template-columns:1fr;gap:15px;padding-bottom:20px}
+ .product-detail-hero>img{height:260px}
+ .product-detail-copy h2{font-size:27px}
+ .detail-review-heading h3{font-size:22px}
+ .verified-review-form{padding:15px}
+ .review-form-grid{grid-template-columns:1fr}
+ .review-star-picker{gap:5px;flex-wrap:wrap}
+ .product-view-hint{opacity:1;transform:none;font-size:7px}
+}
