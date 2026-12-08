@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import raifaoraMonogram from './assets/raifaora-monogram.svg';
-import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Truck, ShieldCheck, Headphones, ChevronDown, Plus, Minus, Trash2, SlidersHorizontal, CheckCircle2 } from 'lucide-react';
+import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Truck, ShieldCheck, Headphones, ChevronDown, ChevronLeft, ChevronRight, Plus, Minus, Trash2, SlidersHorizontal, CheckCircle2 } from 'lucide-react';
 
 const categories = [
   { name: 'All products', bn: 'সব পণ্য', image: '' },
@@ -19,9 +19,10 @@ const products = [
   { id:'RAI-008', name:'Modern Serving Tray', category:'Kitchen Essentials', price:990, old:1190, image:'photo-1610701596007-11502861dcfa', tag:'', description:'A minimal serving tray for thoughtful hosting and everyday use.', stock:8 },
 ];
 const heroSlides = [
-  { image: 'photo-1556911220-bff31c812dba', alt: 'Real-life kitchen organisation and home essentials' },
-  { image: 'photo-1590874103328-eac38a683ce7', alt: 'Everyday lifestyle tote product photography' },
-  { image: 'photo-1507473885765-e6ed057f782c', alt: 'Warm home lighting product photography' },
+  { image: 'photo-1600210492486-724fe5c67fb0', alt: 'Sunlit premium modern living room', kicker: 'THE ART OF EVERYDAY LIVING', title: <>Make room for<br/><em>better living.</em></>, bnTitle: <>জীবন হোক আরও<br/><em>সুন্দর ও স্বাচ্ছন্দ্যময়।</em></>, description: 'Thoughtfully chosen pieces for the spaces you love and the life you live.', bnDescription: 'আপনার প্রিয় ঘর আর প্রতিদিনের জীবনকে আরও সুন্দর করে তোলার আয়োজন।', label: 'DISCOVER THE COLLECTION' },
+  { image: 'photo-1556911220-e15b29be8c8f', alt: 'Beautifully styled contemporary kitchen', kicker: 'A MORE BEAUTIFUL EVERYDAY', title: <>Little details.<br/><em>Lasting delight.</em></>, bnTitle: <>ছোট ছোট আয়োজন,<br/><em>বড় আনন্দ।</em></>, description: 'Find practical kitchen favourites that make everyday moments feel special.', bnDescription: 'প্রতিদিনের রান্নাঘরে যোগ হোক সৌন্দর্য, স্বাচ্ছন্দ্য আর সহজ সমাধান।', label: 'SHOP KITCHEN ESSENTIALS' },
+  { image: 'photo-1490481651871-ab68de25d43d', alt: 'Curated everyday lifestyle essentials', kicker: 'CURATED FOR YOUR LIFE', title: <>Live beautifully.<br/><em>Every single day.</em></>, bnTitle: <>প্রতিটি দিন হোক<br/><em>নিজের মতো সুন্দর।</em></>, description: 'Everyday essentials, selected with care. A little more joy in every detail.', bnDescription: 'যত্নে বেছে নেওয়া প্রয়োজনীয় অনুষঙ্গ—প্রতিটি দিনে একটু বাড়তি আনন্দ।', label: 'EXPLORE EVERYDAY FINDS' },
+  { image: 'photo-1600607687939-ce8a6c25118c', alt: 'Warm and elegant contemporary home interior', kicker: 'FEEL AT HOME WITH RAIFAORA', title: <>A softer space.<br/><em>A happier home.</em></>, bnTitle: <>সাজুক আপনার ঘর,<br/><em>ভালো থাকুক মন।</em></>, description: 'Bring warmth, calm and character into the place that matters most.', bnDescription: 'আপনার সবচেয়ে আপন জায়গাটিতে ছড়িয়ে পড়ুক উষ্ণতা আর প্রশান্তি।', label: 'STYLE YOUR SPACE' },
 ];
 const photo = (id,w=900) => id && id.startsWith('photo-') && !id.includes(' ') ? 'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w='+w+'&q=85' : 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w='+w+'&q=85';
 const money = n => '৳'+Number(n||0).toLocaleString('en-BD');
@@ -38,7 +39,7 @@ function App() {
   useEffect(()=>{localStorage.setItem('raifaora-cart',JSON.stringify(cart));},[cart]);
   useEffect(()=>{
     if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
-    const timer=setInterval(()=>setHeroIndex(index=>(index+1)%heroSlides.length),2000);
+    const timer=setInterval(()=>setHeroIndex(index=>(index+1)%heroSlides.length),5600);
     return ()=>clearInterval(timer);
   },[]);
   const filtered=useMemo(()=>{
@@ -80,7 +81,19 @@ function App() {
     </header>
     {searchOpen&&<div className="searchbar"><Search size={18}/><input autoFocus placeholder="Search products..." value={query} onChange={e=>setQuery(e.target.value)}/><button onClick={()=>{setSearchOpen(false);setQuery('')}}><X size={18}/></button></div>}
     <main>
-      <section className="hero"><div className="hero-visual" aria-hidden="true">{heroSlides.map((slide,index)=><img key={slide.image} className={index===heroIndex?'hero-img active':'hero-img'} src={photo(slide.image,1800)} alt=""/>)}</div><div className="hero-shade"></div><div className="hero-content"><span className="eyebrow light">{bn?'প্রতিদিনের জীবনকে সুন্দর করে তোলার আয়োজন':'THE ART OF EVERYDAY LIVING'}</span><h1>{bn?<>জীবন হোক আরও<br/><em>সুন্দর ও স্বাচ্ছন্দ্যময়।</em></>:<>Make room for<br/><em>better living.</em></>}</h1><p>Thoughtful finds for your home, kitchen and the little moments that make life beautiful.</p><div className="hero-buttons"><a className="btn gold" href="#shop">EXPLORE COLLECTION <ArrowUpRight size={16}/></a><a className="text-link light-link" href="#story">Discover our story <ArrowRight size={15}/></a></div></div><div className="hero-note"><span>{String(heroIndex+1).padStart(2,'0')} / {String(heroSlides.length).padStart(2,'0')}</span><span className="note-line"></span><span>CURATED FOR YOU</span></div></section>
+      <section className="hero hero-editorial" aria-label="RAIFAORA featured collections">
+        <div className="hero-visual" aria-hidden="true">{heroSlides.map((slide,index)=><img key={slide.image} className={index===heroIndex?'hero-img active':'hero-img'} src={photo(slide.image,2200)} alt=""/>)}</div>
+        <div className="hero-shade"></div>
+        <div className="hero-content">
+          <span className="eyebrow light hero-kicker">{bn?'রাইফাওরা • প্রতিদিনের সুন্দর':'RAIFAORA • '+heroSlides[heroIndex].kicker}</span>
+          <h1 key={heroIndex}>{bn?heroSlides[heroIndex].bnTitle:heroSlides[heroIndex].title}</h1>
+          <p key={'desc-'+heroIndex}>{bn?heroSlides[heroIndex].bnDescription:heroSlides[heroIndex].description}</p>
+          <div className="hero-buttons"><a className="btn gold" href="#shop">{bn?'কালেকশন দেখুন':heroSlides[heroIndex].label} <ArrowUpRight size={16}/></a><a className="text-link light-link" href="#story">{bn?'আমাদের গল্প':'Discover RAIFAORA'} <ArrowRight size={15}/></a></div>
+        </div>
+        <div className="hero-bottomline"><span>01 — 04</span><div className="hero-progress">{heroSlides.map((slide,index)=><button key={slide.image} aria-label={'Show slide '+(index+1)} className={index===heroIndex?'active':''} onClick={()=>setHeroIndex(index)}><i/></button>)}</div><span>THOUGHTFULLY CURATED</span></div>
+        <div className="hero-arrows"><button aria-label="Previous slide" onClick={()=>setHeroIndex(index=>(index-1+heroSlides.length)%heroSlides.length)}><ChevronLeft/></button><button aria-label="Next slide" onClick={()=>setHeroIndex(index=>(index+1)%heroSlides.length)}><ChevronRight/></button></div>
+      </section>
+      <section className="editorial-intro"><span>THE RAIFAORA EDIT</span><p>Everyday essentials, thoughtfully selected.</p><a href="#shop">EXPLORE THE EDIT <ArrowRight size={14}/></a></section>
       <section className="promise"><div><Truck/><span><b>Nationwide Delivery</b><small>Across Bangladesh</small></span></div><div><ShieldCheck/><span><b>Secure Order Details</b><small>Customer-first service</small></span></div><div><Heart/><span><b>Made for Living</b><small>Everyday essentials</small></span></div><div><Headphones/><span><b>Here to Help</b><small>Friendly support</small></span></div></section>
       <section className="section categories" id="categories"><div className="section-head"><div><span className="eyebrow">FIND YOUR FAVOURITE</span><h2>{bn?<>পছন্দের <em>ক্যাটাগরি</em></>:<>Shop by <em>category</em></>}</h2><p>Small details. A more beautiful everyday.</p></div><a className="text-link" href="#shop">VIEW ALL PRODUCTS <ArrowUpRight size={15}/></a></div><div className="category-grid">{categories.slice(1).map((c,i)=><a className="category-card" href="#shop" key={c.name} onClick={()=>setCategory(c.name)}><img src={photo(c.image,900)} alt={c.name}/><div className="category-overlay"><span>0{i+1} / COLLECTION</span><h3>{c.name}</h3><p>{c.bn}</p><b>EXPLORE <ArrowUpRight size={15}/></b></div></a>)}</div></section>
       <section className="section products" id="shop"><div className="section-head"><div><span className="eyebrow">THE RAIFAORA COLLECTION</span><h2>{bn?<>বেছে নেওয়া <em>প্রয়োজনীয় পণ্য।</em></>:<>Picked with <em>purpose.</em></>}</h2><p>Thoughtful essentials for a better everyday.</p></div><span className="product-count">{filtered.length} PRODUCTS</span></div>
