@@ -256,6 +256,15 @@ function App() {
       <a className="footer-phone" href="tel:+8801848607704"><span>CALL OUR HELPLINE</span><b>01848-607704</b><ArrowUpRight size={16}/></a>
       <a className="footer-wa-line" href="https://wa.me/8801744719959" target="_blank" rel="noreferrer">WhatsApp · 01744-719959</a>
     </div>
+    <div className="footer-social-block">
+      <span className="footer-kicker">CONNECT WITH RAIFAORA</span>
+      <h3>Follow our journey.</h3>
+      <p>Discover new arrivals, thoughtful finds and everyday inspiration.</p>
+      <div className="footer-social-links">
+        {import.meta.env.VITE_FACEBOOK_URL ? <a href={import.meta.env.VITE_FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="RAIFAORA on Facebook"><span className="social-icon social-facebook">f</span><span><b>Facebook</b><small>Follow our page</small></span><ArrowUpRight size={15}/></a> : <span className="footer-social-soon"><span className="social-icon social-facebook">f</span><span><b>Facebook</b><small>Coming soon</small></span></span>}
+        {import.meta.env.VITE_INSTAGRAM_URL ? <a href={import.meta.env.VITE_INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="RAIFAORA on Instagram"><span className="social-icon social-instagram">◎</span><span><b>Instagram</b><small>Follow our profile</small></span><ArrowUpRight size={15}/></a> : <span className="footer-social-soon"><span className="social-icon social-instagram">◎</span><span><b>Instagram</b><small>Coming soon</small></span></span>}
+      </div>
+    </div>
   </div>
   <div className="footer-bottom">
     <span>© {new Date().getFullYear()} RAIFAORA. ALL RIGHTS RESERVED.</span>
