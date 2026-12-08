@@ -63,7 +63,7 @@ function App() {
     if(!url||!key){setNotice('অর্ডার গ্রহণ এখনো চালু হয়নি। Backend সংযোগের জন্য Supabase সেটআপ প্রয়োজন। আপনার কার্ট সংরক্ষিত আছে।');return;}
     setSubmitting(true);
     try{
-      const response=await fetch(url.replace(/\/$/,'')+'/rest/v1/orders',{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key,'Prefer':'return=representation'},body:JSON.stringify(order)});
+      const response=await fetch(url.replace(/\/$/,'')+'/rest/v1/orders',{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key,'Prefer':'return=minimal'},body:JSON.stringify(order)});
       if(!response.ok)throw new Error(await response.text());
       setOrderResult(order);setCart([]);setCheckoutOpen(false);setCartOpen(false);setForm({name:'',phone:'',district:'',area:'',address:'',note:'',senderPhone:'',transactionId:''});
     }catch(err){setNotice('অর্ডার পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।');}
