@@ -66,7 +66,7 @@ function App() {
       const response=await fetch(url.replace(/\/$/,'')+'/rest/v1/orders',{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key,'Prefer':'return=minimal'},body:JSON.stringify(order)});
       if(!response.ok)throw new Error(await response.text());
       setOrderResult(order);setCart([]);setCheckoutOpen(false);setCartOpen(false);setForm({name:'',phone:'',district:'',area:'',address:'',note:'',senderPhone:'',transactionId:''});
-    }catch(err){setNotice('অর্ডার পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।');}
+    }catch(err){console.error('RAIFAORA order submission failed:',err);const detail=String(err?.message||'Network request failed').replace(/\s+/g,' ').slice(0,220);setNotice('অর্ডার ব্যর্থ: '+detail);}
     finally{setSubmitting(false);}
   };
   const bn=lang==='বাং';
