@@ -667,3 +667,91 @@ button,a{-webkit-tap-highlight-color:transparent}
  .footer-social-links b,.footer-social-soon b{font-size:9px}
  .footer-social-links small,.footer-social-soon small{font-size:7px}
 }
+
+
+/* RAIFAORA Signature Header — premium brand-first navigation */
+.announcement{
+ height:36px;padding:0 clamp(16px,5vw,76px);gap:clamp(14px,3vw,42px);
+ background:linear-gradient(100deg,#062c21 0%,#0b3d2e 52%,#082d23 100%);
+ color:#f6f0df;font-size:9px;letter-spacing:2.1px;font-weight:600;
+ border-bottom:1px solid rgba(212,175,55,.48);
+}
+.announcement-en,.announcement-bn{white-space:nowrap}
+.announcement i{width:4px;height:4px;border-radius:50%;background:#d4af37;box-shadow:0 0 10px #d4af37;flex:none}
+.announcement-bn{font-family:'Hind Siliguri',sans-serif;font-size:12px;letter-spacing:1.2px}
+.premium-header{
+ min-height:106px;height:auto;padding:12px clamp(22px,5.6vw,86px);
+ display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(16px,3vw,48px);
+ background:linear-gradient(110deg,#fbfaf4 0%,#f7f5ec 54%,#f2f0e5 100%);
+ border-bottom:1px solid #e5dfcc;
+ box-shadow:0 7px 25px rgba(21,47,35,.055);
+}
+.premium-header .brand{grid-column:2;grid-row:1;justify-self:center;gap:15px;position:relative;isolation:isolate}
+.brand-emblem{position:relative;width:78px;height:78px;display:grid;place-items:center;flex:none}
+.brand-monogram{position:relative;z-index:2;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(11,61,46,.12));transition:transform .55s cubic-bezier(.2,.75,.2,1),filter .55s}
+.brand-emblem:before{content:"";position:absolute;inset:7px;border:1px solid rgba(190,151,48,.3);border-radius:50%;transform:scale(.94);opacity:0;transition:opacity .45s,transform .65s}
+.brand-emblem:after{content:"";position:absolute;width:7px;height:7px;right:3px;bottom:9px;border-radius:50%;background:linear-gradient(135deg,#f1d77a,#b88a20);box-shadow:0 0 0 4px rgba(212,175,55,.12),0 0 14px rgba(212,175,55,.35)}
+.brand-emblem-glint{position:absolute;z-index:3;inset:7px;overflow:hidden;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .35s}
+.brand-emblem-glint:after{content:"";position:absolute;top:-20%;bottom:-20%;left:-55%;width:30%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent)}
+.premium-header .brand:hover .brand-monogram{transform:translateY(-2px) scale(1.035);filter:drop-shadow(0 7px 8px rgba(11,61,46,.18))}
+.premium-header .brand:hover .brand-emblem:before{opacity:1;transform:scale(1)}
+.premium-header .brand:hover .brand-emblem-glint{opacity:1}
+.premium-header .brand:hover .brand-emblem-glint:after{animation:raifaora-logo-shine 1s ease}
+@keyframes raifaora-logo-shine{from{left:-55%}to{left:130%}}
+.premium-header .brand-name{font-size:clamp(18px,1.45vw,23px);letter-spacing:4px;font-weight:750;line-height:1.2;color:#0b3d2e}
+.premium-header .brand-name small{font-size:8px;letter-spacing:1.8px;margin-top:8px;color:#59665b;font-weight:600}
+.premium-header .nav{grid-column:1;grid-row:1;justify-self:start;align-self:end;gap:clamp(14px,2vw,30px);padding-bottom:5px}
+.premium-header .nav a{font-size:10px;letter-spacing:1.15px;text-transform:uppercase;font-weight:650;color:#31483b;position:relative;min-height:32px}
+.premium-header .nav a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:#c6a34a;transition:right .25s}
+.premium-header .nav a:hover:after{right:0}
+.premium-header .actions{grid-column:3;grid-row:1;justify-self:end;align-self:end;gap:clamp(13px,2vw,27px);padding-bottom:3px}
+.premium-header .icon-btn{width:38px;height:38px;justify-content:center;border-radius:50%;transition:background .2s,color .2s,transform .2s}
+.premium-header .icon-btn:hover{background:#eae5d5;color:#9c792a;transform:translateY(-1px)}
+.premium-header .icon-btn svg{width:22px;height:22px;stroke-width:1.55}
+.premium-header .language{font-size:10px;font-weight:700;letter-spacing:1.2px}
+.premium-header .bag i{right:0;top:0}
+.premium-header .mobile-menu{display:none}
+@media(max-width:1050px){
+ .premium-header{padding-left:3.5%;padding-right:3.5%;gap:15px}
+ .premium-header .nav{gap:13px}
+ .premium-header .nav a{font-size:9px;letter-spacing:.7px}
+ .brand-emblem{width:68px;height:68px}
+ .premium-header .brand-name{font-size:18px;letter-spacing:3px}
+ .premium-header .brand-name small{font-size:7px;letter-spacing:1.2px}
+ .premium-header .actions{gap:8px}
+}
+@media(max-width:760px){
+ .announcement{height:auto;min-height:32px;padding:6px 10px;gap:9px;letter-spacing:1px}
+ .announcement-en{font-size:7px;white-space:normal;max-width:48%;text-align:center;line-height:1.35}
+ .announcement-bn{font-size:10px;white-space:normal;max-width:42%;text-align:center;line-height:1.35}
+ .premium-header{height:76px;min-height:76px;padding:7px 12px;display:flex;justify-content:space-between;gap:7px}
+ .premium-header .mobile-menu{display:flex;flex:none;width:34px;height:38px}
+ .premium-header .mobile-menu svg{width:22px;height:22px}
+ .premium-header .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);gap:7px;max-width:calc(100% - 145px);white-space:nowrap}
+ .brand-emblem{width:49px;height:49px}
+ .brand-emblem:before{inset:4px}
+ .brand-emblem:after{width:5px;height:5px;right:1px;bottom:5px}
+ .premium-header .brand-name{font-size:13px;letter-spacing:1.8px}
+ .premium-header .brand-name small{font-size:5.5px;letter-spacing:.7px;margin-top:5px}
+ .premium-header .nav{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;grid-column:auto;grid-row:auto;padding:17px 22px 22px;background:#f8f6ee;border-top:1px solid #e5dfcc;box-shadow:0 15px 28px rgba(12,39,29,.12);align-items:stretch;gap:5px;z-index:15}
+ .premium-header .nav.open{display:flex}
+ .premium-header .nav a{min-height:42px;font-size:11px;letter-spacing:1.2px;border-bottom:1px solid #e9e4d7}
+ .premium-header .nav a:after{display:none}
+ .premium-header .actions{display:flex;gap:3px;margin-left:auto;padding:0;align-self:center}
+ .premium-header .icon-btn{width:33px;height:36px}
+ .premium-header .icon-btn svg{width:19px;height:19px}
+ .premium-header .language{font-size:9px}
+}
+@media(max-width:380px){
+ .premium-header{padding-left:8px;padding-right:8px}
+ .premium-header .brand{max-width:calc(100% - 126px);gap:5px}
+ .brand-emblem{width:42px;height:42px}
+ .premium-header .brand-name{font-size:11px;letter-spacing:1.2px}
+ .premium-header .brand-name small{font-size:4.7px;letter-spacing:.45px}
+ .premium-header .actions{gap:0}
+ .premium-header .icon-btn{width:29px}
+ .premium-header .icon-btn svg{width:17px;height:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ .brand-monogram,.brand-emblem:before,.brand-emblem-glint,.brand-emblem-glint:after{animation:none!important;transition:none!important}
+}
