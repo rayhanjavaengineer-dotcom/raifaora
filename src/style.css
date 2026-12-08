@@ -471,3 +471,32 @@ button,a{-webkit-tap-highlight-color:transparent}
 @media(max-width:1050px){.category-grid-five,.collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.curated-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.category-grid-five,.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.category-grid-five .category-card{min-height:230px}.curated-section{padding-top:48px;padding-bottom:48px}.curated-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.curated-grid .product-info h3{font-size:11px}.curated-grid .product-desc{display:none}.offers-section{padding-top:52px;padding-bottom:52px}.collection-card{min-height:220px}.collection-card>div{left:12px;bottom:13px}.collection-card h3{font-size:18px}.offer-mark{font-size:7px;padding:8px}}
 @media(prefers-reduced-motion:reduce){.collection-card img{transition:none}}
+
+
+/* Mobile-first premium hierarchy: compact hero and immediate product discovery */
+@media(max-width:640px){
+  .hero-editorial{height:540px;min-height:0;max-height:540px}
+  .hero-editorial .hero-content{top:44%;transform:translateY(-42%);left:6%;right:6%}
+  .hero-editorial h1{font-size:clamp(39px,10.2vw,47px);line-height:1.03;letter-spacing:-1.1px;margin:17px 0 12px}
+  .hero-editorial .hero-content p{font-size:11px;line-height:1.65;max-width:290px}
+  .hero-editorial .hero-buttons{margin-top:18px;gap:12px;align-items:center;flex-direction:row;flex-wrap:wrap}
+  .hero-editorial .btn.gold{min-height:44px;padding:0 13px;font-size:7px}
+  .hero-editorial .light-link{font-size:10px}
+  .hero-arrows{bottom:57px}
+  .hero-bottomline{bottom:17px}
+  .products.section{padding:34px 5% 48px}
+  .products .section-head{margin-bottom:15px;gap:8px}
+  .products .section-head h2{font-size:34px;line-height:1.08;margin:10px 0}
+  .products .section-head p{font-size:10px;line-height:1.55;margin:5px 0}
+  .product-count{font-size:8px}
+  .catalog-tools{gap:9px}
+  .category-pills{width:100%;gap:7px}
+  .category-pills button{padding:8px 11px;font-size:9px}
+  .sort-control{font-size:10px}
+  .catalog-demo-note{font-size:8px;line-height:1.55;padding:9px 11px;margin:0 0 14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .products .product-grid{gap:15px 10px}
+  .products .product-image{height:clamp(165px,46vw,215px)}
+}
+@media(min-width:641px){
+  .products.section{scroll-margin-top:24px}
+}
