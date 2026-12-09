@@ -34,7 +34,7 @@ const categories = [
     "image": "photo-1616486338812-3dadae4b4ace"
   }
 ];
-const products = [
+const demoProducts = [
   { id:'RAI-BD-001', name:"Baby Cotton Romper Set", category:"Kids & Baby", price:650, old:null, image:"photo-1503919005314-30d93d07d823", tag:"FEATURED", description:"Soft cotton romper set for everyday baby wear. Local supplier and Bangladesh origin to be confirmed.", stock:0, featured:true, bestSeller:false },
   { id:'RAI-BD-002', name:"Baby Nakshi Kantha Quilt", category:"Kids & Baby", price:1450, old:null, image:"photo-1519689680058-324335c77eba", tag:"DEMO", description:"Traditional-inspired baby quilt concept for a locally sourced nursery collection.", stock:0, featured:false, bestSeller:true },
   { id:'RAI-BD-003', name:"Soft Muslin Swaddle Set", category:"Kids & Baby", price:690, old:null, image:"photo-1516627145497-ae6968895b74", tag:"DEMO", description:"Lightweight muslin swaddles; Bangladesh-made supplier to be verified.", stock:0, featured:false, bestSeller:false },
@@ -106,6 +106,7 @@ function App() {
   const [menuOpen,setMenuOpen]=useState(false), [searchOpen,setSearchOpen]=useState(false), [query,setQuery]=useState('');
   const [lang,setLang]=useState('EN'), [category,setCategory]=useState('All products'), [sort,setSort]=useState('featured');
   const [cart,setCart]=useState(readCart), [cartOpen,setCartOpen]=useState(false), [checkoutOpen,setCheckoutOpen]=useState(false);
+  const [products,setProducts]=useState(demoProducts);
   const [payment,setPayment]=useState('cod'), [notice,setNotice]=useState(''), [submitting,setSubmitting]=useState(false);
   const [form,setForm]=useState({name:'',phone:'',district:'',area:'',address:'',note:'',senderPhone:'',transactionId:''});
   const [orderResult,setOrderResult]=useState(null);
@@ -122,6 +123,27 @@ function App() {
   const supabaseUrl=import.meta.env.VITE_SUPABASE_URL;
   const supabaseKey=import.meta.env.VITE_SUPABASE_ANON_KEY;
   const supabaseHeaders={apikey:supabaseKey,Authorization:'Bearer '+supabaseKey};
+  useEffect(()=>{
+    if(!supabaseUrl||!supabaseKey)return;
+    let active=true;
+    fetch(supabaseUrl+'/rest/v1/products?select=id,name,category,price,old_price,image,description,stock,active&id=like.RAI-BD-*&active=eq.true',{headers:supabaseHeaders})
+      .then(response=>{if(!response.ok)throw new Error('Catalogue request failed');return response.json();})
+      .then(rows=>{
+        if(!active||!Array.isArray(rows)||rows.length===0)return;
+        const mapped=rows.map(row=>{
+          const demo=demoProducts.find(item=>item.id===row.id)||{};
+          return {...demo,id:row.id,name:row.name,category:row.category,price:Number(row.price),old:row.old_price==null?null:Number(row.old_price),image:row.image||demo.image||'',description:row.description||'',stock:Math.max(0,Number(row.stock)||0),active:row.active===true};
+        });
+        setProducts(mapped);
+        setCart(current=>current.flatMap(item=>{
+          const fresh=mapped.find(product=>product.id===item.id);
+          if(!fresh||fresh.stock<1)return [];
+          return [{...fresh,qty:Math.min(Math.max(1,Number(item.qty)||1),fresh.stock)}];
+        }));
+      })
+      .catch(error=>console.warn('RAIFAORA catalogue unavailable; showing demo preview data.',error));
+    return ()=>{active=false;};
+  },[]);
   useEffect(()=>{
     if(!supabaseUrl||!supabaseKey)return;
     const loadSocialProof=async()=>{
