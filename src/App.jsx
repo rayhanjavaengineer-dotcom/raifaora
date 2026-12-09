@@ -192,17 +192,19 @@ function App() {
   const submitOrder=async(e)=>{
     e.preventDefault();setNotice('');
     if(!cart.length)return;
-    if(!/^01[3-9]\d{8}$/.test(form.phone.replace(/\s/g,''))){setNotice('সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন।');return;}
+    if(!/^01[3-9]\\d{8}$/.test(form.phone.replace(/\\s/g,''))){setNotice('সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন।');return;}
     if(payment!=='cod'&&((form.senderPhone.trim()&&!form.transactionId.trim())||(!form.senderPhone.trim()&&form.transactionId.trim()))){setNotice('পেমেন্টের Sender Number ও Transaction ID—দুটিই দিন, অথবা পেমেন্ট এখনো না করলে দুটিই খালি রাখুন।');return;}
-    const order={order_code:'RAI-'+crypto.randomUUID().replaceAll('-','').slice(0,16).toUpperCase(),customer_name:form.name,phone:form.phone,district:form.district,area:form.area,address:form.address,note:form.note,payment_method:payment,payment_sender:form.senderPhone,payment_transaction_id:form.transactionId,items:cart.map(({id,name,price,qty})=>({product_id:id,name,unit_price:price,quantity:qty})),subtotal,delivery_charge:delivery,total:subtotal+delivery,status:'pending'};
+    const order={customer_name:form.name,phone:form.phone,district:form.district,area:form.area,address:form.address,note:form.note,payment_method:payment,payment_sender:form.senderPhone,payment_transaction_id:form.transactionId,items:cart.map(({id,qty})=>({product_id:id,quantity:qty}))};
     const url=import.meta.env.VITE_SUPABASE_URL, key=import.meta.env.VITE_SUPABASE_ANON_KEY;
     if(!url||!key){setNotice('অর্ডার গ্রহণ এখনো চালু হয়নি। Backend সংযোগের জন্য Supabase সেটআপ প্রয়োজন। আপনার কার্ট সংরক্ষিত আছে।');return;}
     setSubmitting(true);
     try{
-      const response=await fetch(url.replace(/\/$/,'')+'/rest/v1/orders',{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key,'Prefer':'return=minimal'},body:JSON.stringify(order)});
+      const response=await fetch(url.replace(/\\/$/,'')+'/rest/v1/rpc/submit_raifaora_order',{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key},body:JSON.stringify({p_order:order})});
       if(!response.ok)throw new Error(await response.text());
-      setOrderResult(order);setCart([]);setCheckoutOpen(false);setCartOpen(false);setForm({name:'',phone:'',district:'',area:'',address:'',note:'',senderPhone:'',transactionId:''});
-    }catch(err){console.error('RAIFAORA order submission failed:',err);const detail=String(err?.message||'Network request failed').replace(/\s+/g,' ').slice(0,220);setNotice('অর্ডার ব্যর্থ: '+detail);}
+      const receipt=await response.json();
+      if(!receipt?.order_code||!Array.isArray(receipt.items))throw new Error('The order receipt could not be confirmed. Please contact support before retrying.');
+      setOrderResult(receipt);setCart([]);setCheckoutOpen(false);setCartOpen(false);setForm({name:'',phone:'',district:'',area:'',address:'',note:'',senderPhone:'',transactionId:''});
+    }catch(err){console.error('RAIFAORA order submission failed:',err);const detail=String(err?.message||'Network request failed').replace(/\\s+/g,' ').slice(0,220);setNotice('অর্ডার ব্যর্থ: '+detail);}
     finally{setSubmitting(false);}
   };
   const renderProductCard=(p)=><article className="product-card interactive-product-card" key={p.id} role="button" tabIndex={0} onClick={()=>setSelectedProduct(p)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSelectedProduct(p);}}}><div className="product-image"><img src={photo(p.image,700)} alt={p.name}/>{p.tag&&<span className="tag">{p.tag}</span>}<button className="quick-add" onClick={e=>{e.stopPropagation();add(p);}} disabled={!p.stock}><span>{p.stock?"ADD TO BAG":"DEMO ONLY"}</span>{p.stock?<Plus size={17}/>:null}</button><button className="wish" aria-label="Wishlist" onClick={e=>e.stopPropagation()}><Heart size={17}/></button><span className="product-view-hint">VIEW DETAILS</span></div><div className="product-info"><div><span className="product-category">{p.category}</span><h3>{p.name}</h3><div className="product-card-rating">{reviewSummaries[p.id]?.review_count?<><span className="stars">★★★★★</span><b>{reviewSummaries[p.id].average_rating}</b><small>({reviewSummaries[p.id].review_count})</small></>:<small>Be the first to review</small>}</div><p className="product-desc">{p.description}</p></div><div className="price">{money(p.price)}{p.old&&<del>{money(p.old)}</del>}</div></div></article>;
