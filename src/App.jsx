@@ -204,20 +204,28 @@ function App() {
     const order={customer_name:form.name,phone:form.phone,district:form.district,area:form.area,address:form.address,note:form.note,payment_method:payment,payment_sender:sender,payment_transaction_id:transactionId,items:cart.map(({id,qty})=>({product_id:id,quantity:qty}))};
     const url=import.meta.env.VITE_SUPABASE_URL, key=import.meta.env.VITE_SUPABASE_ANON_KEY;
     if(!url||!key){setNotice('অর্ডার গ্রহণ এখনো চালু হয়নি। Backend সংযোগের জন্য Supabase সেটআপ প্রয়োজন। আপনার কার্ট সংরক্ষিত আছে।');return;}
-    if(!globalThis.crypto?.randomUUID){setNotice('এই Browser-এ নিরাপদ Order Request ID তৈরি করা যাচ্ছে না। আধুনিক Browser ব্যবহার করুন।');return;}
-    const fingerprint=JSON.stringify(order);
-    const attempt=orderAttemptRef.current?.fingerprint===fingerprint
-      ?orderAttemptRef.current
-      :{key:globalThis.crypto.randomUUID(),fingerprint};
-    orderAttemptRef.current=attempt;
+    if(!globalThis.crypto?.randomUUID||!globalThis.crypto?.subtle?.digest){setNotice('এই Browser-এ নিরাপদ Order Request ID তৈরি করা যাচ্ছে না। আধুনিক Browser ব্যবহার করুন।');return;}
     submitLockRef.current=true;
     setSubmitting(true);
     try{
+      const payloadText=JSON.stringify(order);
+      const digest=await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(payloadText));
+      const fingerprint=Array.from(new Uint8Array(digest)).map(byte=>byte.toString(16).padStart(2,'0')).join('');
+      let savedAttempt=orderAttemptRef.current;
+      if(!savedAttempt){
+        try{savedAttempt=JSON.parse(sessionStorage.getItem('raifaora-order-attempt')||'null');}catch{savedAttempt=null;}
+      }
+      const attempt=savedAttempt?.fingerprint===fingerprint
+        ?savedAttempt
+        :{key:globalThis.crypto.randomUUID(),fingerprint};
+      orderAttemptRef.current=attempt;
+      try{sessionStorage.setItem('raifaora-order-attempt',JSON.stringify(attempt));}catch{/* In-memory idempotency remains active if session storage is unavailable. */}
       const response=await fetch(url.replace(/\/$/,'')+'/rest/v1/rpc/submit_raifaora_order',{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key},body:JSON.stringify({p_order:order,p_idempotency_key:attempt.key})});
       if(!response.ok)throw new Error(await response.text());
       const receipt=await response.json();
       if(!receipt?.order_code||!Array.isArray(receipt.items))throw new Error('The order receipt could not be confirmed. Please contact support before retrying.');
       orderAttemptRef.current=null;
+      try{sessionStorage.removeItem('raifaora-order-attempt');}catch{/* Ignore unavailable session storage. */}
       setOrderResult(receipt);setCart([]);setCheckoutOpen(false);setCartOpen(false);setForm({name:'',phone:'',district:'',area:'',address:'',note:'',senderPhone:'',transactionId:''});
     }catch(err){console.error('RAIFAORA order submission failed:',err);const detail=String(err?.message||'Network request failed').replace(/\s+/g,' ').slice(0,220);setNotice('অর্ডার ব্যর্থ: '+detail+' একই তথ্য রেখে আবার চেষ্টা করলে duplicate order তৈরি হবে না।');}
     finally{submitLockRef.current=false;setSubmitting(false);}
