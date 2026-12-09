@@ -126,11 +126,14 @@ function App() {
   useEffect(()=>{
     if(!supabaseUrl||!supabaseKey)return;
     let active=true;
-    fetch(supabaseUrl+'/rest/v1/products?select=id,name,category,price,old_price,image,description,stock,active&id=like.RAI-BD-*&active=eq.true',{headers:supabaseHeaders})
+    fetch(supabaseUrl+'/rest/v1/products?select=id,name,category,price,old_price,image,description,stock,active&active=eq.true&order=created_at.asc',{headers:supabaseHeaders})
       .then(response=>{if(!response.ok)throw new Error('Catalogue request failed');return response.json();})
       .then(rows=>{
-        if(!active||!Array.isArray(rows)||rows.length===0)return;
-        const mapped=rows.map(row=>{
+        if(!active||!Array.isArray(rows))return;
+        // Only publish the five approved storefront departments. Legacy catalogue
+        // rows remain in the database for historic orders until they are reviewed.
+        const approvedCategories=new Set(categories.filter(item=>item.name!=='All products').map(item=>item.name));
+        const mapped=rows.filter(row=>approvedCategories.has(row.category)).map(row=>{
           const demo=demoProducts.find(item=>item.id===row.id)||{};
           return {...demo,id:row.id,name:row.name,category:row.category,price:Number(row.price),old:row.old_price==null?null:Number(row.old_price),image:row.image||demo.image||'',description:row.description||'',stock:Math.max(0,Number(row.stock)||0),active:row.active===true};
         });
