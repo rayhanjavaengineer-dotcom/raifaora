@@ -194,7 +194,7 @@ function App() {
     if(!cart.length)return;
     if(!/^01[3-9]\d{8}$/.test(form.phone.replace(/\s/g,''))){setNotice('সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন।');return;}
     if(payment!=='cod'&&((form.senderPhone.trim()&&!form.transactionId.trim())||(!form.senderPhone.trim()&&form.transactionId.trim()))){setNotice('পেমেন্টের Sender Number ও Transaction ID—দুটিই দিন, অথবা পেমেন্ট এখনো না করলে দুটিই খালি রাখুন।');return;}
-    const order={order_code:'RAI-'+crypto.randomUUID().replaceAll('-','').slice(0,12).toUpperCase(),customer_name:form.name,phone:form.phone,district:form.district,area:form.area,address:form.address,note:form.note,payment_method:payment,payment_sender:form.senderPhone,payment_transaction_id:form.transactionId,items:cart.map(({id,name,price,qty})=>({product_id:id,name,unit_price:price,quantity:qty})),subtotal,delivery_charge:delivery,total:subtotal+delivery,status:'pending'};
+    const order={order_code:'RAI-'+crypto.randomUUID().replaceAll('-','').slice(0,16).toUpperCase(),customer_name:form.name,phone:form.phone,district:form.district,area:form.area,address:form.address,note:form.note,payment_method:payment,payment_sender:form.senderPhone,payment_transaction_id:form.transactionId,items:cart.map(({id,name,price,qty})=>({product_id:id,name,unit_price:price,quantity:qty})),subtotal,delivery_charge:delivery,total:subtotal+delivery,status:'pending'};
     const url=import.meta.env.VITE_SUPABASE_URL, key=import.meta.env.VITE_SUPABASE_ANON_KEY;
     if(!url||!key){setNotice('অর্ডার গ্রহণ এখনো চালু হয়নি। Backend সংযোগের জন্য Supabase সেটআপ প্রয়োজন। আপনার কার্ট সংরক্ষিত আছে।');return;}
     setSubmitting(true);
