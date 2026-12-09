@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import raifaoraMonogram from './assets/raifaora-monogram.svg';
 import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Truck, ShieldCheck, Headphones, MessageCircle, ChevronDown, ChevronLeft, ChevronRight, Plus, Minus, Trash2, SlidersHorizontal, CheckCircle2 } from 'lucide-react';
 
@@ -110,6 +110,8 @@ function App() {
   const [payment,setPayment]=useState('cod'), [notice,setNotice]=useState(''), [submitting,setSubmitting]=useState(false);
   const [form,setForm]=useState({name:'',phone:'',district:'',area:'',address:'',note:'',senderPhone:'',transactionId:''});
   const [orderResult,setOrderResult]=useState(null);
+  const orderAttemptRef=useRef(null);
+  const submitLockRef=useRef(false);
   const [heroIndex,setHeroIndex]=useState(0);
   const [selectedProduct,setSelectedProduct]=useState(null);
   const [reviewSummaries,setReviewSummaries]=useState({});
@@ -191,21 +193,34 @@ function App() {
   const setField=(key,value)=>setForm(old=>({...old,[key]:value}));
   const submitOrder=async(e)=>{
     e.preventDefault();setNotice('');
-    if(!cart.length)return;
-    if(!/^01[3-9]\d{8}$/.test(form.phone.replace(/\s/g,''))){setNotice('সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন।');return;}
-    if(payment!=='cod'&&((form.senderPhone.trim()&&!form.transactionId.trim())||(!form.senderPhone.trim()&&form.transactionId.trim()))){setNotice('পেমেন্টের Sender Number ও Transaction ID—দুটিই দিন, অথবা পেমেন্ট এখনো না করলে দুটিই খালি রাখুন।');return;}
-    const order={customer_name:form.name,phone:form.phone,district:form.district,area:form.area,address:form.address,note:form.note,payment_method:payment,payment_sender:form.senderPhone,payment_transaction_id:form.transactionId,items:cart.map(({id,qty})=>({product_id:id,quantity:qty}))};
+    if(submitLockRef.current||!cart.length)return;
+    if(!/^01[3-9]\\d{8}$/.test(form.phone.replace(/\\s/g,''))){setNotice('সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন।');return;}
+    const sender=form.senderPhone.replace(/\\s/g,'');
+    const transactionId=form.transactionId.trim();
+    if(payment==='cod'&&(sender||transactionId)){setNotice('Cash on Delivery-এর ক্ষেত্রে Sender Number বা Transaction ID দেওয়ার প্রয়োজন নেই।');return;}
+    if(payment!=='cod'&&((sender&&!transactionId)||(!sender&&transactionId))){setNotice('পেমেন্টের Sender Number ও Transaction ID—দুটিই দিন, অথবা পেমেন্ট এখনো না করলে দুটিই খালি রাখুন।');return;}
+    if(payment!=='cod'&&sender&&!/^01[3-9]\\d{8}$/.test(sender)){setNotice('সঠিক ১১ সংখ্যার বাংলাদেশি Sender Number দিন।');return;}
+    if(transactionId&&!/^[A-Za-z0-9._-]{4,100}$/.test(transactionId)){setNotice('Transaction ID ৪–১০০ অক্ষরের বৈধ ফরম্যাটে দিন।');return;}
+    const order={customer_name:form.name,phone:form.phone,district:form.district,area:form.area,address:form.address,note:form.note,payment_method:payment,payment_sender:sender,payment_transaction_id:transactionId,items:cart.map(({id,qty})=>({product_id:id,quantity:qty}))};
     const url=import.meta.env.VITE_SUPABASE_URL, key=import.meta.env.VITE_SUPABASE_ANON_KEY;
     if(!url||!key){setNotice('অর্ডার গ্রহণ এখনো চালু হয়নি। Backend সংযোগের জন্য Supabase সেটআপ প্রয়োজন। আপনার কার্ট সংরক্ষিত আছে।');return;}
+    if(!globalThis.crypto?.randomUUID){setNotice('এই Browser-এ নিরাপদ Order Request ID তৈরি করা যাচ্ছে না। আধুনিক Browser ব্যবহার করুন।');return;}
+    const fingerprint=JSON.stringify(order);
+    const attempt=orderAttemptRef.current?.fingerprint===fingerprint
+      ?orderAttemptRef.current
+      :{key:globalThis.crypto.randomUUID(),fingerprint};
+    orderAttemptRef.current=attempt;
+    submitLockRef.current=true;
     setSubmitting(true);
     try{
-      const response=await fetch(url.replace(/\/$/,'')+'/rest/v1/rpc/submit_raifaora_order',{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key},body:JSON.stringify({p_order:order})});
+      const response=await fetch(url.replace(/\\/$/,'')+'/rest/v1/rpc/submit_raifaora_order',{method:'POST',headers:{'Content-Type':'application/json','apikey':key,'Authorization':'Bearer '+key},body:JSON.stringify({p_order:order,p_idempotency_key:attempt.key})});
       if(!response.ok)throw new Error(await response.text());
       const receipt=await response.json();
       if(!receipt?.order_code||!Array.isArray(receipt.items))throw new Error('The order receipt could not be confirmed. Please contact support before retrying.');
+      orderAttemptRef.current=null;
       setOrderResult(receipt);setCart([]);setCheckoutOpen(false);setCartOpen(false);setForm({name:'',phone:'',district:'',area:'',address:'',note:'',senderPhone:'',transactionId:''});
-    }catch(err){console.error('RAIFAORA order submission failed:',err);const detail=String(err?.message||'Network request failed').replace(/\s+/g,' ').slice(0,220);setNotice('অর্ডার ব্যর্থ: '+detail);}
-    finally{setSubmitting(false);}
+    }catch(err){console.error('RAIFAORA order submission failed:',err);const detail=String(err?.message||'Network request failed').replace(/\\s+/g,' ').slice(0,220);setNotice('অর্ডার ব্যর্থ: '+detail+' একই তথ্য রেখে আবার চেষ্টা করলে duplicate order তৈরি হবে না।');}
+    finally{submitLockRef.current=false;setSubmitting(false);}
   };
   const renderProductCard=(p)=><article className="product-card interactive-product-card" key={p.id} role="button" tabIndex={0} onClick={()=>setSelectedProduct(p)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setSelectedProduct(p);}}}><div className="product-image"><img src={photo(p.image,700)} alt={p.name}/>{p.tag&&<span className="tag">{p.tag}</span>}<button className="quick-add" onClick={e=>{e.stopPropagation();add(p);}} disabled={!p.stock}><span>{p.stock?"ADD TO BAG":"DEMO ONLY"}</span>{p.stock?<Plus size={17}/>:null}</button><button className="wish" aria-label="Wishlist" onClick={e=>e.stopPropagation()}><Heart size={17}/></button><span className="product-view-hint">VIEW DETAILS</span></div><div className="product-info"><div><span className="product-category">{p.category}</span><h3>{p.name}</h3><div className="product-card-rating">{reviewSummaries[p.id]?.review_count?<><span className="stars">★★★★★</span><b>{reviewSummaries[p.id].average_rating}</b><small>({reviewSummaries[p.id].review_count})</small></>:<small>Be the first to review</small>}</div><p className="product-desc">{p.description}</p></div><div className="price">{money(p.price)}{p.old&&<del>{money(p.old)}</del>}</div></div></article>;
   const bn=lang==='বাং';
