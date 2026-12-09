@@ -62,6 +62,6 @@ on conflict (id) do update set
   old_price = excluded.old_price,
   image = excluded.image,
   description = excluded.description,
-  active = true,
-  stock = 0;
+  -- Preserve existing operational flags and inventory on re-run.
+  -- New demo rows already receive active=true and stock=0 from INSERT values.
 -- These rows remain demo-only until replaced with verified supplier inventory.
