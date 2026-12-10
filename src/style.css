@@ -943,3 +943,21 @@ main{overflow:clip}
 @media(prefers-reduced-motion:reduce){
  .hero-editorial .btn.gold,.hero-editorial .hero-arrows button,.category-card img,.product-card,.brand-monogram{transition:none!important}
 }
+
+
+/* Launch safety: catalogue states, keyboard-friendly product actions and wishlist */
+.product-card .product-view-hint{border:0;cursor:pointer;font:inherit;font-size:8px;letter-spacing:1.3px;opacity:1;transform:none}
+.product-card:hover .product-view-hint,.product-card:focus-within .product-view-hint{background:#d4af37;color:#0b3d2e}
+.wish.active{background:#d4af37;color:#0b3d2e}
+.wish:focus-visible,.product-view-hint:focus-visible,.quick-add:focus-visible{outline:2px solid #d4af37;outline-offset:3px}
+.icon-btn{position:relative}
+.icon-btn i{position:absolute;right:-5px;top:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:12px;background:#d4af37;color:#0b3d2e;font-size:9px;font-style:normal;font-weight:700;display:grid;place-items:center}
+.wishlist-panel .wishlist-item-actions{display:flex;gap:8px;margin-top:8px}
+.wishlist-item-actions button{border:1px solid #d8d2c3;background:transparent;color:#0b3d2e;padding:6px 9px;font-size:9px;letter-spacing:.8px;cursor:pointer}
+.wishlist-item-actions button:hover{background:#0b3d2e;color:#fff}
+.catalogue-state{padding:22px;background:#fffefa;color:#536257;border:1px solid #e7e2d6;font-size:13px;line-height:1.8}
+.catalogue-error{border-left:3px solid #a34b3f;color:#793b32;background:#fff8f6}
+@media(max-width:640px){
+ .product-card .product-view-hint{font-size:6px;padding:6px 7px;left:7px;bottom:7px}
+ .wishlist-panel .cart-item{align-items:flex-start}
+}
