@@ -80,10 +80,11 @@ Replace the placeholder with the exact reviewed UUID. Never publish based only o
 
 Only after migration 008 is successfully applied to Staging:
 1. Open Vercel project `raifaora` → Settings → Environment Variables.
-2. Add `VITE_REVIEWS_ENABLED` with value `true`.
-3. Scope it only to Preview and the branch `audit/production-readiness-fixes`.
-4. Redeploy the latest Preview deployment.
-5. Leave the Production value unset/false until the Production database has the reviewed migration and the owner explicitly approves launch.
+2. Add `VITE_DEMO_CATALOG_ENABLED` with value `true` so only the Staging Preview can display its demo records.
+3. Add `VITE_REVIEWS_ENABLED` with value `true` only after migration 008 has been applied successfully to Staging.
+4. Scope both variables only to Preview and the branch `audit/production-readiness-fixes`.
+5. Redeploy the latest Preview deployment.
+6. Leave both Production values unset/false. Production filters known demo product IDs even if they are accidentally left active.
 
 Do not share or paste Supabase keys into chat. The anon key is public browser configuration; service-role/secret keys must never be placed in any `VITE_*` variable.
 
