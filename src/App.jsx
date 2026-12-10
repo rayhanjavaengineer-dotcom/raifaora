@@ -125,6 +125,31 @@ function App() {
   const [reviewNotice,setReviewNotice]=useState('');
   const [reviewRating,setReviewRating]=useState(5);
   const [reviewForm,setReviewForm]=useState({orderCode:'',phone:'',text:''});
+  const overlayHistoryRef=useRef(false);
+  useEffect(()=>{
+    const hasOverlay=Boolean(checkoutOpen||orderResult||selectedProduct||cartOpen||wishlistOpen||searchOpen||menuOpen);
+    const closeTopOverlay=()=>{
+      if(!overlayHistoryRef.current)return;
+      overlayHistoryRef.current=false;
+      if(checkoutOpen){setCheckoutOpen(false);return;}
+      if(orderResult){setOrderResult(null);return;}
+      if(selectedProduct){setSelectedProduct(null);return;}
+      if(cartOpen){setCartOpen(false);return;}
+      if(wishlistOpen){setWishlistOpen(false);return;}
+      if(searchOpen){setSearchOpen(false);return;}
+      if(menuOpen){setMenuOpen(false);}
+    };
+    const onPopState=()=>closeTopOverlay();
+    window.addEventListener('popstate',onPopState);
+    if(hasOverlay&&!overlayHistoryRef.current){
+      window.history.pushState({raifaoraOverlay:true},'',window.location.href);
+      overlayHistoryRef.current=true;
+    }else if(!hasOverlay&&overlayHistoryRef.current){
+      overlayHistoryRef.current=false;
+      if(window.history.state?.raifaoraOverlay)window.history.back();
+    }
+    return()=>window.removeEventListener('popstate',onPopState);
+  },[checkoutOpen,orderResult,selectedProduct,cartOpen,wishlistOpen,searchOpen,menuOpen]);
   const supabaseUrl=import.meta.env.VITE_SUPABASE_URL;
   const supabaseKey=import.meta.env.VITE_SUPABASE_ANON_KEY;
   const reviewsEnabled=import.meta.env.VITE_REVIEWS_ENABLED==='true';
