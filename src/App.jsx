@@ -128,6 +128,7 @@ function App() {
   const supabaseUrl=import.meta.env.VITE_SUPABASE_URL;
   const supabaseKey=import.meta.env.VITE_SUPABASE_ANON_KEY;
   const reviewsEnabled=import.meta.env.VITE_REVIEWS_ENABLED==='true';
+  const demoCatalogEnabled=import.meta.env.VITE_DEMO_CATALOG_ENABLED==='true';
   const supabaseHeaders={apikey:supabaseKey,Authorization:'Bearer '+supabaseKey};
   useEffect(()=>{
     let active=true;
@@ -135,12 +136,13 @@ function App() {
     fetch(supabaseUrl+'/rest/v1/products?select=id,name,category,price,old_price,image,description,stock,active&active=eq.true&order=created_at.asc',{headers:supabaseHeaders})
       .then(response=>{if(!response.ok)throw new Error('Catalogue request failed');return response.json();})
       .then(rows=>{
-        if(!active||!Array.isArray(rows))return;
+        if(!active)return;
+        if(!Array.isArray(rows))throw new Error('Catalogue response was invalid');
         // Only publish the five approved storefront departments. Legacy catalogue
         // rows remain in the database for historic orders until they are reviewed.
         const approvedCategories=new Set(categories.filter(item=>item.name!=='All products').map(item=>item.name));
-        const mapped=rows.filter(row=>approvedCategories.has(row.category)).map(row=>{
-          const demo=demoProducts.find(item=>item.id===row.id)||{};
+        const mapped=rows.filter(row=>approvedCategories.has(row.category)&&(demoCatalogEnabled||!demoProducts.some(item=>item.id===row.id))).map(row=>{
+          const demo=demoCatalogEnabled?(demoProducts.find(item=>item.id===row.id)||{}):{};
           return {...demo,id:row.id,name:row.name,category:row.category,price:Number(row.price),old:row.old_price==null?null:Number(row.old_price),image:row.image||demo.image||'',description:row.description||'',stock:Math.max(0,Number(row.stock)||0),active:row.active===true};
         });
         setProducts(mapped);
@@ -279,7 +281,7 @@ function App() {
 
       <section className="section products" id="shop"><div className="section-head"><div><span className="eyebrow">THE COMPLETE RAIFAORA EDIT</span><h2>{bn?<>বাংলাদেশি <em>পণ্যের সংগ্রহ</em></>:<>Shop the <em>Collection.</em></>}</h2><p>50 demo products across Kids, Women, Men, Kitchen and Bedroom.</p></div><span className="product-count">{filtered.length} PRODUCTS</span></div>
         <div className="catalog-tools"><div className="category-pills">{categories.map(c=><button className={category===c.name?'active':''} key={c.name} onClick={()=>setCategory(c.name)}>{bn?c.bn:c.name}</button>)}</div><label className="sort-control"><SlidersHorizontal size={15}/><select value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option></select></label></div>
-         <p className="catalog-demo-note">STAGING CATALOGUE — Sample listings are for internal testing only. Confirm supplier, origin, product specifications, image rights, prices and stock before public launch. Demo products must remain inactive in Production.</p>
+         {demoCatalogEnabled&&<p className="catalog-demo-note">STAGING DEMO CATALOGUE — Sample listings are for internal testing only. Confirm supplier, origin, product specifications, image rights, prices and stock before public launch. Demo products must remain inactive in Production.</p>}
          {catalogueStatus==='loading'&&<p className="catalogue-state" role="status">পণ্যের তালিকা লোড হচ্ছে...</p>}{catalogueStatus==='error'&&<p className="catalogue-state catalogue-error" role="alert">পণ্যের তালিকা এখন পাওয়া যাচ্ছে না। নিরাপত্তার জন্য কোনো Demo Product দেখানো বা অর্ডার নেওয়া হচ্ছে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন।</p>}{catalogueStatus==='ready'&&<>{query&&<p className="results">Showing matches for “{query}”</p>}<div className="product-grid">{filtered.map(p=>renderProductCard(p))}</div>{filtered.length===0&&<p className="empty">No products found. Try another search.</p>}</>}</section>
 
       <section className="story" id="story"><div className="story-image"><img src={photo('photo-1616486338812-3dadae4b4ace',1100)} alt="Curated home interior"/><div className="round-stamp">LIVE WELL<br/>EVERY DAY<br/>RAIFAORA</div></div><div className="story-copy"><span className="eyebrow">A THOUGHTFUL WAY TO SHOP</span><h2>{bn?<>ছোট ছোট ভালো জিনিস<br/>প্রতিদিনকে করে <em>আরও সুন্দর।</em></>:<>Good things make<br/>everyday <em>better.</em></>}</h2><p>We believe the things you bring into your home should earn their place. RAIFAORA is a growing collection of considered essentials — chosen to bring ease, warmth and a little delight to everyday life.</p><p className="bangla">আপনার প্রতিদিনের জীবনকে আরও সুন্দর ও সহজ করে তুলতেই আমাদের এই আয়োজন।</p><a className="btn dark" href="#categories">GET TO KNOW US <ArrowUpRight size={16}/></a></div></section>
