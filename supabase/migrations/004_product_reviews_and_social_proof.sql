@@ -52,7 +52,7 @@ begin
   select * into matched_order
   from public.orders
   where order_code = trim(p_order_code)
-    and regexp_replace(phone, '\\s', '', 'g') = regexp_replace(trim(p_phone), '\\s', '', 'g')
+    and regexp_replace(phone, '[[:space:]]', '', 'g') = regexp_replace(trim(p_phone), '[[:space:]]', '', 'g')
     and status in ('delivered','completed')
   limit 1;
 
