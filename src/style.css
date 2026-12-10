@@ -961,3 +961,5 @@ main{overflow:clip}
  .product-card .product-view-hint{font-size:6px;padding:6px 7px;left:7px;bottom:7px}
  .wishlist-panel .cart-item{align-items:flex-start}
 }
+
+.review-moderation-note{padding:16px 18px;background:#f8f6ee;border-left:3px solid #d4af37;color:#526056;font-size:12px;line-height:1.8}
