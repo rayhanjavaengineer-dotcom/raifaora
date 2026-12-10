@@ -71,9 +71,11 @@ Never expose service-role keys or other secrets in browser code. Preview and Pro
 6. Enable public indexing and marketing tracking.
 7. Begin a controlled soft launch, monitor orders/errors, then scale campaigns.
 
-## Current known follow-ups
-- Repair product-card semantics and make Wishlist functional or explicitly unavailable.
-- Review catalogue fallback behavior so Production never displays demo content after API failure.
-- Audit review eligibility and abuse protections.
-- Add automated tests for storefront interactions and release-critical flows.
-- Re-run build and CI after each change.
+## Current implementation status
+- Product-card semantics corrected; Wishlist add/remove, saved state and drawer implemented.
+- Catalogue now fails closed: no local demo fallback, and checkout is blocked until the database catalogue loads.
+- Known demo IDs are excluded unless the explicit Staging-only `VITE_DEMO_CATALOG_ENABLED=true` flag is enabled.
+- Review submissions are gated behind `VITE_REVIEWS_ENABLED=true`; migration 008 adds unpublished-by-default moderation and a per-phone submission limit.
+- GitHub Actions production build passed on the current source implementation. Functional browser smoke tests and database migration verification are still required.
+- Apply migration 008 to Staging and add the two Preview-only flags before enabling the updated Staging review/demo workflow.
+- Keep Production migrations, Production environment variables, PR merges and public launch approval separate.
