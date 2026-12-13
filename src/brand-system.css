@@ -663,3 +663,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
   .hero-carousel .hero-img,.hero-carousel .hero-progress i,.category-card-led .category-photo{transition:none!important}
 }
+
+
+/* Premium empty-catalog presentation: no raw zero-count storefront state. */
+.catalog-empty{max-width:900px;margin:12px auto 0;padding:clamp(28px,5vw,54px);border:1px solid rgba(11,61,46,.12);background:linear-gradient(135deg,#fffefa 0%,#f0ecdf 100%);text-align:center;box-shadow:0 14px 38px rgba(19,48,35,.045)}
+.catalog-empty-kicker{display:inline-block;color:#987a39;font-size:8px;letter-spacing:2px;font-weight:700}
+.catalog-empty h3{margin:15px 0 10px;color:#123b2d;font:500 clamp(27px,3.5vw,40px)/1.15 'Playfair Display',serif}
+.catalog-empty p{max-width:620px;margin:0 auto;color:#68736a;font-size:12px;line-height:1.85}
+.catalog-empty-link{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:13px 18px;background:#0b3d2e;color:#fff;font-size:8px;letter-spacing:1.2px;font-weight:700}
+.catalog-empty-link:hover{background:#174c3b}
