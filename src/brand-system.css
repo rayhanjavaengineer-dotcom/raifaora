@@ -609,7 +609,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .premium-header .nav{top:68px;left:0;right:0;max-height:calc(100dvh - 68px);overflow-y:auto;z-index:42}
   .searchbar{top:68px}
   .hero-carousel{height:clamp(390px,109vw,425px);min-height:clamp(390px,109vw,425px);max-height:425px}
-  .hero-carousel .hero-visual{position:absolute;inset:0;z-index:-2;overflow:hidden}
+  .hero-carousel .hero-visual{position:absolute;inset:0;z-index:0;overflow:hidden}
   .hero-carousel .hero-visual .hero-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
   .hero-carousel .hero-content{left:5.5%;right:5.5%;top:43%;width:auto;max-width:430px;transform:translateY(-43%)}
   .hero-carousel .hero-kicker{font-size:7px;letter-spacing:1.1px;line-height:1.4}
