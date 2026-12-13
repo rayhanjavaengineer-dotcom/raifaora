@@ -218,6 +218,10 @@ function App() {
     <main>
       <section className="hero hero-editorial hero-product-led hero-carousel" aria-label="RAIFAORA collection highlights" onFocusCapture={()=>setHeroPaused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setHeroPaused(false);}}>
         <div className="hero-visual" aria-hidden="true">{heroSlides.map((slide,index)=><img className={index===heroIndex?"hero-img active":"hero-img"} key={slide.key} src={slide.image} alt="" style={{objectPosition:slide.position}} loading={index===0?"eager":"lazy"} fetchPriority={index===0?"high":"auto"} decoding="async" />)}</div>
+        <div className={heroIndex===0?"hero-kitchen-collage active":"hero-kitchen-collage"} aria-hidden="true">
+          <div className="kitchen-collage-main"><img src="https://rflbd.com/index.php/Application/storage/app/public/relativeContentPath/products/8de7b681c104c657ba7232dcb49f51142.jpg" alt="" loading="lazy" decoding="async"/></div>
+          <div className="kitchen-collage-secondary"><img src="https://rflbd.com/index.php/Application/storage/app/public/relativeContentPath/products/5ff4ad32a71bcd831560abc3acba40653.jpg" alt="" loading="lazy" decoding="async"/><img src="https://rflbd.com/index.php/Application/storage/app/public/relativeContentPath/products/626263869266e41039bd2347b91c3b4c4.jpg" alt="" loading="lazy" decoding="async"/></div>
+        </div>
         <div className="hero-shade" aria-hidden="true"></div>
         <div className="hero-content" key={heroSlides[heroIndex].key}>
           <span className="eyebrow light hero-kicker">{bn?'রাইফাওরা · '+heroSlides[heroIndex].category:'RAIFAORA · '+(heroSlides[heroIndex].displayLabel||heroSlides[heroIndex].category.toUpperCase())}</span>
