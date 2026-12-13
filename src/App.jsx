@@ -263,36 +263,36 @@ function App() {
     </main>
     <footer className="premium-footer">
   <div className="footer-trust-strip">
-    <div><span className="footer-trust-icon"><Truck size={19}/></span><span><b>Nationwide delivery</b><small>Across Bangladesh</small></span></div>
-    <div><span className="footer-trust-icon"><Headphones size={19}/></span><span><b>Here to help</b><small>Customer support</small></span></div>
-    <div><span className="footer-trust-icon"><ShieldCheck size={19}/></span><span><b>Thoughtful shopping</b><small>Clear product information</small></span></div>
+    <div><span className="footer-trust-icon"><Truck size={19}/></span><span><b>{bn?"সারা দেশে ডেলিভারি":"Nationwide delivery"}</b><small>{bn?"বাংলাদেশজুড়ে":"Across Bangladesh"}</small></span></div>
+    <div><span className="footer-trust-icon"><Headphones size={19}/></span><span><b>{bn?"সহায়তায় পাশে আছি":"Here to help"}</b><small>{bn?"গ্রাহকসেবা":"Customer support"}</small></span></div>
+    <div><span className="footer-trust-icon"><ShieldCheck size={19}/></span><span><b>{bn?"যত্নশীল কেনাকাটা":"Thoughtful shopping"}</b><small>{bn?"পণ্যের স্বচ্ছ তথ্য":"Clear product information"}</small></span></div>
   </div>
   <div className="footer-main">
     <div className="footer-brand-block">
       <a className="brand footer-logo" href="#" aria-label="RAIFAORA home"><img className="brand-monogram" src={raifaoraMonogram} alt="RAIFAORA logo"/><span className="brand-name">RAIFAORA<small>SMART SHOPPING. BETTER LIVING.</small></span></a>
-      <p className="footer-brand-copy">Thoughtful essentials for a better everyday. Discover considered finds for every corner of life.</p>
-      <div className="footer-location"><span className="footer-location-dot"></span> BASED IN BANGLADESH <span>·</span> NATIONWIDE DELIVERY</div>
+      <p className="footer-brand-copy">{bn?"প্রতিদিনের জীবনকে আরও সুন্দর করতে যত্নে বাছাই করা প্রয়োজনীয় পণ্য।":"Thoughtful essentials for a better everyday. Discover considered finds for every corner of life."}</p>
+      <div className="footer-location"><span className="footer-location-dot"></span>{bn?"বাংলাদেশে অবস্থিত":"BASED IN BANGLADESH"} <span>·</span> {bn?"সারা দেশে ডেলিভারি":"NATIONWIDE DELIVERY"}</div>
     </div>
     <div className="footer-link-column">
-      <h4>DISCOVER</h4>
-      <a href="#shop">Shop all products <ArrowUpRight size={13}/></a>
-      <a href="#categories">Explore categories <ArrowUpRight size={13}/></a>
-      <a href="#shop">Shop the collection <ArrowUpRight size={13}/></a>
-      <a href="#story">Our story <ArrowUpRight size={13}/></a>
+      <h4>{bn?"ঘুরে দেখুন":"DISCOVER"}</h4>
+      <a href="#shop">{bn?"সব পণ্য":"Shop all products"} <ArrowUpRight size={13}/></a>
+      <a href="#categories">{bn?"বিভাগসমূহ":"Explore categories"} <ArrowUpRight size={13}/></a>
+      <a href="#shop">{bn?"সম্পূর্ণ সংগ্রহ":"Shop the collection"} <ArrowUpRight size={13}/></a>
+      <a href="#story">{bn?"আমাদের গল্প":"Our story"} <ArrowUpRight size={13}/></a>
     </div>
     <div className="footer-link-column">
-      <h4>CUSTOMER CARE</h4>
-      <a href="#contact">Contact & support <ArrowUpRight size={13}/></a>
-      <a href="#shop">Product information <ArrowUpRight size={13}/></a>
-      <a href="#contact">Delivery across Bangladesh <ArrowUpRight size={13}/></a>
+      <h4>{bn?"গ্রাহকসেবা":"CUSTOMER CARE"}</h4>
+      <a href="#contact">{bn?"যোগাযোগ ও সহায়তা":"Contact & support"} <ArrowUpRight size={13}/></a>
+      <a href="#shop">{bn?"পণ্যের তথ্য":"Product information"} <ArrowUpRight size={13}/></a>
+      <a href="#contact">{bn?"বাংলাদেশজুড়ে ডেলিভারি":"Delivery across Bangladesh"} <ArrowUpRight size={13}/></a>
     </div>
     <div className="footer-social-block">
-      <span className="footer-kicker">CONNECT WITH RAIFAORA</span>
-      <h3>Follow our journey.</h3>
-      <p>Discover new arrivals, thoughtful finds and everyday inspiration.</p>
+      <span className="footer-kicker">{bn?"RAIFAORA-র সঙ্গে যুক্ত থাকুন":"CONNECT WITH RAIFAORA"}</span>
+      <h3>{bn?"আমাদের পথচলায় সঙ্গী হোন।":"Follow our journey."}</h3>
+      <p>{bn?"নতুন পণ্য, বাছাই করা সংগ্রহ ও প্রতিদিনের অনুপ্রেরণা আবিষ্কার করুন।":"Discover new arrivals, thoughtful finds and everyday inspiration."}</p>
       <div className="footer-social-links">
-        {import.meta.env.VITE_FACEBOOK_URL ? <a href={import.meta.env.VITE_FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="RAIFAORA on Facebook"><span className="social-icon social-facebook">f</span><span><b>Facebook</b><small>Follow our page</small></span><ArrowUpRight size={15}/></a> : <span className="footer-social-soon"><span className="social-icon social-facebook">f</span><span><b>Facebook</b><small>Coming soon</small></span></span>}
-        {import.meta.env.VITE_INSTAGRAM_URL ? <a href={import.meta.env.VITE_INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="RAIFAORA on Instagram"><span className="social-icon social-instagram">◎</span><span><b>Instagram</b><small>Follow our profile</small></span><ArrowUpRight size={15}/></a> : <span className="footer-social-soon"><span className="social-icon social-instagram">◎</span><span><b>Instagram</b><small>Coming soon</small></span></span>}
+        {import.meta.env.VITE_FACEBOOK_URL ? <a href={import.meta.env.VITE_FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="RAIFAORA on Facebook"><span className="social-icon social-facebook">f</span><span><b>Facebook</b><small>{bn?"আমাদের পেজ অনুসরণ করুন":"Follow our page"}</small></span><ArrowUpRight size={15}/></a> : <span className="footer-social-soon"><span className="social-icon social-facebook">f</span><span><b>Facebook</b><small>{bn?"শিগগিরই আসছে":"Coming soon"}</small></span></span>}
+        {import.meta.env.VITE_INSTAGRAM_URL ? <a href={import.meta.env.VITE_INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="RAIFAORA on Instagram"><span className="social-icon social-instagram">◎</span><span><b>Instagram</b><small>{bn?"আমাদের প্রোফাইল অনুসরণ করুন":"Follow our profile"}</small></span><ArrowUpRight size={15}/></a> : <span className="footer-social-soon"><span className="social-icon social-instagram">◎</span><span><b>Instagram</b><small>Coming soon</small></span></span>}
       </div>
     </div>
   </div>
