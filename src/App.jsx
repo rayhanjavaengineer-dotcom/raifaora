@@ -27,7 +27,7 @@ function App() {
   const [menuOpen,setMenuOpen]=useState(false), [searchOpen,setSearchOpen]=useState(false), [query,setQuery]=useState('');
   const [wishlistOpen,setWishlistOpen]=useState(false), [wishlist,setWishlist]=useState(readWishlist);
   const [lang,setLang]=useState('EN'), [category,setCategory]=useState('All products'), [sort,setSort]=useState('featured');
-  const [heroIndex,setHeroIndex]=useState(0), [heroPaused,setHeroPaused]=useState(()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
+  const [heroIndex,setHeroIndex]=useState(0), [heroPaused,setHeroPaused]=useState(false);
   const [cart,setCart]=useState(readCart), [cartOpen,setCartOpen]=useState(false), [checkoutOpen,setCheckoutOpen]=useState(false);
   const [products,setProducts]=useState([]);
   const [catalogueStatus,setCatalogueStatus]=useState('loading');
@@ -85,14 +85,11 @@ function App() {
   },[checkoutOpen,orderResult,selectedProduct,cartOpen,wishlistOpen,searchOpen,menuOpen]);
   useEffect(()=>{
     if(heroPaused)return;
-    let timer=null;
-    const start=()=>{if(timer===null&&!document.hidden)timer=window.setInterval(()=>setHeroIndex(index=>(index+1)%heroSlides.length),6500);};
-    const stop=()=>{if(timer!==null){window.clearInterval(timer);timer=null;}};
-    const onVisibility=()=>{if(document.hidden)stop();else start();};
-    start();
-    document.addEventListener('visibilitychange',onVisibility);
-    return ()=>{stop();document.removeEventListener('visibilitychange',onVisibility);};
-  },[heroPaused]);
+    const timer=window.setTimeout(()=>{
+      setHeroIndex(current=>(current+1)%heroSlides.length);
+    },5000);
+    return ()=>window.clearTimeout(timer);
+  },[heroPaused,heroIndex]);
   const supabaseUrl=import.meta.env.VITE_SUPABASE_URL;
   const supabaseKey=import.meta.env.VITE_SUPABASE_ANON_KEY;
   const reviewsEnabled=import.meta.env.VITE_REVIEWS_ENABLED==='true';
@@ -218,7 +215,7 @@ function App() {
       <button className="icon-btn mobile-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label={bn?"মেনু খুলুন বা বন্ধ করুন":"Toggle menu"}>{menuOpen?<X/>:<Menu/>}</button>
       <a className="brand" href="#" aria-label={bn?"RAIFAORA হোম":"RAIFAORA home"}><span className="brand-emblem"><img className="brand-monogram" src={raifaoraMonogram} alt="RAIFAORA R monogram"/><span className="brand-emblem-glint" aria-hidden="true"></span></span><span className="brand-name">RAIFAORA<small>SMART SHOPPING. BETTER LIVING.</small></span></a>
       <nav className={menuOpen?'nav open':'nav'} aria-label={bn?"প্রধান নেভিগেশন":"Main navigation"}><a href="#shop" onClick={()=>setMenuOpen(false)}>{bn?"শপ":"Shop"} <ChevronDown size={13}/></a><a href="#categories" onClick={()=>setMenuOpen(false)}>{bn?"বিভাগসমূহ":"Categories"}</a><a href="#story" onClick={()=>setMenuOpen(false)}>{bn?"আমাদের গল্প":"Our Story"}</a><a href="#contact" onClick={()=>setMenuOpen(false)}>{bn?"যোগাযোগ":"Contact"}</a></nav>
-      <div className="actions"><button className="language-switch" type="button" onClick={()=>setLang(bn?'EN':'বাং')} aria-label={bn?"Switch language to English":"Switch language to Bangla"}><span className={!bn?"selected":""}>EN</span><i aria-hidden="true"></i><span className={bn?"selected":""}>বাংলা</span></button><button className="icon-btn search-action" onClick={()=>setSearchOpen(!searchOpen)} aria-label="Search"><Search/></button><button className="icon-btn wishlist-action" onClick={()=>setWishlistOpen(true)} aria-label={'Wishlist, '+wishlist.length+' saved products'}><Heart/>{wishlist.length>0&&<i>{wishlist.length}</i>}</button><button className="icon-btn bag" onClick={()=>setCartOpen(true)} aria-label={'Shopping bag, '+count+' items'}><ShoppingBag/>{count>0&&<i>{count}</i>}</button></div>
+      <div className="actions"><button className="language-switch" type="button" onClick={()=>setLang(current=>current==='EN'?'বাং':'EN')} aria-label={bn?"Switch language to English":"Switch language to Bangla"}><span className={!bn?"selected":""}>EN</span><i aria-hidden="true"></i><span className={bn?"selected":""}>বাংলা</span></button><button className="icon-btn search-action" onClick={()=>setSearchOpen(!searchOpen)} aria-label="Search"><Search/></button><button className="icon-btn wishlist-action" onClick={()=>setWishlistOpen(true)} aria-label={'Wishlist, '+wishlist.length+' saved products'}><Heart/>{wishlist.length>0&&<i>{wishlist.length}</i>}</button><button className="icon-btn bag" onClick={()=>setCartOpen(true)} aria-label={'Shopping bag, '+count+' items'}><ShoppingBag/>{count>0&&<i>{count}</i>}</button></div>
     </header>
     {searchOpen&&<div className="searchbar"><Search size={18}/><input autoFocus placeholder={bn?"পণ্য খুঁজুন...":"Search products..."} value={query} onChange={e=>setQuery(e.target.value)}/><button onClick={()=>{setSearchOpen(false);setQuery('')}}><X size={18}/></button></div>}
     <main>
