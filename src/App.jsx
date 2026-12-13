@@ -86,12 +86,7 @@ const demoProducts = [
   { id:'RAI-BD-049', name:"King Size Mosquito Net", category:"Bedroom", price:1999, old:null, image:"photo-1616594039964-ae9021a400a0", tag:"DEMO", description:"King-size mosquito-net combo reference from a Bangladesh bedding retailer.", stock:0, featured:false, bestSeller:false },
   { id:'RAI-BD-050', name:"Soft Bath Sheet Towel", category:"Bedroom", price:1350, old:null, image:"photo-1617104678098-de229db51175", tag:"DEMO", description:"Bath-sheet price reference from Hometex Bangladesh.", stock:0, featured:false, bestSeller:false }
 ];
-const heroSlides = [
-  { image: "photo-1617137968427-85924c800a22", alt: "Editorial menswear portrait", kicker: "THE MODERN BANGLADESHI EDIT", title: "A sense of|everyday occasion.", bnTitle: "প্রতিদিনের সাজে|নিজস্ব আভিজাত্য।", description: "A considered approach to dressing, living and the details that make a day feel special.", bnDescription: "পোশাক, ঘর ও প্রতিদিনের ছোট ছোট পছন্দে থাকুক রুচি আর স্বাচ্ছন্দ্য।", label: "DISCOVER THE EDIT" },
-  { image: "photo-1539109136881-3be0616acf4b", alt: "Woman in contemporary fashion editorial", kicker: "THE WOMEN’S EDIT", title: "Quiet confidence.|Beautifully expressed.", bnTitle: "স্নিগ্ধ সৌন্দর্য,|নিজস্ব প্রকাশ।", description: "Explore a thoughtful point of view on personal style, with room for your own expression.", bnDescription: "নিজের রুচি ও স্বাচ্ছন্দ্যকে গুরুত্ব দিয়ে সাজানো একটি নির্বাচিত আয়োজন।", label: "EXPLORE WOMEN" },
-  { image: "photo-1616486338812-3dadae4b4ace", alt: "Calm, considered home interior", kicker: "THE ART OF LIVING", title: "Make room for|the everyday beautiful.", bnTitle: "প্রতিদিনের মাঝে|সৌন্দর্যের জায়গা।", description: "Thoughtful details for the spaces you call home — selected with care, made to feel like yours.", bnDescription: "আপনার ঘরের প্রতিটি কোণে যত্নে বেছে নেওয়া সুন্দর ও প্রয়োজনীয় অনুষঙ্গ।", label: "EXPLORE HOME" }
-];
-const photo = (id,w=900) => id && id.startsWith('http') ? id : id && id.startsWith('photo-') && !id.includes(' ') ? 'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w='+w+'&q=85' : 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w='+w+'&q=85';
+const photo = (id,w=900) => id && id.startsWith('http') ? id : id && id.startsWith('photo-') && !id.includes(' ') ? 'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w='+w+'&q=85' : '';
 const money = n => '৳'+Number(n||0).toLocaleString('en-BD');
 const readCart = () => { try { return JSON.parse(localStorage.getItem('raifaora-cart')||'[]'); } catch { return []; } };
 const readWishlist = () => { try { const value=JSON.parse(localStorage.getItem('raifaora-wishlist')||'[]'); return Array.isArray(value)?value.filter(id=>typeof id==='string'):[]; } catch { return []; } };
@@ -108,7 +103,6 @@ function App() {
   const [orderResult,setOrderResult]=useState(null);
   const orderAttemptRef=useRef(null);
   const submitLockRef=useRef(false);
-  const [heroIndex,setHeroIndex]=useState(0);
   const [selectedProduct,setSelectedProduct]=useState(null);
   const [detailQty,setDetailQty]=useState(1);
   const [zoomedImage,setZoomedImage]=useState('');
@@ -159,7 +153,6 @@ function App() {
   const supabaseUrl=import.meta.env.VITE_SUPABASE_URL;
   const supabaseKey=import.meta.env.VITE_SUPABASE_ANON_KEY;
   const reviewsEnabled=import.meta.env.VITE_REVIEWS_ENABLED==='true';
-  const demoCatalogEnabled=import.meta.env.VITE_DEMO_CATALOG_ENABLED==='true';
   const supabaseHeaders={apikey:supabaseKey,Authorization:'Bearer '+supabaseKey};
   useEffect(()=>{
     let active=true;
