@@ -4,7 +4,7 @@ import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Truck, S
 
 const categories = [
   { name: "All products", bn: "সব পণ্য" },
-  { name: "Kitchen", bn: "কিচেন", label: "Kitchen", subline: "কুকওয়্যার, টেবিলওয়্যার, স্টোরেজ, ইউটিলিটি ও কিচেন অর্গানাইজার", image: "https://rflbd.com/index.php/Application/storage/app/public/relativeContentPath/products/8de7b681c104c657ba7232dcb49f51142.jpg", imageAlt: "RFL stainless steel saucepan from its Bangladesh kitchenware range" },
+  { name: "Kitchen", bn: "কিচেন", label: "Kitchen", subline: "কুকওয়্যার, টেবিলওয়্যার, স্টোরেজ, ইউটিলিটি ও কিচেন অর্গানাইজার", image: "https://www.rflbd.com/Application/storage/app/public/relativeContentPath/products/8de7b681c104c657ba7232dcb49f51142.jpg", imageAlt: "RFL stainless steel saucepan from its Bangladesh kitchenware range" },
   { name: "Bedroom", bn: "বেডরুম", label: "Bedroom & Living", subline: "বেডশিট, কমফোর্টার, কুইল্ট, পর্দা, কুশন, কার্পেট ও হোম ডেকর", image: "https://img.drz.lazcdn.com/static/bd/p/c91b859c566448820713c7b8f2ce3f5b.jpg_720x720q80.jpg", imageAlt: "Blue and white patterned bedroom bedding set" },
   { name: "Men", bn: "পুরুষ", label: "Men's Fashion", subline: "পাঞ্জাবি, শার্ট, পায়জামা, ক্যাজুয়াল ও উৎসবের পোশাক", image: "https://twelvebd.com/cdn/shop/files/MY-PANE-TM24-04F-47220_1.jpg?v=1756710553&width=1445", imageAlt: "Men's traditional panjabi from a Bangladeshi fashion collection" },
   { name: "Women", bn: "নারী", label: "Women's Fashion", subline: "আবায়া, বোরখা, হিজাব, খিমার, নিকাব, চুড়ি, জুয়েলারি ও কসমেটিক্স", image: "https://wlfirxaowdvmwqybesjq.supabase.co/storage/v1/object/public/media/products/2026/sample-classic-nida-abaya-1.webp", imageAlt: "Black modest abaya from a Bangladesh modest-fashion collection" },
