@@ -1,13 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
-  <title id="title">RAIFAORA R signature</title>
-  <desc id="desc">A restrained custom R monogram framed by a single architectural arch in emerald and champagne gold.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">RAIFAORA signature monogram</title>
+  <desc id="desc">An original architectural R monogram drawn as a flowing emerald letterform with a restrained champagne-gold signature stroke.</desc>
   <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ead9a8"/><stop offset=".55" stop-color="#c7a65a"/><stop offset="1" stop-color="#967338"/></linearGradient>
-    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#194b3b"/><stop offset="1" stop-color="#092b22"/></linearGradient>
+    <linearGradient id="emerald" x1="18" y1="12" x2="102" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1d5744"/><stop offset="1" stop-color="#082b22"/>
+    </linearGradient>
+    <linearGradient id="champagne" x1="68" y1="65" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ead9a8"/><stop offset=".52" stop-color="#c7a65a"/><stop offset="1" stop-color="#967338"/>
+    </linearGradient>
   </defs>
-  <path d="M27 137V72C27 35 49 13 80 13s53 22 53 59v65" fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M43 137V72c0-26 15-43 37-43s37 17 37 43v65" fill="none" stroke="#123b30" stroke-opacity=".16" stroke-width="1"/>
-  <path d="M53 119V43h31c21 0 32 10 32 27 0 14-8 23-22 27l27 25H97L75 99h-2v20H53zm20-38h11c8 0 12-3 12-10s-4-10-12-10H73v20z" fill="url(#green)"/>
-  <path d="M87 96l37 41h-23L78 112" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter"/>
-  <path d="M80 5v7M80 148v7" stroke="#c7a65a" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M29 111V18h37c27 0 43 14 43 37 0 17-9 29-25 34l30 29H87L59 94H49v17H29Zm20-35h16c15 0 23-7 23-20S80 37 65 37H49v39Z" fill="url(#emerald)"/>
+  <path d="M69 88c13 8 26 19 39 34" fill="none" stroke="url(#champagne)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M18 119h92" fill="none" stroke="#c7a65a" stroke-opacity=".7" stroke-width="1"/>
 </svg>
