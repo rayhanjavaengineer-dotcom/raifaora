@@ -302,7 +302,7 @@ function App() {
         <div className="hero-product-mark" aria-hidden="true"><span>RAIFAORA</span><b>R</b><small>SMART SHOPPING · BETTER LIVING</small></div>
       </section>
 
-      <section className="section curated-section" id="featured"><div className="section-head"><div><span className="eyebrow">HANDPICKED FOR YOU</span><h2>{bn?<>নির্বাচিত <em>পণ্য</em></>:<>The RAIFAORA <em>Edit</em></>}</h2><p>A considered selection for the way you dress, live and make a home.</p></div><a className="text-link" href="#shop">SHOP ALL <ArrowUpRight size={15}/></a></div><div className="product-grid curated-grid">{products.filter(p=>p.featured).slice(0,5).map(p=>renderProductCard(p))}</div></section>
+      {products.some(p=>p.featured)&&<section className="section curated-section" id="featured"><div className="section-head"><div><span className="eyebrow">HANDPICKED FOR YOU</span><h2>{bn?<>নির্বাচিত <em>পণ্য</em></>:<>The RAIFAORA <em>Edit</em></>}</h2><p>{bn?'যাচাইকৃত সংগ্রহ থেকে যত্নে বেছে নেওয়া পণ্য।':'A considered selection from our verified collection.'}</p></div><a className="text-link" href="#shop">SHOP ALL <ArrowUpRight size={15}/></a></div><div className="product-grid curated-grid">{products.filter(p=>p.featured).slice(0,5).map(p=>renderProductCard(p))}</div></section>}
 
       <section className="promise"><div><Truck/><span><b>Nationwide Delivery</b><small>Across Bangladesh</small></span></div><div><ShieldCheck/><span><b>Secure Order Details</b><small>Customer-first service</small></span></div><div><Heart/><span><b>Made for Living</b><small>Everyday essentials</small></span></div><div><Headphones/><span><b>Here to Help</b><small>Friendly support</small></span></div></section>
 
