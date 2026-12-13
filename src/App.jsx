@@ -206,6 +206,7 @@ function App() {
   };
   const renderProductCard=(p)=><article className="product-card" key={p.id}><div className="product-image"><img src={photo(p.image,700)} alt={p.name}/>{p.tag&&<span className="tag">{p.tag}</span>}<button className="quick-add" onClick={()=>add(p)} disabled={!p.stock}><span>{p.stock?"ADD TO BAG":"DEMO ONLY"}</span>{p.stock?<Plus size={17}/>:null}</button><button className={wishlist.includes(p.id)?'wish active':'wish'} type="button" aria-label={wishlist.includes(p.id)?'Remove from wishlist':'Add to wishlist'} aria-pressed={wishlist.includes(p.id)} onClick={()=>toggleWishlist(p)}><Heart size={17} fill={wishlist.includes(p.id)?'currentColor':'none'}/></button><button className="product-view-hint" type="button" onClick={()=>setSelectedProduct(p)}>VIEW DETAILS</button></div><div className="product-info"><div><span className="product-category">{p.category}</span><h3>{p.name}</h3><div className="product-card-rating">{reviewSummaries[p.id]?.review_count?<><span className="stars">★★★★★</span><b>{reviewSummaries[p.id].average_rating}</b><small>({reviewSummaries[p.id].review_count})</small></>:<small>Be the first to review</small>}</div><p className="product-desc">{p.description}</p></div><div className="price">{money(p.price)}{p.old&&<del>{money(p.old)}</del>}</div></div></article>;
   const bn=lang==='বাং';
+  useEffect(()=>{document.documentElement.lang=bn?'bn':'en';},[bn]);
   return <div className={bn?'site lang-bn':'site'}>
     <div className="announcement" aria-label="RAIFAORA brand promise"><span className="announcement-en">THOUGHTFULLY CHOSEN. JOYFULLY YOURS.</span><i aria-hidden="true"></i><span className="announcement-bn">যত্নে বেছে নেওয়া, আপনার আনন্দের জন্য।</span></div>
     <header className="header premium-header">
@@ -217,7 +218,7 @@ function App() {
     {searchOpen&&<div className="searchbar"><Search size={18}/><input autoFocus placeholder="Search products..." value={query} onChange={e=>setQuery(e.target.value)}/><button onClick={()=>{setSearchOpen(false);setQuery('')}}><X size={18}/></button></div>}
     <main>
       <section className="hero hero-editorial hero-product-led hero-carousel" aria-label="RAIFAORA collection highlights" aria-roledescription="carousel">
-        <div className="hero-visual" aria-hidden="true">{heroSlides.map((slide,index)=><img className={index===heroIndex?"hero-img active":"hero-img"} key={slide.key} src={slide.image} alt="" style={{objectPosition:slide.position}} loading={index===heroIndex||index===(heroIndex+1)%heroSlides.length?"eager":"lazy"} fetchPriority={index===heroIndex?"high":"auto"} decoding="async" />)}</div>
+        <div className="hero-visual" aria-hidden="true">{heroSlides.map((slide,index)=><img className={index===heroIndex?"hero-img active":"hero-img"} key={slide.key} src={slide.image} alt="" style={{objectPosition:slide.position}} loading="eager" fetchPriority={index===heroIndex?"high":"low"} decoding="async" />)}</div>
         <div className="hero-shade" aria-hidden="true"></div>
         <div className="hero-content" key={heroSlides[heroIndex].key}>
           <span className="eyebrow light hero-kicker">{bn?'রাইফাওরা · '+heroSlides[heroIndex].category:'RAIFAORA · '+(heroSlides[heroIndex].displayLabel||heroSlides[heroIndex].category.toUpperCase())}</span>
@@ -227,8 +228,8 @@ function App() {
         </div>
         <div className="hero-carousel-controls">
           <span className="hero-count">{String(heroIndex+1).padStart(2,'0')} / {String(heroSlides.length).padStart(2,'0')}</span>
-          <div className="hero-progress" role="group" aria-label="Choose homepage slide">{heroSlides.map((slide,index)=><button key={slide.key} type="button" className={index===heroIndex?"active":""} aria-label={"Show "+slide.category+" slide"} aria-pressed={index===heroIndex} onClick={()=>setHeroIndex(index)}><i/></button>)}</div>
-          <div className="hero-arrows"><button type="button" aria-label="Previous slide" onClick={()=>setHeroIndex(index=>(index-1+heroSlides.length)%heroSlides.length)}><ChevronLeft size={20}/></button><button type="button" aria-label="Next slide" onClick={()=>setHeroIndex(index=>(index+1)%heroSlides.length)}><ChevronRight size={20}/></button><button type="button" className="hero-pause" aria-label={heroPaused?"Resume slideshow":"Pause slideshow"} aria-pressed={heroPaused} onClick={()=>setHeroPaused(value=>!value)}>{heroPaused?<Play size={15}/>:<Pause size={15}/>}</button></div>
+          <div className="hero-progress" role="group" aria-label={bn?"স্লাইড নির্বাচন করুন":"Choose homepage slide"}>{heroSlides.map((slide,index)=><button key={slide.key} type="button" className={index===heroIndex?"active":""} aria-label={bn?slide.category+" বিভাগের ছবি দেখুন":"Show "+slide.category+" slide"} aria-pressed={index===heroIndex} onClick={()=>setHeroIndex(index)}><i/></button>)}</div>
+          <div className="hero-arrows"><button type="button" aria-label="Previous slide" onClick={()=>setHeroIndex(index=>(index-1+heroSlides.length)%heroSlides.length)}><ChevronLeft size={20}/></button><button type="button" aria-label="Next slide" onClick={()=>setHeroIndex(index=>(index+1)%heroSlides.length)}><ChevronRight size={20}/></button><button type="button" className="hero-pause" aria-label={heroPaused?(bn?"স্লাইডশো চালু করুন":"Resume slideshow"):(bn?"স্লাইডশো থামান":"Pause slideshow")} aria-pressed={heroPaused} onClick={()=>setHeroPaused(value=>!value)}>{heroPaused?<Play size={15}/>:<Pause size={15}/>}</button></div>
         </div>
       </section>
 
