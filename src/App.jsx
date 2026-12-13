@@ -87,7 +87,7 @@ function App() {
     if(heroPaused||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
     const timer=window.setInterval(()=>setHeroIndex(index=>(index+1)%heroSlides.length),6500);
     return ()=>window.clearInterval(timer);
-  },[heroPaused]);
+  },[heroPaused,heroIndex]);
   const supabaseUrl=import.meta.env.VITE_SUPABASE_URL;
   const supabaseKey=import.meta.env.VITE_SUPABASE_ANON_KEY;
   const reviewsEnabled=import.meta.env.VITE_REVIEWS_ENABLED==='true';
@@ -216,12 +216,8 @@ function App() {
     </header>
     {searchOpen&&<div className="searchbar"><Search size={18}/><input autoFocus placeholder="Search products..." value={query} onChange={e=>setQuery(e.target.value)}/><button onClick={()=>{setSearchOpen(false);setQuery('')}}><X size={18}/></button></div>}
     <main>
-      <section className="hero hero-editorial hero-product-led hero-carousel" aria-label="RAIFAORA collection highlights" onFocusCapture={()=>setHeroPaused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setHeroPaused(false);}}>
-        <div className="hero-visual" aria-hidden="true">{heroSlides.map((slide,index)=><img className={index===heroIndex?"hero-img active":"hero-img"} key={slide.key} src={slide.image} alt="" style={{objectPosition:slide.position}} loading={index===0?"eager":"lazy"} fetchPriority={index===0?"high":"auto"} decoding="async" />)}</div>
-        <div className={heroIndex===0?"hero-kitchen-collage active":"hero-kitchen-collage"} aria-hidden="true">
-          <div className="kitchen-collage-main"><img src="https://rflbd.com/index.php/Application/storage/app/public/relativeContentPath/products/8de7b681c104c657ba7232dcb49f51142.jpg" alt="" loading="lazy" decoding="async"/></div>
-          <div className="kitchen-collage-secondary"><img src="https://rflbd.com/index.php/Application/storage/app/public/relativeContentPath/products/5ff4ad32a71bcd831560abc3acba40653.jpg" alt="" loading="lazy" decoding="async"/><img src="https://rflbd.com/index.php/Application/storage/app/public/relativeContentPath/products/626263869266e41039bd2347b91c3b4c4.jpg" alt="" loading="lazy" decoding="async"/></div>
-        </div>
+      <section className="hero hero-editorial hero-product-led hero-carousel" aria-label="RAIFAORA collection highlights" aria-roledescription="carousel" onPointerEnter={event=>{if(event.pointerType==="mouse")setHeroPaused(true);}} onPointerLeave={event=>{if(event.pointerType==="mouse")setHeroPaused(false);}}>
+        <div className="hero-visual" aria-hidden="true">{heroSlides.map((slide,index)=><img className={index===heroIndex?"hero-img active":"hero-img"} key={slide.key} src={slide.image} alt="" style={{objectPosition:slide.position}} loading={index===heroIndex||index===(heroIndex+1)%heroSlides.length?"eager":"lazy"} fetchPriority={index===heroIndex?"high":"auto"} decoding="async" />)}</div>
         <div className="hero-shade" aria-hidden="true"></div>
         <div className="hero-content" key={heroSlides[heroIndex].key}>
           <span className="eyebrow light hero-kicker">{bn?'রাইফাওরা · '+heroSlides[heroIndex].category:'RAIFAORA · '+(heroSlides[heroIndex].displayLabel||heroSlides[heroIndex].category.toUpperCase())}</span>
@@ -250,10 +246,10 @@ function App() {
 
 
 
-      <section className="section products" id="shop"><div className="section-head"><div><span className="eyebrow">THE COMPLETE RAIFAORA EDIT</span><h2>{bn?<>বাংলাদেশি <em>পণ্যের সংগ্রহ</em></>:<>Shop the <em>Collection.</em></>}</h2><p>Explore the RAIFAORA collection across five departments.</p></div><span className="product-count">{filtered.length} PRODUCTS</span></div>
-        <div className="catalog-tools"><div className="category-pills">{categories.map(c=><button className={category===c.name?'active':''} key={c.name} onClick={()=>setCategory(c.name)}>{bn?c.bn:c.name}</button>)}</div><label className="sort-control"><SlidersHorizontal size={15}/><select value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option></select></label></div>
+      <section className="section products" id="shop"><div className="section-head"><div><span className="eyebrow">THE COMPLETE RAIFAORA EDIT</span><h2>{bn?<>বাংলাদেশি <em>পণ্যের সংগ্রহ</em></>:<>Shop the <em>Collection.</em></>}</h2><p>Explore the RAIFAORA collection across five departments.</p></div><span className="product-count">{catalogueStatus==="ready"&&products.length===0?(bn?"সংগ্রহ প্রস্তুত হচ্ছে":"COLLECTION PREPARING"):`${filtered.length} PRODUCTS`}</span></div>
+        {catalogueStatus==="ready"&&products.length>0&&<div className="catalog-tools"><div className="category-pills">{categories.map(c=><button className={category===c.name?'active':''} key={c.name} onClick={()=>setCategory(c.name)}>{bn?c.bn:c.name}</button>)}</div><label className="sort-control"><SlidersHorizontal size={15}/><select value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option></select></label></div>}
          
-         {catalogueStatus==='loading'&&<p className="catalogue-state" role="status">পণ্যের তালিকা লোড হচ্ছে...</p>}{catalogueStatus==='error'&&<p className="catalogue-state catalogue-error" role="alert">পণ্যের তালিকা এখন পাওয়া যাচ্ছে না। নিরাপত্তার জন্য কোনো Demo Product দেখানো বা অর্ডার নেওয়া হচ্ছে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন।</p>}{catalogueStatus==='ready'&&<>{query&&<p className="results">Showing matches for “{query}”</p>}<div className="product-grid">{filtered.map(p=>renderProductCard(p))}</div>{filtered.length===0&&<p className="empty">{bn?'এই বিভাগে এখনো যাচাইকৃত পণ্য যুক্ত হয়নি। প্রকৃত পণ্য প্রস্তুত হলে এখানে দেখানো হবে।':'No verified products are available in this department yet. Real products will appear here once their details and images are ready.'}</p>}</>}</section>
+         {catalogueStatus==='loading'&&<p className="catalogue-state" role="status">পণ্যের তালিকা লোড হচ্ছে...</p>}{catalogueStatus==='error'&&<p className="catalogue-state catalogue-error" role="alert">পণ্যের তালিকা এখন পাওয়া যাচ্ছে না। নিরাপত্তার জন্য কোনো Demo Product দেখানো বা অর্ডার নেওয়া হচ্ছে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন।</p>}{catalogueStatus==='ready'&&(products.length===0?<div className="catalog-empty"><span className="catalog-empty-kicker">{bn?'যত্নে প্রস্তুত হচ্ছে':'THOUGHTFULLY IN THE MAKING'}</span><h3>{bn?'আমাদের সংগ্রহ আসছে শিগগিরই।':'A considered collection is on its way.'}</h3><p>{bn?'প্রকৃত পণ্যের ছবি, বিবরণ, মূল্য ও মজুত যাচাই সম্পন্ন হলেই RAIFAORA-তে যুক্ত করা হবে।':'We are preparing our first verified collection. Every product will be added only after its images, details, pricing and availability are confirmed.'}</p><a href="#categories" className="catalog-empty-link">{bn?'বিভাগগুলো ঘুরে দেখুন':'EXPLORE DEPARTMENTS'} <ArrowUpRight size={15}/></a></div>:<>{query&&<p className="results">Showing matches for “{query}”</p>}<div className="product-grid">{filtered.map(p=>renderProductCard(p))}</div>{filtered.length===0&&<p className="empty">{bn?'এই বিভাগে এখনো যাচাইকৃত পণ্য যুক্ত হয়নি।':'No verified products match this selection yet.'}</p>}</>)}</section>
 
       <section className="story story-bengal story-product-led" id="story"><div className="story-copy"><span className="eyebrow">{bn?'আমাদের অঙ্গীকার · আপনার দৈনন্দিন জীবন':'OUR PROMISE · EVERYDAY LIVING'}</span><h2>{bn?<>যা প্রয়োজন,<br/>তা-ই হোক <em>সেরা পছন্দ।</em></>:<>Less noise.<br/><em>Better choices.</em></>}</h2><p>{bn?'RAIFAORA-তে আমরা গুরুত্ব দিই আপনার বাস্তব প্রয়োজনকে। কিচেন, বেডরুম, ফ্যাশন ও শিশুদের ব্যবহার্য পণ্য—প্রতিটি পণ্যের ছবি, বিবরণ, দাম ও মজুত যাচাই করেই সংগ্রহে যুক্ত করা হবে।':'RAIFAORA is focused on useful products for real everyday life. Kitchen, bedroom, fashion and kids’ essentials will appear here only when their product details, images, prices and availability are ready to be verified.'}</p><p className="bangla">{bn?'কোনো অপ্রাসঙ্গিক ছবি নয়, কোনো কাল্পনিক পণ্য নয়—শুধু আমাদের প্রকৃত সংগ্রহ, সঠিক তথ্যসহ।':'No unrelated stock imagery. No invented listings. Just our actual collection, presented with clear and accurate information.'}</p><a className="btn dark" href="#categories">{bn?'বিভাগ বেছে নিন':'SHOP BY DEPARTMENT'} <ArrowUpRight size={16}/></a></div><div className="story-product-seal" aria-hidden="true"><span>THOUGHTFULLY CHOSEN</span><img src={raifaoraMonogram} alt=""/><small>RAIFAORA · BANGLADESH</small></div></section>
 
@@ -270,7 +266,6 @@ function App() {
       <a className="brand footer-logo" href="#" aria-label="RAIFAORA home"><img className="brand-monogram" src={raifaoraMonogram} alt="RAIFAORA logo"/><span className="brand-name">RAIFAORA<small>SMART SHOPPING. BETTER LIVING.</small></span></a>
       <p className="footer-brand-copy">Thoughtful essentials for a better everyday. Discover considered finds for every corner of life.</p>
       <div className="footer-location"><span className="footer-location-dot"></span> DHAKA, BANGLADESH <span>·</span> NATIONWIDE DELIVERY</div>
-      <a className="footer-whatsapp-cta" href="https://wa.me/8801744719959" target="_blank" rel="noreferrer"><MessageCircle size={17}/> CHAT WITH US <ArrowUpRight size={15}/></a>
     </div>
     <div className="footer-link-column">
       <h4>DISCOVER</h4>
@@ -281,17 +276,9 @@ function App() {
     </div>
     <div className="footer-link-column">
       <h4>CUSTOMER CARE</h4>
-      <a href="tel:+8801848607704">Call customer helpline <ArrowUpRight size={13}/></a>
-      <a href="https://wa.me/8801744719959" target="_blank" rel="noreferrer">WhatsApp support <ArrowUpRight size={13}/></a>
+      <a href="#contact">Contact & support <ArrowUpRight size={13}/></a>
       <a href="#shop">Product information <ArrowUpRight size={13}/></a>
       <a href="#contact">Delivery across Bangladesh <ArrowUpRight size={13}/></a>
-    </div>
-    <div className="footer-contact-card">
-      <span className="footer-kicker">WE ARE JUST A MESSAGE AWAY</span>
-      <h3>Need a little help?</h3>
-      <p>Our support team is ready to help with your shopping questions.</p>
-      <a className="footer-phone" href="tel:+8801848607704"><span>CALL OUR HELPLINE</span><b>01848-607704</b><ArrowUpRight size={16}/></a>
-      <a className="footer-wa-line" href="https://wa.me/8801744719959" target="_blank" rel="noreferrer">WhatsApp · 01744-719959</a>
     </div>
     <div className="footer-social-block">
       <span className="footer-kicker">CONNECT WITH RAIFAORA</span>
