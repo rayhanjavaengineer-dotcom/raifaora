@@ -85,9 +85,14 @@ function App() {
   },[checkoutOpen,orderResult,selectedProduct,cartOpen,wishlistOpen,searchOpen,menuOpen]);
   useEffect(()=>{
     if(heroPaused)return;
-    const timer=window.setInterval(()=>setHeroIndex(index=>(index+1)%heroSlides.length),6500);
-    return ()=>window.clearInterval(timer);
-  },[heroPaused,heroIndex]);
+    let timer=null;
+    const start=()=>{if(timer===null&&!document.hidden)timer=window.setInterval(()=>setHeroIndex(index=>(index+1)%heroSlides.length),6500);};
+    const stop=()=>{if(timer!==null){window.clearInterval(timer);timer=null;}};
+    const onVisibility=()=>{if(document.hidden)stop();else start();};
+    start();
+    document.addEventListener('visibilitychange',onVisibility);
+    return ()=>{stop();document.removeEventListener('visibilitychange',onVisibility);};
+  },[heroPaused]);
   const supabaseUrl=import.meta.env.VITE_SUPABASE_URL;
   const supabaseKey=import.meta.env.VITE_SUPABASE_ANON_KEY;
   const reviewsEnabled=import.meta.env.VITE_REVIEWS_ENABLED==='true';
