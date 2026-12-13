@@ -29,7 +29,7 @@ const categories = [
   }
 ];
 const demoProductIds = new Set(['RAI-BD-001','RAI-BD-002','RAI-BD-003','RAI-BD-004','RAI-BD-005','RAI-BD-006','RAI-BD-007','RAI-BD-008','RAI-BD-009','RAI-BD-010','RAI-BD-011','RAI-BD-012','RAI-BD-013','RAI-BD-014','RAI-BD-015','RAI-BD-016','RAI-BD-017','RAI-BD-018','RAI-BD-019','RAI-BD-020','RAI-BD-021','RAI-BD-022','RAI-BD-023','RAI-BD-024','RAI-BD-025','RAI-BD-026','RAI-BD-027','RAI-BD-028','RAI-BD-029','RAI-BD-030','RAI-BD-031','RAI-BD-032','RAI-BD-033','RAI-BD-034','RAI-BD-035','RAI-BD-036','RAI-BD-037','RAI-BD-038','RAI-BD-039','RAI-BD-040','RAI-BD-041','RAI-BD-042','RAI-BD-043','RAI-BD-044','RAI-BD-045','RAI-BD-046','RAI-BD-047','RAI-BD-048','RAI-BD-049','RAI-BD-050']);
-const photo = (id,w=900) => id && id.startsWith('http') ? id : id && id.startsWith('photo-') && !id.includes(' ') ? 'https://images.unsplash.com/'+id+'?auto=format&fit=crop&w='+w+'&q=85' : '';
+const photo = id => typeof id==='string' && /^https:\/\//i.test(id) ? id : '';
 const money = n => '৳'+Number(n||0).toLocaleString('en-BD');
 const readCart = () => { try { return JSON.parse(localStorage.getItem('raifaora-cart')||'[]'); } catch { return []; } };
 const readWishlist = () => { try { const value=JSON.parse(localStorage.getItem('raifaora-wishlist')||'[]'); return Array.isArray(value)?value.filter(id=>typeof id==='string'):[]; } catch { return []; } };
