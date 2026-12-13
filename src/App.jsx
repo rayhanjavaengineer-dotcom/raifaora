@@ -216,7 +216,7 @@ function App() {
     </header>
     {searchOpen&&<div className="searchbar"><Search size={18}/><input autoFocus placeholder="Search products..." value={query} onChange={e=>setQuery(e.target.value)}/><button onClick={()=>{setSearchOpen(false);setQuery('')}}><X size={18}/></button></div>}
     <main>
-      <section className="hero hero-editorial hero-product-led hero-carousel" aria-label="RAIFAORA collection highlights" aria-roledescription="carousel" onPointerEnter={event=>{if(event.pointerType==="mouse")setHeroPaused(true);}} onPointerLeave={event=>{if(event.pointerType==="mouse")setHeroPaused(false);}}>
+      <section className="hero hero-editorial hero-product-led hero-carousel" aria-label="RAIFAORA collection highlights" aria-roledescription="carousel">
         <div className="hero-visual" aria-hidden="true">{heroSlides.map((slide,index)=><img className={index===heroIndex?"hero-img active":"hero-img"} key={slide.key} src={slide.image} alt="" style={{objectPosition:slide.position}} loading={index===heroIndex||index===(heroIndex+1)%heroSlides.length?"eager":"lazy"} fetchPriority={index===heroIndex?"high":"auto"} decoding="async" />)}</div>
         <div className="hero-shade" aria-hidden="true"></div>
         <div className="hero-content" key={heroSlides[heroIndex].key}>
@@ -265,13 +265,13 @@ function App() {
     <div className="footer-brand-block">
       <a className="brand footer-logo" href="#" aria-label="RAIFAORA home"><img className="brand-monogram" src={raifaoraMonogram} alt="RAIFAORA logo"/><span className="brand-name">RAIFAORA<small>SMART SHOPPING. BETTER LIVING.</small></span></a>
       <p className="footer-brand-copy">Thoughtful essentials for a better everyday. Discover considered finds for every corner of life.</p>
-      <div className="footer-location"><span className="footer-location-dot"></span> DHAKA, BANGLADESH <span>·</span> NATIONWIDE DELIVERY</div>
+      <div className="footer-location"><span className="footer-location-dot"></span> BASED IN BANGLADESH <span>·</span> NATIONWIDE DELIVERY</div>
     </div>
     <div className="footer-link-column">
       <h4>DISCOVER</h4>
       <a href="#shop">Shop all products <ArrowUpRight size={13}/></a>
       <a href="#categories">Explore categories <ArrowUpRight size={13}/></a>
-      <a href="#featured">Featured collection <ArrowUpRight size={13}/></a>
+      <a href="#shop">Shop the collection <ArrowUpRight size={13}/></a>
       <a href="#story">Our story <ArrowUpRight size={13}/></a>
     </div>
     <div className="footer-link-column">
