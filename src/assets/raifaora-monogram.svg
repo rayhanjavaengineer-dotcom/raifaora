@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title"><title id="title">RAIFAORA R monogram</title><defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D77A"/><stop offset="1" stop-color="#B88A20"/></linearGradient></defs><path d="M26 140V20h47c34 0 54 17 54 45 0 21-11 35-31 41l35 34h-34L65 99H55v41H26zm29-66h18c17 0 26-7 26-20s-9-20-26-20H55v40z" fill="#0B3D2E"/><path d="M20 113c19-3 31-15 37-34 3 22-8 43-29 50" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/><path d="M27 125c7-17 19-27 36-31" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/><circle cx="130" cy="137" r="7" fill="#D4AF37"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title desc">
+  <title id="title">RAIFAORA signature monogram</title>
+  <desc id="desc">An original emerald and champagne-gold RAIFAORA crest combining an architectural arch, a flowing ribbon and a custom R monogram.</desc>
+  <defs>
+    <linearGradient id="emerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#174c3b"/><stop offset="1" stop-color="#06291f"/></linearGradient>
+    <linearGradient id="champagne" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4dfa0"/><stop offset=".48" stop-color="#d4af37"/><stop offset="1" stop-color="#9d7422"/></linearGradient>
+  </defs>
+  <circle cx="90" cy="90" r="83" fill="#f8f6ee"/>
+  <circle cx="90" cy="90" r="78" fill="none" stroke="url(#champagne)" stroke-width="1.6"/>
+  <circle cx="90" cy="90" r="70" fill="none" stroke="#0b3d2e" stroke-opacity=".22" stroke-width=".8"/>
+  <path d="M45 139V75c0-29 19-49 45-49s45 20 45 49v64" fill="none" stroke="url(#champagne)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M62 128V54h29c22 0 35 11 35 29 0 14-8 24-22 28l27 30h-25l-25-28H82v28H62zm20-48h10c9 0 14-4 14-11s-5-11-14-11H82v22z" fill="url(#emerald)"/>
+  <path d="M52 132c17-6 28-19 33-39 5 24-5 43-28 52" fill="none" stroke="url(#champagne)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M57 144c9-12 21-20 37-23" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+  <path d="M90 12v8M90 160v8M12 90h8M160 90h8" stroke="#d4af37" stroke-width="1.3" stroke-linecap="round"/>
+  <circle cx="139" cy="139" r="3.5" fill="#d4af37"/>
+</svg>
