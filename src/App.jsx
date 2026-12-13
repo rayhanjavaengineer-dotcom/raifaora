@@ -212,7 +212,7 @@ function App() {
           <div className="hero-departments" aria-label="Shop departments"><span>KITCHEN</span><i></i><span>BEDROOM</span><i></i><span>MEN'S FASHION</span><i></i><span>WOMEN'S FASHION</span><i></i><span>KIDS & BABY</span></div>
           <div className="hero-buttons"><a className="btn gold" href="#categories">{bn?'বিভাগগুলো দেখুন':'EXPLORE DEPARTMENTS'} <ArrowUpRight size={16}/></a><a className="text-link light-link" href="#shop">{bn?'পণ্য দেখুন':'VIEW PRODUCTS'} <ArrowRight size={15}/></a></div>
         </div>
-        <div className="hero-product-mark" aria-hidden="true"><img src={raifaoraMonogram} alt=""/><span>RAIFAORA · BANGLADESH</span></div>
+        <div className="hero-category-gallery" aria-label="RAIFAORA's five product departments">{categories.slice(1).map((item,index)=><div className={'hero-category-tile hero-tile-'+index} key={item.name}><img src={item.image} alt="" loading="eager" decoding="async"/><span>{item.label}</span></div>)}</div>
       </section>
 
       {products.some(p=>p.featured)&&<section className="section curated-section" id="featured"><div className="section-head"><div><span className="eyebrow">HANDPICKED FOR YOU</span><h2>{bn?<>নির্বাচিত <em>পণ্য</em></>:<>The RAIFAORA <em>Edit</em></>}</h2><p>{bn?'যাচাইকৃত সংগ্রহ থেকে যত্নে বেছে নেওয়া পণ্য।':'A considered selection from our verified collection.'}</p></div><a className="text-link" href="#shop">SHOP ALL <ArrowUpRight size={15}/></a></div><div className="product-grid curated-grid">{products.filter(p=>p.featured).slice(0,5).map(p=>renderProductCard(p))}</div></section>}
