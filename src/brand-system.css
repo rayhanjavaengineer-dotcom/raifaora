@@ -390,3 +390,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .category-grid-five{gap:8px}
  .category-card-led .category-overlay{padding:10px 9px}
 }
+
+
+.category-grid-five .category-tone-0 .category-photo-wrap{background:#111712}
+.category-grid-five .category-tone-0 .category-photo{object-fit:contain;padding:clamp(12px,2vw,24px)}
+.category-grid-five .category-tone-1 .category-photo{object-position:center 54%}
+.category-grid-five .category-tone-2 .category-photo{object-position:center 25%}
+.category-grid-five .category-tone-3 .category-photo{object-position:center 24%}
+.category-grid-five .category-tone-4 .category-photo{object-fit:contain;padding:10px;background:#eeeae4}
+@media(max-width:760px){
+ .category-grid-five .category-tone-0 .category-photo{padding:9px}
+ .category-grid-five .category-tone-4 .category-photo{padding:8px}
+ .category-grid-five .category-card:nth-child(5) .category-photo{object-position:center 40%}
+}
