@@ -3,30 +3,12 @@ import raifaoraMonogram from './assets/raifaora-monogram.svg';
 import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Truck, ShieldCheck, Headphones, MessageCircle, ChevronDown, ChevronLeft, ChevronRight, Plus, Minus, Trash2, SlidersHorizontal, CheckCircle2 } from 'lucide-react';
 
 const categories = [
-  {
-    "name": "All products",
-    "bn": "সব পণ্য",
-  },
-  {
-    "name": "Kids & Baby",
-    "bn": "শিশু ও বেবি",
-  },
-  {
-    "name": "Women",
-    "bn": "নারী",
-  },
-  {
-    "name": "Men",
-    "bn": "পুরুষ",
-  },
-  {
-    "name": "Kitchen",
-    "bn": "কিচেন",
-  },
-  {
-    "name": "Bedroom",
-    "bn": "বেডরুম",
-  }
+  { name: "All products", bn: "সব পণ্য" },
+  { name: "Kitchen", bn: "কিচেন", label: "Kitchen", image: "https://www.rflbd.com/Application/storage/app/public/relativeContentPath/products/91126e6ad25dcfc2f3471cefb011c21a1.jpg", imageAlt: "Bright stainless-steel cookware made in Bangladesh" },
+  { name: "Bedroom", bn: "বেডরুম", label: "Bedroom", image: "https://img.drz.lazcdn.com/static/bd/p/c91b859c566448820713c7b8f2ce3f5b.jpg_720x720q80.jpg", imageAlt: "Blue and white block-print bedsheet and matching pillow covers" },
+  { name: "Men", bn: "পুরুষ", label: "Men's Fashion", image: "https://twelvebd.com/cdn/shop/files/MY-PANE-TM24-04F-47220_1.jpg?v=1756710553&width=1445", imageAlt: "Bangladeshi men's embroidered panjabi" },
+  { name: "Women", bn: "নারী", label: "Women's Fashion", image: "https://mcprod.aarong.com/media/catalog/product/1/4/1420000192871_1.jpg?bg-color=255%2C255%2C255&fit=bounds&optimize=high&width=900", imageAlt: "Bangladeshi women's embroidered shalwar kameez" },
+  { name: "Kids & Baby", bn: "শিশু ও বেবি", label: "Kids & Baby", image: "https://image.monowamart.com/images/w_400___38883aa-mami-baby-cotton-half-sleeve-romper-2pcs-thailand-0-3-months-3-6-months-6-12-months-6.webp?target=https%3A%2F%2Ferp.monowamart.com%2Fstorage%2Ffiles%2F1%2F38883aa-mami-baby-cotton-half-sleeve-romper-2pcs-thailand-0-3-months-3-6-months-6-12-months-6.jpg", imageAlt: "Baby cotton romper clothing set" }
 ];
 const demoProductIds = new Set(['RAI-BD-001','RAI-BD-002','RAI-BD-003','RAI-BD-004','RAI-BD-005','RAI-BD-006','RAI-BD-007','RAI-BD-008','RAI-BD-009','RAI-BD-010','RAI-BD-011','RAI-BD-012','RAI-BD-013','RAI-BD-014','RAI-BD-015','RAI-BD-016','RAI-BD-017','RAI-BD-018','RAI-BD-019','RAI-BD-020','RAI-BD-021','RAI-BD-022','RAI-BD-023','RAI-BD-024','RAI-BD-025','RAI-BD-026','RAI-BD-027','RAI-BD-028','RAI-BD-029','RAI-BD-030','RAI-BD-031','RAI-BD-032','RAI-BD-033','RAI-BD-034','RAI-BD-035','RAI-BD-036','RAI-BD-037','RAI-BD-038','RAI-BD-039','RAI-BD-040','RAI-BD-041','RAI-BD-042','RAI-BD-043','RAI-BD-044','RAI-BD-045','RAI-BD-046','RAI-BD-047','RAI-BD-048','RAI-BD-049','RAI-BD-050']);
 const photo = id => typeof id==='string' && /^https:\/\//i.test(id) ? id : '';
@@ -227,17 +209,17 @@ function App() {
           <span className="eyebrow light hero-kicker">{bn?'রাইফাওরা · যত্নে বাছাই করা প্রয়োজনীয় পণ্য':'RAIFAORA · THOUGHTFULLY CHOSEN ESSENTIALS'}</span>
           <h1>{bn?<>প্রতিদিনের প্রয়োজন,<br/><em>যত্নে বেছে নেওয়া।</em></>:<>Everyday essentials.<br/><em>Chosen with care.</em></>}</h1>
           <p>{bn?'কিচেন, বেডরুম, ফ্যাশন এবং শিশুদের প্রয়োজনীয় পণ্য—সবকিছু এক জায়গায়, আপনার দৈনন্দিন জীবনের কথা ভেবে।':'Kitchen, bedroom, fashion and kids’ essentials — a considered collection built around the things you actually use.'}</p>
-          <div className="hero-departments" aria-label="Shop departments"><span>KITCHEN</span><i></i><span>BEDROOM</span><i></i><span>FASHION</span><i></i><span>KIDS & BABY</span></div>
+          <div className="hero-departments" aria-label="Shop departments"><span>KITCHEN</span><i></i><span>BEDROOM</span><i></i><span>MEN'S FASHION</span><i></i><span>WOMEN'S FASHION</span><i></i><span>KIDS & BABY</span></div>
           <div className="hero-buttons"><a className="btn gold" href="#categories">{bn?'বিভাগগুলো দেখুন':'EXPLORE DEPARTMENTS'} <ArrowUpRight size={16}/></a><a className="text-link light-link" href="#shop">{bn?'পণ্য দেখুন':'VIEW PRODUCTS'} <ArrowRight size={15}/></a></div>
         </div>
-        <div className="hero-product-mark" aria-hidden="true"><span>RAIFAORA</span><b>R</b><small>SMART SHOPPING · BETTER LIVING</small></div>
+        <div className="hero-product-mark" aria-hidden="true"><img src={raifaoraMonogram} alt=""/><span>RAIFAORA · BANGLADESH</span></div>
       </section>
 
       {products.some(p=>p.featured)&&<section className="section curated-section" id="featured"><div className="section-head"><div><span className="eyebrow">HANDPICKED FOR YOU</span><h2>{bn?<>নির্বাচিত <em>পণ্য</em></>:<>The RAIFAORA <em>Edit</em></>}</h2><p>{bn?'যাচাইকৃত সংগ্রহ থেকে যত্নে বেছে নেওয়া পণ্য।':'A considered selection from our verified collection.'}</p></div><a className="text-link" href="#shop">SHOP ALL <ArrowUpRight size={15}/></a></div><div className="product-grid curated-grid">{products.filter(p=>p.featured).slice(0,5).map(p=>renderProductCard(p))}</div></section>}
 
       <section className="promise"><div><Truck/><span><b>Nationwide Delivery</b><small>Across Bangladesh</small></span></div><div><ShieldCheck/><span><b>Secure Order Details</b><small>Customer-first service</small></span></div><div><Heart/><span><b>Made for Living</b><small>Everyday essentials</small></span></div><div><Headphones/><span><b>Here to Help</b><small>Friendly support</small></span></div></section>
 
-      <section className="section categories" id="categories"><div className="section-head"><div><span className="eyebrow">SHOP THE RAIFAORA EDIT</span><h2>{bn?<>পছন্দের <em>বিভাগ</em></>:<>Shop by <em>Categories</em></>}</h2><p>Explore the five parts of everyday life, brought together in one considered edit.</p></div><a className="text-link" href="#shop">VIEW ALL PRODUCTS <ArrowUpRight size={15}/></a></div><div className="category-grid category-grid-five">{categories.slice(1).map((c,i)=><a className={'category-card category-card-led category-tone-'+i} href="#shop" key={c.name} onClick={()=>setCategory(c.name)}><div className="category-art" aria-hidden="true"><span>0{i+1}</span><b>{c.name==='Women'||c.name==='Men'?'FASHION':c.name.toUpperCase()}</b></div><div className="category-overlay"><span>RAIFAORA DEPARTMENT</span><h3>{c.name}</h3><p>{c.bn}</p><b>{bn?'পণ্য দেখুন':'EXPLORE'} <ArrowUpRight size={15}/></b></div></a>)}</div></section>
+      <section className="section categories" id="categories"><div className="section-head"><div><span className="eyebrow">SHOP THE RAIFAORA EDIT</span><h2>{bn?<>পছন্দের <em>বিভাগ</em></>:<>Shop by <em>Categories</em></>}</h2><p>Explore the five parts of everyday life, brought together in one considered edit.</p></div><a className="text-link" href="#shop">VIEW ALL PRODUCTS <ArrowUpRight size={15}/></a></div><div className="category-grid category-grid-five">{categories.slice(1).map((c,i)=><a className={'category-card category-card-led category-tone-'+i} href="#shop" key={c.name} onClick={()=>setCategory(c.name)}><div className="category-photo-wrap"><img className="category-photo" src={c.image} alt={c.imageAlt} loading="lazy" decoding="async"/></div><div className="category-overlay"><span>RAIFAORA DEPARTMENT · 0{i+1}</span><h3>{bn?(c.name==='Men'?'পুরুষদের ফ্যাশন':c.name==='Women'?'নারীদের ফ্যাশন':c.bn):c.label}</h3><p>{c.bn}</p><b>{bn?'পণ্য দেখুন':'EXPLORE COLLECTION'} <ArrowUpRight size={15}/></b></div></a>)}</div></section>
 
       {products.some(p=>(salesSummaries[p.id]?.units_sold||0)>0)&&<section className="section curated-section bestseller-section"><div className="section-head"><div><span className="eyebrow">LOVED BY SHOPPERS</span><h2>{bn?<>জনপ্রিয় <em>পণ্য</em></>:<>Best <em>Sellers</em></>}</h2><p>Only products with completed, verified sales appear in this collection.</p></div><a className="text-link" href="#shop">DISCOVER MORE <ArrowUpRight size={15}/></a></div><div className="product-grid curated-grid">{products.filter(p=>(salesSummaries[p.id]?.units_sold||0)>0).sort((x,y)=>(salesSummaries[y.id]?.units_sold||0)-(salesSummaries[x.id]?.units_sold||0)).slice(0,5).map(p=>renderProductCard(p))}</div>{!products.some(p=>(salesSummaries[p.id]?.units_sold||0)>0)&&<p className="social-proof-empty">প্রকৃত ডেলিভারি সম্পন্ন অর্ডার থেকে বিক্রির তথ্য যুক্ত হলে এখানে সর্বাধিক বিক্রিত পণ্য দেখা যাবে।</p>}</section>}
 
