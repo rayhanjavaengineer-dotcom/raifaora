@@ -667,3 +667,50 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
   .hero-carousel .hero-img,.hero-carousel .hero-progress i,.category-card-led .category-photo{transition:none!important}
 }
+
+
+/* Final mobile composition: keep the carousel as a single bounded visual
+   and prevent the legacy product-led hero rules from stacking over it. */
+@media (max-width:760px){
+  .premium-header{
+    display:grid!important;
+    grid-template-columns:36px minmax(0,1fr) auto!important;
+    align-items:center!important;
+    gap:7px!important;
+    min-height:68px!important;
+    padding:7px 10px!important;
+  }
+  .premium-header .brand{min-width:0!important;gap:6px!important}
+  .premium-header .brand-emblem{width:39px!important;height:39px!important;flex:0 0 39px!important}
+  .premium-header .brand-name{font-size:clamp(10px,2.8vw,13px)!important;letter-spacing:.7px!important;white-space:nowrap!important}
+  .premium-header .brand-name small{font-size:6px!important;letter-spacing:.55px!important}
+  .premium-header .actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:2px!important;min-width:0!important}
+  .premium-header .language-switch{width:65px!important;min-width:65px!important;height:31px!important;padding:2px!important;gap:1px!important;font-size:8px!important;flex:0 0 65px!important}
+  .premium-header .language-switch span{padding:5px 3px!important;white-space:nowrap!important}
+  .premium-header .actions .icon-btn{width:31px!important;min-width:31px!important;height:36px!important;flex:0 0 31px!important}
+  .premium-header .mobile-menu{display:grid!important;width:32px!important;min-width:32px!important}
+  .hero-product-led.hero-carousel{
+    display:block!important;position:relative!important;
+    height:clamp(430px,118vw,510px)!important;
+    min-height:430px!important;max-height:510px!important;
+    padding:0!important;overflow:hidden!important;
+  }
+  .hero-product-led.hero-carousel .hero-visual{position:absolute!important;inset:0!important;display:block!important}
+  .hero-product-led.hero-carousel .hero-visual .hero-img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;transform:none!important}
+  .hero-product-led.hero-carousel .hero-content{
+    position:absolute!important;left:5.5%!important;right:5.5%!important;top:43%!important;
+    width:auto!important;max-width:520px!important;margin:0!important;padding:0!important;
+    transform:translateY(-43%)!important;
+  }
+  .hero-product-led.hero-carousel .hero-content h1{font-size:clamp(30px,8.2vw,40px)!important;line-height:1.1!important}
+  .hero-product-led.hero-carousel .hero-content p{font-size:12px!important;line-height:1.65!important}
+  .hero-product-led.hero-carousel .hero-carousel-controls{position:absolute!important;left:4%!important;right:4%!important;bottom:12px!important}
+}
+@media(max-width:380px){
+  .premium-header{grid-template-columns:30px minmax(0,1fr) auto!important;gap:4px!important;padding-inline:6px!important}
+  .premium-header .brand-emblem{width:34px!important;height:34px!important;flex-basis:34px!important}
+  .premium-header .brand-name{font-size:10px!important}
+  .premium-header .language-switch{width:58px!important;min-width:58px!important;flex-basis:58px!important;font-size:7px!important}
+  .premium-header .actions .icon-btn{width:27px!important;min-width:27px!important;flex-basis:27px!important}
+  .hero-product-led.hero-carousel{height:430px!important;min-height:430px!important;max-height:430px!important}
+}
