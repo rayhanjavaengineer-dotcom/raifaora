@@ -34,7 +34,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .premium-header .actions{display:flex;align-items:center;gap:17px}
 .premium-header .icon-btn{width:40px;height:40px;display:grid;place-items:center;color:var(--ra-forest);border:0;background:transparent}
 .premium-header .icon-btn svg{width:20px;height:20px;stroke-width:1.55}
-.premium-header .language-switch{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:76px;height:32px;padding:3px 5px;border:1px solid #d8d1bf;border-radius:999px;background:#fffefa;color:#526056;font-size:9px;font-weight:600;letter-spacing:0;white-space:nowrap;cursor:pointer}\n.premium-header .language-switch span{padding:4px 5px;border-radius:999px;line-height:1}\n.premium-header .language-switch span.selected{background:var(--ra-forest);color:#fff}\n.premium-header .language-switch i{width:1px;height:13px;background:#ded8ca;flex:none}
+.premium-header .language-switch{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:76px;height:32px;padding:3px 5px;border:1px solid #d8d1bf;border-radius:999px;background:#fffefa;color:#526056;font-size:9px;font-weight:600;letter-spacing:0;white-space:nowrap;cursor:pointer}
+.premium-header .language-switch span{padding:4px 5px;border-radius:999px;line-height:1}
+.premium-header .language-switch span.selected{background:var(--ra-forest);color:#fff}
+.premium-header .language-switch i{width:1px;height:13px;background:#ded8ca;flex:none}
 .premium-header .mobile-menu{display:none}
 .hero-editorial{position:relative;height:min(760px,calc(100svh - 122px));min-height:630px;max-height:790px;isolation:isolate;overflow:hidden;background:#273b34}
 .hero-visual,.hero-shade{position:absolute;inset:0}
@@ -170,10 +173,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .premium-header .nav{display:none;position:absolute;top:70px;left:0;right:0;padding:18px 22px 22px;background:var(--ra-paper);border-top:1px solid var(--ra-line);border-bottom:1px solid var(--ra-line);box-shadow:0 15px 24px rgba(20,42,32,.09);align-items:stretch;gap:0}
  .premium-header .nav.open{display:flex;flex-direction:column}
  .premium-header .nav a{padding:14px 3px;border-bottom:1px solid var(--ra-line);font-size:10px}
- .premium-header .actions{gap:2px}\n .premium-header .language{order:4;margin-left:3px;padding-left:5px;border-left:1px solid var(--ra-line)}
+ .premium-header .actions{grid-column:3;grid-row:1;justify-self:end;gap:1px;min-width:0}
  .premium-header .icon-btn{width:33px;height:38px}
  .premium-header .icon-btn svg{width:18px;height:18px}
- .premium-header .language-switch{min-width:64px;height:29px;gap:2px;padding:2px 3px;font-size:8px}\n .premium-header .language-switch span{padding:4px 3px}
+ .premium-header .language-switch{min-width:64px;height:29px;gap:2px;padding:2px 3px;font-size:8px}
+ .premium-header .language-switch span{padding:4px 3px}
  .hero-editorial{height:520px;min-height:520px;max-height:520px}
  .hero-visual .hero-img{object-position:57% 24%}
  .hero-shade{background:linear-gradient(90deg,rgba(8,31,24,.74),rgba(8,31,24,.28) 74%,rgba(8,31,24,.12)),linear-gradient(0deg,rgba(8,31,24,.46),transparent 48%)}
@@ -240,12 +244,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .premium-header .brand-emblem{width:34px;height:34px}
  .premium-header .brand-name{font-size:10px;letter-spacing:.9px}
  .premium-header .brand-name small{font-size:4.4px;letter-spacing:.35px}
- .premium-header .actions{gap:0;grid-column:3;grid-row:1}\n .premium-header .icon-btn{width:26px}\n .premium-header .language-switch{min-width:56px;font-size:7px;gap:1px}
- .premium-header .icon-btn{width:29px}
+ .premium-header .actions{gap:0;grid-column:3;grid-row:1}
+ .premium-header .icon-btn{width:26px}
+ .premium-header .language-switch{min-width:56px;font-size:7px;gap:1px}
  .hero-editorial{height:470px;min-height:470px;max-height:470px}
  .hero-editorial h1{font-size:34px}
  .hero-editorial .hero-content{top:44%;left:6%;right:6%}
- .section-head>.text-link{font-size:6px}\n .hero-editorial .hero-content p{font-size:10px;max-width:260px}\n .hero-editorial .hero-buttons{margin-top:14px}\n .hero-editorial .btn.gold{min-height:42px}
+ .section-head>.text-link{font-size:6px}
+ .hero-editorial .hero-content p{font-size:10px;max-width:260px}
+ .hero-editorial .hero-buttons{margin-top:14px}
+ .hero-editorial .btn.gold{min-height:42px}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
