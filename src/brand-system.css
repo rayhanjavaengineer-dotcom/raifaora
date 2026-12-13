@@ -714,3 +714,35 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .premium-header .actions .icon-btn{width:27px!important;min-width:27px!important;flex-basis:27px!important}
   .hero-product-led.hero-carousel{height:430px!important;min-height:430px!important;max-height:430px!important}
 }
+
+
+/* Focused, medium-scale homepage slideshow across desktop and mobile. */
+.hero-product-led.hero-carousel{
+  width:min(calc(100% - 56px),1320px)!important;
+  height:clamp(390px,35vw,500px)!important;
+  min-height:390px!important;
+  max-height:500px!important;
+  margin:30px auto 42px!important;
+  border-radius:8px!important;
+  overflow:hidden!important;
+}
+.hero-product-led.hero-carousel .hero-visual .hero-img{opacity:0!important}
+.hero-product-led.hero-carousel .hero-visual .hero-img.active{opacity:1!important}
+.hero-product-led.hero-carousel .hero-content{z-index:2!important}
+.hero-product-led.hero-carousel .hero-shade{z-index:1!important}
+.hero-product-led.hero-carousel .hero-carousel-controls{z-index:4!important}
+@media(max-width:760px){
+  .hero-product-led.hero-carousel{
+    width:calc(100% - 20px)!important;
+    height:clamp(400px,112vw,470px)!important;
+    min-height:400px!important;
+    max-height:470px!important;
+    margin:14px auto 26px!important;
+    border-radius:6px!important;
+  }
+}
+@media(max-width:380px){
+  .hero-product-led.hero-carousel{
+    height:410px!important;min-height:410px!important;max-height:410px!important;
+  }
+}
