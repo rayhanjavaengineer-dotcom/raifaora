@@ -672,3 +672,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .catalog-empty p{max-width:620px;margin:0 auto;color:#68736a;font-size:12px;line-height:1.85}
 .catalog-empty-link{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:13px 18px;background:#0b3d2e;color:#fff;font-size:8px;letter-spacing:1.2px;font-weight:700}
 .catalog-empty-link:hover{background:#174c3b}
+
+
+/* Mobile brand lock-up: keep the wordmark readable; omit microtype rather than shrinking it. */
+@media(max-width:640px){
+  .premium-header .brand-name{font-size:12px;letter-spacing:1.15px;line-height:1.15}
+  .premium-header .brand-name small{display:none}
+}
+@media(max-width:380px){
+  .premium-header .brand-emblem{width:36px;height:36px;flex-basis:36px}
+  .premium-header .brand-name{font-size:11px;letter-spacing:.85px}
+}
