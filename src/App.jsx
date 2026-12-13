@@ -27,7 +27,7 @@ function App() {
   const [menuOpen,setMenuOpen]=useState(false), [searchOpen,setSearchOpen]=useState(false), [query,setQuery]=useState('');
   const [wishlistOpen,setWishlistOpen]=useState(false), [wishlist,setWishlist]=useState(readWishlist);
   const [lang,setLang]=useState('EN'), [category,setCategory]=useState('All products'), [sort,setSort]=useState('featured');
-  const [heroIndex,setHeroIndex]=useState(0), [heroPaused,setHeroPaused]=useState(false);
+  const [heroIndex,setHeroIndex]=useState(0), [heroPaused,setHeroPaused]=useState(()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false);
   const [cart,setCart]=useState(readCart), [cartOpen,setCartOpen]=useState(false), [checkoutOpen,setCheckoutOpen]=useState(false);
   const [products,setProducts]=useState([]);
   const [catalogueStatus,setCatalogueStatus]=useState('loading');
@@ -84,7 +84,7 @@ function App() {
     };
   },[checkoutOpen,orderResult,selectedProduct,cartOpen,wishlistOpen,searchOpen,menuOpen]);
   useEffect(()=>{
-    if(heroPaused||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+    if(heroPaused)return;
     const timer=window.setInterval(()=>setHeroIndex(index=>(index+1)%heroSlides.length),6500);
     return ()=>window.clearInterval(timer);
   },[heroPaused,heroIndex]);
