@@ -223,7 +223,7 @@ function App() {
     {searchOpen&&<div className="searchbar"><Search size={18}/><input autoFocus placeholder={bn?"পণ্য খুঁজুন...":"Search products..."} value={query} onChange={e=>setQuery(e.target.value)}/><button onClick={()=>{setSearchOpen(false);setQuery('')}}><X size={18}/></button></div>}
     <main>
       <section className="hero hero-editorial hero-product-led hero-carousel" aria-label={bn?"RAIFAORA পণ্যের বিভাগসমূহ":"RAIFAORA collection highlights"} aria-roledescription="carousel">
-        <div className="hero-visual" aria-hidden="true">{heroSlides.map((slide,index)=><img className={index===heroIndex?"hero-img active":"hero-img"} key={slide.key} src={slide.image} alt="" style={{objectPosition:slide.position}} loading="eager" fetchPriority={index===heroIndex?"high":"low"} decoding="async" />)}</div>
+        <div className="hero-visual" aria-hidden="true">{heroSlides.map((slide,index)=><img className={index===heroIndex?"hero-img active":"hero-img"} key={slide.key} src={slide.image} alt="" style={{objectPosition:slide.position}} loading={index===heroIndex||index===(heroIndex+1)%heroSlides.length?"eager":"lazy"} fetchPriority={index===heroIndex?"high":"low"} decoding="async" />)}</div>
         <div className="hero-shade" aria-hidden="true"></div>
         <div className="hero-content" key={heroSlides[heroIndex].key}>
           <span className="eyebrow light hero-kicker">{bn?'রাইফাওরা · '+heroSlides[heroIndex].category:'RAIFAORA · '+(heroSlides[heroIndex].displayLabel||heroSlides[heroIndex].category.toUpperCase())}</span>
