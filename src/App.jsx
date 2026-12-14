@@ -36,6 +36,7 @@ function App() {
   const [heroIndex,setHeroIndex]=useState(0), [heroPaused,setHeroPaused]=useState(false);
   const [cart,setCart]=useState(readCart), [cartOpen,setCartOpen]=useState(false), [checkoutOpen,setCheckoutOpen]=useState(false);
   const [products,setProducts]=useState([]);
+  const [storeSettings,setStoreSettings]=useState({delivery_settings:{default_charge:80,free_delivery_minimum:null},support_phone:'01848-607704',whatsapp_number:'01744-719959'});
   const [catalogueStatus,setCatalogueStatus]=useState('loading');
   const [payment,setPayment]=useState('cod'), [notice,setNotice]=useState(''), [submitting,setSubmitting]=useState(false);
   const [form,setForm]=useState({name:'',phone:'',district:'',area:'',address:'',note:'',senderPhone:'',transactionId:''});
@@ -223,12 +224,14 @@ function App() {
     if(!supabaseUrl||!supabaseKey)return ()=>{active=false;};
     const loadManagedStoreContent=async()=>{
       try{
-        const [categoryResponse,slideResponse]=await Promise.all([
+        const [categoryResponse,slideResponse,settingsResponse]=await Promise.all([
           fetch(supabaseUrl+'/rest/v1/categories?select=slug,name,display_name,name_bn,description,description_bn,image_url,image_alt,sort_order&active=eq.true&order=sort_order.asc',{headers:supabaseHeaders}),
-          fetch(supabaseUrl+'/rest/v1/homepage_slides?select=slug,category_slug,title,title_bn,description,description_bn,image_url,image_alt,image_position,sort_order&active=eq.true&order=sort_order.asc',{headers:supabaseHeaders})
+          fetch(supabaseUrl+'/rest/v1/homepage_slides?select=slug,category_slug,title,title_bn,description,description_bn,image_url,image_alt,image_position,sort_order&active=eq.true&order=sort_order.asc',{headers:supabaseHeaders}),
+          fetch(supabaseUrl+'/rest/v1/store_settings?select=store_name,tagline,tagline_bn,support_phone,whatsapp_number,delivery_settings,maintenance_mode&singleton=eq.true&limit=1',{headers:supabaseHeaders})
         ]);
         if(!categoryResponse.ok||!slideResponse.ok)throw new Error('Managed store content is not available yet');
         const [categoryRows,slideRows]=await Promise.all([categoryResponse.json(),slideResponse.json()]);
+        if(settingsResponse.ok){const settingsRows=await settingsResponse.json();if(settingsRows[0])setStoreSettings(settingsRows[0]);}
         if(!active)return;
         if(Array.isArray(categoryRows)&&categoryRows.length){
           const categoryPriority=new Map([['Kitchen',1],['Bedroom',2],['Women',3],['Men',4],['Kids & Baby',5]]);
@@ -329,7 +332,10 @@ function App() {
     if(sort==='featured') list=[...list].sort((a,b)=>Number(b.featured)-Number(a.featured)||a.sortOrder-b.sortOrder);
     return list;
   },[query,category,sort,featuredOnly]);
-  const count=cart.reduce((n,x)=>n+x.qty,0), subtotal=cart.reduce((n,x)=>n+x.price*x.qty,0), delivery=cart.length?80:0;
+  const count=cart.reduce((n,x)=>n+x.qty,0), subtotal=cart.reduce((n,x)=>n+x.price*x.qty,0);
+  const deliverySettings=storeSettings.delivery_settings||{};
+  const freeDeliveryMinimum=deliverySettings.free_delivery_minimum==null?null:Number(deliverySettings.free_delivery_minimum);
+  const delivery=cart.length?(freeDeliveryMinimum!==null&&subtotal>=freeDeliveryMinimum?0:Number(deliverySettings.default_charge??80)):0;
   const add=(p,requestedQty=1)=>{if(!p.stock){setNotice('এই পণ্যটি এখন অর্ডারের জন্য উপলভ্য নয়।');return;}const quantity=Math.max(1,Math.min(Number(requestedQty)||1,p.stock));setCart(old=>{const found=old.find(x=>x.id===p.id);return found?old.map(x=>x.id===p.id?{...x,qty:Math.min(x.qty+quantity,p.stock)}:x):[...old,{...p,qty:quantity}]});setNotice(p.name+' added to your bag');setCartOpen(true);};
   const changeQty=(id,delta)=>setCart(old=>old.map(x=>x.id===id?{...x,qty:Math.max(1,Math.min(x.stock,x.qty+delta))}:x));
   const toggleWishlist=(product)=>{const exists=wishlist.includes(product.id);if(exists){setWishlist(old=>old.filter(id=>id!==product.id));setWishlistProducts(old=>{const next={...old};delete next[product.id];return next;});setNotice('Wishlist থেকে পণ্যটি সরানো হয়েছে।');}else{setWishlist(old=>[...old,product.id]);setWishlistProducts(old=>({...old,[product.id]:product}));setNotice('Wishlist-এ পণ্যটি সংরক্ষিত হয়েছে।');}};
