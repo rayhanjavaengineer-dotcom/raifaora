@@ -432,6 +432,46 @@ revoke update on public.orders from anon, authenticated;
 grant update (status, payment_status, tracking_number, shipping_provider, admin_note, cancelled_at, updated_at)
 on public.orders to authenticated;
 
+-- Keep updated_at reliable regardless of which admin screen writes the row.
+create or replace function public.touch_raifaora_updated_at()
+returns trigger
+language plpgsql
+set search_path = ''
+as $function$
+begin
+  new.updated_at := now();
+  return new;
+end;
+$function$;
+
+drop trigger if exists products_touch_updated_at on public.products;
+create trigger products_touch_updated_at before update on public.products
+for each row execute function public.touch_raifaora_updated_at();
+drop trigger if exists product_images_touch_updated_at on public.product_images;
+create trigger product_images_touch_updated_at before update on public.product_images
+for each row execute function public.touch_raifaora_updated_at();
+drop trigger if exists categories_touch_updated_at on public.categories;
+create trigger categories_touch_updated_at before update on public.categories
+for each row execute function public.touch_raifaora_updated_at();
+drop trigger if exists homepage_slides_touch_updated_at on public.homepage_slides;
+create trigger homepage_slides_touch_updated_at before update on public.homepage_slides
+for each row execute function public.touch_raifaora_updated_at();
+drop trigger if exists site_pages_touch_updated_at on public.site_pages;
+create trigger site_pages_touch_updated_at before update on public.site_pages
+for each row execute function public.touch_raifaora_updated_at();
+drop trigger if exists store_settings_touch_updated_at on public.store_settings;
+create trigger store_settings_touch_updated_at before update on public.store_settings
+for each row execute function public.touch_raifaora_updated_at();
+drop trigger if exists coupons_touch_updated_at on public.coupons;
+create trigger coupons_touch_updated_at before update on public.coupons
+for each row execute function public.touch_raifaora_updated_at();
+drop trigger if exists orders_touch_updated_at on public.orders;
+create trigger orders_touch_updated_at before update on public.orders
+for each row execute function public.touch_raifaora_updated_at();
+drop trigger if exists admin_allowlist_touch_updated_at on public.admin_allowlist;
+create trigger admin_allowlist_touch_updated_at before update on public.admin_allowlist
+for each row execute function public.touch_raifaora_updated_at();
+
 -- ---------------------------------------------------------------------------
 -- Admin activity log: record what changed without copying customer PII.
 -- ---------------------------------------------------------------------------
