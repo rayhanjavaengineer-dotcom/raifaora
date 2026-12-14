@@ -118,9 +118,20 @@ function App() {
   const [adminPanelOpen,setAdminPanelOpen]=useState(false);
   const [authBusy,setAuthBusy]=useState(false);
   const [authMessage,setAuthMessage]=useState('');
+  const adminRoutePath='/raifaora-control';
+  const closeAdminPanel=()=>{
+    setAdminPanelOpen(false);
+    if(window.location.pathname.replace(/\\/+$/,'')===adminRoutePath)window.history.replaceState({},'', '/');
+  };
+  useEffect(()=>{
+    const syncAdminRoute=()=>setAdminPanelOpen(window.location.pathname.replace(/\\/+$/,'')===adminRoutePath);
+    syncAdminRoute();
+    window.addEventListener('popstate',syncAdminRoute);
+    return()=>window.removeEventListener('popstate',syncAdminRoute);
+  },[]);
   const authHeaders=(token)=>({apikey:supabaseKey,Authorization:'Bearer '+token,'Content-Type':'application/json'});
-  const verifyAdminSession=async(session)=>{
-    setAdminPanelOpen(true);
+  const verifyAdminSession=async(session,openPanel=true)=>{
+    if(openPanel)setAdminPanelOpen(true);
     if(!session?.access_token||!supabaseUrl||!supabaseKey){setAdminState('signed-out');setAuthMessage('Admin sign-in session পাওয়া যায়নি। আবার Google দিয়ে sign in করুন।');return;}
     try{
       const [userResponse,adminResponse,superResponse]=await Promise.all([
@@ -200,7 +211,7 @@ function App() {
             localStorage.setItem('raifaora-auth-session',JSON.stringify(current));if(active)setAuthSession(current);
           }catch{localStorage.removeItem('raifaora-auth-session');if(active){setAuthSession(null);setAdminState('signed-out');}return;}
         }
-        if(active)await verifyAdminSession(current);
+        if(active)await verifyAdminSession(current,window.location.pathname.replace(/\\/+$/,'')==='/raifaora-control');
       }else if(active)setAdminState('signed-out');
     };
     finishAuth();
@@ -376,7 +387,7 @@ function App() {
       <button className="icon-btn mobile-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label={bn?"মেনু খুলুন বা বন্ধ করুন":"Toggle menu"}>{menuOpen?<X/>:<Menu/>}</button>
       <a className="brand" href="#" aria-label={bn?"RAIFAORA হোম":"RAIFAORA home"}><span className="brand-emblem"><img className="brand-monogram" src={raifaoraMonogram} alt="RAIFAORA R monogram"/><span className="brand-emblem-glint" aria-hidden="true"></span></span><span className="brand-name">RAIFAORA<small>SMART SHOPPING. BETTER LIVING.</small></span></a>
       <nav className={menuOpen?'nav open':'nav'} aria-label={bn?"প্রধান নেভিগেশন":"Main navigation"}><a href="#shop" onClick={()=>setMenuOpen(false)}>{bn?"শপ":"Shop"} <ChevronDown size={13}/></a><a href="#categories" onClick={()=>setMenuOpen(false)}>{bn?"বিভাগসমূহ":"Categories"}</a><a href="#story" onClick={()=>setMenuOpen(false)}>{bn?"আমাদের গল্প":"Our Story"}</a><a href="#contact" onClick={()=>setMenuOpen(false)}>{bn?"যোগাযোগ":"Contact"}</a></nav>
-      <div className="actions"><button className="admin-access-trigger" type="button" onClick={()=>setAdminPanelOpen(true)} aria-label="Admin sign in"><LockKeyhole size={16}/><span>ADMIN</span></button><button className="language-switch" type="button" onClick={()=>setLang(current=>current==='EN'?'বাং':'EN')} aria-label={bn?"Switch language to English":"Switch language to Bangla"}><span className={!bn?"selected":""}>EN</span><i aria-hidden="true"></i><span className={bn?"selected":""}>বাংলা</span></button><button className="icon-btn search-action" onClick={()=>setSearchOpen(!searchOpen)} aria-label="Search"><Search/></button><button className="icon-btn wishlist-action" onClick={()=>setWishlistOpen(true)} aria-label={'Wishlist, '+wishlist.length+' saved products'}><Heart/>{wishlist.length>0&&<i>{wishlist.length}</i>}</button><button className="icon-btn bag" onClick={()=>setCartOpen(true)} aria-label={'Shopping bag, '+count+' items'}><ShoppingBag/>{count>0&&<i>{count}</i>}</button></div>
+      <div className="actions"><button className="language-switch" type="button" onClick={()=>setLang(current=>current==='EN'?'বাং':'EN')} aria-label={bn?"Switch language to English":"Switch language to Bangla"}><span className={!bn?"selected":""}>EN</span><i aria-hidden="true"></i><span className={bn?"selected":""}>বাংলা</span></button><button className="icon-btn search-action" onClick={()=>setSearchOpen(!searchOpen)} aria-label="Search"><Search/></button><button className="icon-btn wishlist-action" onClick={()=>setWishlistOpen(true)} aria-label={'Wishlist, '+wishlist.length+' saved products'}><Heart/>{wishlist.length>0&&<i>{wishlist.length}</i>}</button><button className="icon-btn bag" onClick={()=>setCartOpen(true)} aria-label={'Shopping bag, '+count+' items'}><ShoppingBag/>{count>0&&<i>{count}</i>}</button></div>
     </header>
 
     <section className="top-trust-bar" aria-label={bn?"RAIFAORA-এর সেবাসমূহ":"RAIFAORA service promises"}>
@@ -392,7 +403,7 @@ function App() {
     </section>
 
     {adminPanelOpen&&<div className="shop-overlay admin-auth-overlay" role="dialog" aria-modal="true" aria-label="RAIFAORA Admin access"><section className={adminState==='super-admin'||adminState==='admin'?"admin-auth-panel admin-auth-panel-dashboard":"admin-auth-panel"}>
-      <button className="admin-auth-close" type="button" onClick={()=>setAdminPanelOpen(false)} aria-label="Close admin panel"><X size={20}/></button>
+      <button className="admin-auth-close" type="button" onClick={closeAdminPanel} aria-label="Close admin panel"><X size={20}/></button>
       <span className="eyebrow">RAIFAORA · SECURE ADMIN</span><h2>Admin access</h2>
       <p className="admin-auth-intro">Sign in with the Google account approved in the RAIFAORA Admin Allowlist.</p>
       {authSession?.user?.email&&<div className="admin-account"><UserRound size={17}/><span>{authSession.user.email}</span></div>}
