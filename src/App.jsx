@@ -115,7 +115,7 @@ function App() {
       const admin=adminResponse.ok?await adminResponse.json():false;
       const superAdmin=superResponse.ok?await superResponse.json():false;
       if(!admin){setAdminState('denied');setAuthMessage('এই Google account-টি RAIFAORA Admin Allowlist-এ সক্রিয় নেই।');return;}
-      setAuthSession(current=>{const next={...session,user,role:superAdmin?'super_admin':'admin'};localStorage.setItem('raifaora-auth-session',JSON.stringify(next));return next;});
+      const next={...session,user,role:superAdmin?'super_admin':'admin'};localStorage.setItem('raifaora-auth-session',JSON.stringify(next));setAuthSession(next);
       setAdminState(superAdmin?'super-admin':'admin');
       setAuthMessage('');
     }catch(error){setAdminState('error');setAuthMessage(error.message||'Admin access যাচাই করা যায়নি।');}
@@ -144,6 +144,8 @@ function App() {
     const finishAuth=async()=>{
       const params=new URLSearchParams(window.location.search);
       const code=params.get('code');
+      const oauthError=params.get('error_description')||params.get('error');
+      if(oauthError){window.history.replaceState({},'',window.location.pathname+window.location.hash);if(active){setAdminState('error');setAuthMessage(decodeURIComponent(oauthError.replace(/\\+/g,' ')));}return;}
       if(code){
         const verifier=sessionStorage.getItem('raifaora-pkce-verifier');
         sessionStorage.removeItem('raifaora-pkce-verifier');
