@@ -244,3 +244,33 @@
 .ra-admin-portal .ra-admin-footer{margin-top:30px}
 @media(max-width:700px){.ra-admin-portal-bar{padding:13px 16px}.ra-admin-portal-secure{font-size:7px;gap:5px}.ra-admin-portal-secure svg{width:13px}.ra-admin-portal-main{padding:20px 10px}.ra-admin-login-card{border-radius:18px}.ra-admin-portal-footer{display:grid;grid-template-columns:1fr 1fr;font-size:7px}.ra-admin-portal-footer span:nth-child(2){display:none}.ra-admin-portal .ra-admin-dashboard{min-height:0;border-radius:12px;padding:14px!important}}
 @media(prefers-reduced-motion:reduce){.ra-admin-login-google{transition:none}}
+
+
+/* International-style store management workspace */
+.ra-admin-module-nav{display:flex;gap:7px;overflow-x:auto;padding:14px 0 18px;margin:0 0 8px;border-bottom:1px solid #e2ddd2;scrollbar-width:thin}
+.ra-admin-module-nav button{display:flex;align-items:center;gap:8px;flex:none;padding:10px 13px;border:1px solid #e4dfd4;border-radius:9px;background:#fff;color:#526057;font-size:11px;font-weight:750;cursor:pointer}
+.ra-admin-module-nav button.active{border-color:#1c5940;background:#174b37;color:#fff}
+.ra-admin-module-nav button b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:#f0eadb;color:#765f30;font-size:9px}
+.ra-admin-module-nav button.active b{background:#e7d39a;color:#193d2c}
+.ra-admin-module-panel{display:grid;gap:14px;min-width:0}
+.ra-admin-module-list{display:grid;gap:10px}
+.ra-admin-module-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 14px;padding:14px;background:#fff;border:1px solid #e6e1d7;border-radius:12px;min-width:0}
+.ra-admin-module-card>div:first-child{display:grid;gap:5px;min-width:0}
+.ra-admin-module-card>div:first-child>b{color:#193e30;font-size:13px;overflow-wrap:anywhere}
+.ra-admin-module-card small{color:#7a8078;font-size:10px;line-height:1.45;overflow-wrap:anywhere}
+.ra-admin-module-card>.ra-admin-product-actions{grid-column:1/-1;justify-content:flex-end;border-top:1px solid #eee9e0;padding-top:9px}
+.ra-admin-slide-card{grid-template-columns:76px minmax(0,1fr) auto}
+.ra-admin-slide-card>img{width:76px;height:66px;object-fit:cover;border-radius:8px;background:#f0eee8}
+.ra-admin-slide-card>div:first-of-type{grid-column:auto}
+.ra-admin-slide-card>.ra-admin-product-actions{grid-column:1/-1}
+.ra-admin-settings-form h4{margin:12px 0 0;color:#214634;font:600 18px Georgia,serif}
+.ra-admin-settings-note{padding:13px 15px;border:1px solid #e7dfc9;border-radius:10px;background:#f7f3e8;color:#6f6248;font-size:11px;line-height:1.65}
+.ra-admin-settings-note b{display:block;margin-bottom:3px;color:#725a29}
+.ra-admin-maintenance-toggle,.ra-admin-module-check{display:flex!important;align-items:center;gap:9px!important;padding:11px 13px;border:1px solid #e5dfd3;border-radius:9px;background:#fff;color:#45584c!important;font-size:11px!important}
+.ra-admin-maintenance-toggle input,.ra-admin-module-check input{accent-color:#174b37;width:16px;height:16px}
+.ra-admin-modules>.ra-admin-editor{position:fixed;z-index:10030;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 28px));max-height:min(90dvh,900px);overflow:auto;box-shadow:0 28px 100px rgba(0,0,0,.4)}
+.ra-admin-modules:has(>.ra-admin-editor)::before{content:"";position:fixed;inset:-100vh -100vw;z-index:10020;background:rgba(4,18,13,.76);backdrop-filter:blur(5px)}
+.ra-admin-modules>.ra-admin-editor{z-index:10021}
+.ra-admin-modules .ra-admin-editor label{min-width:0}
+.ra-admin-modules .ra-admin-editor input,.ra-admin-modules .ra-admin-editor select,.ra-admin-modules .ra-admin-editor textarea{box-sizing:border-box}
+@media(max-width:700px){.ra-admin-module-card{grid-template-columns:minmax(0,1fr) auto;padding:11px}.ra-admin-slide-card{grid-template-columns:58px minmax(0,1fr)}.ra-admin-slide-card>img{width:58px;height:58px}.ra-admin-module-card>.ra-admin-product-actions{justify-content:stretch}.ra-admin-module-card>.ra-admin-product-actions button{flex:1}.ra-admin-modules>.ra-admin-editor{top:12px;transform:translateX(-50%);max-height:calc(100dvh - 24px)}}
