@@ -993,3 +993,24 @@ main{overflow:clip}
 .site{
   overflow:visible!important;
 }
+
+/* Product-card SHOP NOW: explicit full-width, touch-safe CTA */
+.product-info{flex-wrap:wrap}
+.product-info>div{flex:1 1 100%;min-width:0}
+.product-card-shop-now{
+  position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;
+  flex:1 1 100%;width:100%;min-height:44px;margin-top:8px;padding:0 14px;
+  border:1px solid #c9a64d;border-radius:2px;background:#0b3d2e;color:#fffdf5;
+  font:700 9px/1.2 'DM Sans',sans-serif;letter-spacing:1.25px;
+  cursor:pointer;pointer-events:auto;touch-action:manipulation;
+}
+.product-card-shop-now svg{color:#e1c36e;flex:none}
+.product-card-shop-now:disabled{opacity:.45;cursor:not-allowed}
+.product-card-shop-now:not(:disabled):active{background:#174b39;transform:translateY(1px)}
+.product-card-shop-now:focus-visible{outline:3px solid #d4af37;outline-offset:3px}
+@media(max-width:640px){
+  .product-card-shop-now{min-height:42px;margin-top:7px;padding:0 11px;font-size:8px}
+}
+
+/* Product and checkout dialogs are rendered in document.body via React Portal. */
+body>.product-detail-overlay,body>.checkout-overlay{position:fixed;inset:0;isolation:isolate}
