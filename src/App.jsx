@@ -212,7 +212,8 @@ function App() {
         const [categoryRows,slideRows]=await Promise.all([categoryResponse.json(),slideResponse.json()]);
         if(!active)return;
         if(Array.isArray(categoryRows)&&categoryRows.length){
-          const categoryPriority=new Map([['Kitchen',1],['Bedroom',2],['Women',3],['Men',4],['Kids & Baby',5]]);\n          const managed=categoryRows.map(row=>({
+          const categoryPriority=new Map([['Kitchen',1],['Bedroom',2],['Women',3],['Men',4],['Kids & Baby',5]]);
+          const managed=categoryRows.map(row=>({
             name:row.name,bn:row.name_bn||row.name,label:row.display_name||row.name,
             subline:row.description_bn||row.description||'',description:row.description||'',
             image:photo(row.image_url),imageAlt:row.image_alt||row.display_name||row.name
@@ -305,9 +306,10 @@ function App() {
     let list=products.filter(p=>(category==='All products'||p.category===category)&&(!featuredOnly||p.featured)&&(p.name+' '+p.category).toLowerCase().includes(query.toLowerCase()));
     if(sort==='price-low') list=[...list].sort((a,b)=>a.price-b.price);
     if(sort==='price-high') list=[...list].sort((a,b)=>b.price-a.price);
-    if(sort==='name') list=[...list].sort((a,b)=>a.name.localeCompare(b.name));\n    if(sort==='featured') list=[...list].sort((a,b)=>Number(b.featured)-Number(a.featured)||a.sortOrder-b.sortOrder);
+    if(sort==='name') list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
+    if(sort==='featured') list=[...list].sort((a,b)=>Number(b.featured)-Number(a.featured)||a.sortOrder-b.sortOrder);
     return list;
-  },[query,category,sort]);
+  },[query,category,sort,featuredOnly]);
   const count=cart.reduce((n,x)=>n+x.qty,0), subtotal=cart.reduce((n,x)=>n+x.price*x.qty,0), delivery=cart.length?80:0;
   const add=(p,requestedQty=1)=>{if(!p.stock){setNotice('এই পণ্যটি এখন অর্ডারের জন্য উপলভ্য নয়।');return;}const quantity=Math.max(1,Math.min(Number(requestedQty)||1,p.stock));setCart(old=>{const found=old.find(x=>x.id===p.id);return found?old.map(x=>x.id===p.id?{...x,qty:Math.min(x.qty+quantity,p.stock)}:x):[...old,{...p,qty:quantity}]});setNotice(p.name+' added to your bag');setCartOpen(true);};
   const changeQty=(id,delta)=>setCart(old=>old.map(x=>x.id===id?{...x,qty:Math.max(1,Math.min(x.stock,x.qty+delta))}:x));
@@ -356,7 +358,8 @@ function App() {
   };
   const openProductDetails=(product)=>{if(!product?.id)return;setDetailQty(1);setSelectedProduct(product);setNotice('');};
   useEffect(()=>{if(!selectedProduct)return;const frame=window.requestAnimationFrame(()=>orderDeskRef.current?.scrollIntoView({behavior:'smooth',block:'center'}));return()=>window.cancelAnimationFrame(frame);},[selectedProduct]);
-  const bn=lang==='বাং';\n  const renderProductCard=(p)=><article className="product-card" key={p.id}><div className="product-image"><img src={photo(p.image,700)} alt={p.name} loading="lazy" decoding="async"/>{p.tag&&<span className="tag">{p.tag}</span>}<button className="quick-add" type="button" onClick={()=>add(p)} disabled={!p.stock}><span>{p.stock?"ADD TO BAG":"DEMO ONLY"}</span>{p.stock?<Plus size={17}/>:null}</button><button className={wishlist.includes(p.id)?'wish active':'wish'} type="button" aria-label={wishlist.includes(p.id)?'Remove from wishlist':'Add to wishlist'} aria-pressed={wishlist.includes(p.id)} onClick={()=>toggleWishlist(p)}><Heart size={17} fill={wishlist.includes(p.id)?'currentColor':'none'}/></button><button className="product-view-hint" type="button" onClick={()=>openProductDetails(p)}>VIEW DETAILS</button></div><div className="product-info"><div><span className="product-category">{p.category}</span><h3>{p.name}</h3><div className="product-card-rating">{reviewSummaries[p.id]?.review_count?<><span className="stars">★★★★★</span><b>{reviewSummaries[p.id].average_rating}</b><small>({reviewSummaries[p.id].review_count})</small></>:<small>{bn?'এখনো কোনো রিভিউ নেই':'No reviews yet'}</small>}</div><p className="product-desc">{p.description}</p></div><div className="price">{money(p.price)}{p.old&&<del>{money(p.old)}</del>}</div><button type="button" className="product-card-shop-now" disabled={!p.stock} aria-label={'Shop now: '+p.name} onClick={event=>{event.preventDefault();event.stopPropagation();openProductDetails(p);}}>{p.stock?"SHOP NOW":"OUT OF STOCK"} <ArrowRight size={15}/></button></div></article>;
+  const bn=lang==='বাং';
+  const renderProductCard=(p)=><article className="product-card" key={p.id}><div className="product-image"><img src={photo(p.image,700)} alt={p.name} loading="lazy" decoding="async"/>{p.tag&&<span className="tag">{p.tag}</span>}<button className="quick-add" type="button" onClick={()=>add(p)} disabled={!p.stock}><span>{p.stock?"ADD TO BAG":"DEMO ONLY"}</span>{p.stock?<Plus size={17}/>:null}</button><button className={wishlist.includes(p.id)?'wish active':'wish'} type="button" aria-label={wishlist.includes(p.id)?'Remove from wishlist':'Add to wishlist'} aria-pressed={wishlist.includes(p.id)} onClick={()=>toggleWishlist(p)}><Heart size={17} fill={wishlist.includes(p.id)?'currentColor':'none'}/></button><button className="product-view-hint" type="button" onClick={()=>openProductDetails(p)}>VIEW DETAILS</button></div><div className="product-info"><div><span className="product-category">{p.category}</span><h3>{p.name}</h3><div className="product-card-rating">{reviewSummaries[p.id]?.review_count?<><span className="stars">★★★★★</span><b>{reviewSummaries[p.id].average_rating}</b><small>({reviewSummaries[p.id].review_count})</small></>:<small>{bn?'এখনো কোনো রিভিউ নেই':'No reviews yet'}</small>}</div><p className="product-desc">{p.description}</p></div><div className="price">{money(p.price)}{p.old&&<del>{money(p.old)}</del>}</div><button type="button" className="product-card-shop-now" disabled={!p.stock} aria-label={'Shop now: '+p.name} onClick={event=>{event.preventDefault();event.stopPropagation();openProductDetails(p);}}>{p.stock?"SHOP NOW":"OUT OF STOCK"} <ArrowRight size={15}/></button></div></article>;
   const bn=lang==='বাং';
   useEffect(()=>{document.documentElement.lang=bn?'bn':'en';},[bn]);
   return <div className={bn?'site lang-bn':'site'}>
