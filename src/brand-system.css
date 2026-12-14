@@ -857,3 +857,103 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media (min-width: 381px) and (max-width: 640px) {
   .premium-header .brand-name { font-size:clamp(9px,2.7vw,11px) !important; }
 }
+
+/* RAIFAORA dynamic polish — restrained motion, layered depth and compact mobile hero. */
+:root{
+  --ra-ease:cubic-bezier(.2,.7,.2,1);
+  --ra-glass:rgba(255,254,250,.78);
+}
+.premium-header{
+  transition:background .35s var(--ra-ease),box-shadow .35s var(--ra-ease);
+  box-shadow:0 5px 24px rgba(14,43,32,.035);
+}
+.premium-header .brand-emblem{transition:transform .55s var(--ra-ease),filter .35s ease}
+.premium-header .brand:hover .brand-emblem{transform:rotate(-5deg) scale(1.045);filter:drop-shadow(0 5px 9px rgba(199,166,90,.22))}
+.premium-header .nav a{position:relative;transition:color .25s ease}
+.premium-header .nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:var(--ra-gold);transition:right .3s var(--ra-ease)}
+.premium-header .nav a:hover:after{right:0}
+.hero-product-led.hero-carousel{
+  border:1px solid rgba(212,175,55,.22)!important;
+  box-shadow:0 22px 58px rgba(10,39,29,.13),0 2px 8px rgba(10,39,29,.06);
+  isolation:isolate;
+}
+.hero-product-led.hero-carousel:after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 78% 18%,rgba(230,204,133,.16),transparent 37%),linear-gradient(115deg,transparent 45%,rgba(255,255,255,.055) 62%,transparent 77%);
+  background-size:100% 100%,220% 100%;
+  animation:raHeroGlow 12s ease-in-out infinite;
+}
+.hero-product-led.hero-carousel .hero-visual .hero-img.active{
+  animation:raImageDrift 8s ease-out both;
+}
+.hero-product-led.hero-carousel .hero-content h1{text-shadow:0 3px 22px rgba(0,0,0,.16)}
+.hero-product-led.hero-carousel .hero-carousel-controls{z-index:4}
+.hero-product-led.hero-carousel .hero-progress button i{border-radius:10px}
+.hero-product-led.hero-carousel .hero-arrows button{
+  transition:transform .25s var(--ra-ease),background .25s ease,border-color .25s ease;
+}
+.hero-product-led.hero-carousel .hero-arrows button:hover{transform:translateY(-2px) scale(1.04)}
+.btn,.quick-add,.icon-btn,.category-card,.collection-card,.support-card{
+  transition:transform .3s var(--ra-ease),box-shadow .3s ease,background-color .25s ease,border-color .25s ease;
+}
+.category-grid-five .category-card,.collection-card{
+  border-radius:8px;box-shadow:0 7px 24px rgba(22,42,32,.055);
+}
+.category-grid-five .category-card .category-photo{transition:transform .8s var(--ra-ease),filter .5s ease}
+.product-card,.category-card,.collection-card{
+  will-change:transform;
+}
+.product-card{border-radius:7px;overflow:hidden}
+.product-card:hover{box-shadow:0 18px 42px rgba(20,42,32,.12)}
+.product-image{overflow:hidden}
+.section-head h2{ text-wrap:balance }
+.promise{background:linear-gradient(110deg,#f0eee6,#e9e7dc 50%,#f3f0e7)}
+.newsletter{position:relative;isolation:isolate}
+.newsletter:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 85% 15%,rgba(212,175,55,.13),transparent 42%);
+}
+@keyframes raHeroGlow{0%,100%{background-position:0 0,100% 0}50%{background-position:0 0,0 0}}
+@keyframes raImageDrift{from{transform:scale(1.055)}to{transform:scale(1.005)}}
+@media(max-width:760px){
+  .hero-product-led.hero-carousel{
+    height:clamp(300px,86vw,356px)!important;
+    min-height:300px!important;max-height:356px!important;
+    margin:12px auto 22px!important;border-radius:9px!important;
+  }
+  .hero-product-led.hero-carousel .hero-content{
+    top:43%!important;left:6%!important;right:6%!important;
+    transform:translateY(-43%)!important;
+  }
+  .hero-product-led.hero-carousel .hero-kicker{font-size:6.5px!important;letter-spacing:1.05px!important}
+  .hero-product-led.hero-carousel .hero-content h1{
+    font-size:clamp(25px,7vw,34px)!important;line-height:1.08!important;
+    margin:10px 0 8px!important;max-width:100%!important;
+  }
+  .hero-product-led.hero-carousel .hero-content p{
+    font-size:10px!important;line-height:1.45!important;max-width:95%!important;
+  }
+  .hero-product-led.hero-carousel .hero-buttons{margin-top:12px!important;gap:9px!important}
+  .hero-product-led.hero-carousel .hero-buttons .btn.gold{min-height:36px!important;padding:0 12px!important;font-size:7px!important}
+  .hero-product-led.hero-carousel .hero-buttons .light-link{font-size:7px!important}
+  .hero-product-led.hero-carousel .hero-carousel-controls{bottom:7px!important}
+  .hero-product-led.hero-carousel .hero-arrows button{width:27px!important;height:27px!important}
+  .hero-product-led.hero-carousel .hero-arrows .hero-pause{width:25px!important;height:25px!important}
+  .section-head h2{letter-spacing:-.6px}
+}
+@media(max-width:380px){
+  .hero-product-led.hero-carousel{height:292px!important;min-height:292px!important;max-height:292px!important}
+  .hero-product-led.hero-carousel .hero-content h1{font-size:25px!important}
+  .hero-product-led.hero-carousel .hero-content p{font-size:9px!important}
+}
+@media(hover:hover) and (pointer:fine){
+  .category-grid-five .category-card:hover .category-photo{transform:scale(1.055);filter:saturate(1.08)}
+  .product-card:hover{transform:translateY(-6px)}
+  .collection-card:hover,.support-card:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(20,42,32,.1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .premium-header,.premium-header .brand-emblem,.premium-header .nav a:after,
+  .hero-product-led.hero-carousel:after,.hero-product-led.hero-carousel .hero-visual .hero-img.active,
+  .hero-product-led.hero-carousel .hero-arrows button,.category-grid-five .category-card .category-photo,
+  .product-card,.collection-card,.support-card{animation:none!important;transition:none!important;transform:none!important}
+}
