@@ -174,7 +174,7 @@ function App() {
   const signOutAdmin=async()=>{
     const token=authSession?.access_token;
     try{if(token)await fetch(supabaseUrl+'/auth/v1/logout',{method:'POST',headers:authHeaders(token)});}catch{/* local sign-out still clears this browser session */}
-    localStorage.removeItem('raifaora-auth-session');setAuthSession(null);setAdminState('signed-out');setAdminPanelOpen(window.location.pathname.replace(/\\/+$/,'')===adminRoutePath);setAuthMessage('');
+    localStorage.removeItem('raifaora-auth-session');setAuthSession(null);setAdminState('signed-out');setAdminPanelOpen(window.location.pathname==='/raifaora-control');setAuthMessage('');
   };
   useEffect(()=>{
     let active=true;
