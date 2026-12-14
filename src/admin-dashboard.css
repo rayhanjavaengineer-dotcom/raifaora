@@ -198,3 +198,49 @@
 .ra-admin-category-main>p{font-size:12px;line-height:1.5;color:#555f59;margin:0;overflow-wrap:anywhere}
 .ra-admin-category-note{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#f2f5f0;color:#53645a;font-size:11px;line-height:1.65}
 @media(max-width:700px){.ra-admin-category{grid-template-columns:64px minmax(0,1fr);gap:10px}.ra-admin-category>img{width:64px;height:64px}.ra-admin-category .ra-admin-product-actions{grid-column:1/-1}.ra-admin-category .ra-admin-product-actions button{flex:1}.ra-admin-category-note{font-size:10px}}
+
+
+/* Standalone premium Admin Control Center: route renders without the storefront tree */
+.ra-admin-portal{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;min-height:100dvh;overflow:auto;color:#f7f4e9;background:radial-gradient(ellipse at 15% 5%,rgba(33,111,77,.32),transparent 38%),radial-gradient(ellipse at 88% 85%,rgba(177,139,65,.16),transparent 34%),linear-gradient(135deg,#061a14 0%,#0a2b20 48%,#071a15 100%);font-family:Inter,'DM Sans',Arial,sans-serif;isolation:isolate}
+.ra-admin-portal *{box-sizing:border-box}
+.ra-admin-portal-glow{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(90px);opacity:.16;pointer-events:none}
+.ra-admin-portal-glow-one{top:-220px;left:8%;background:#46a879}
+.ra-admin-portal-glow-two{right:-180px;bottom:-210px;background:#c8a75e}
+.ra-admin-portal-bar{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px clamp(18px,4vw,56px);border-bottom:1px solid rgba(224,199,137,.2);background:rgba(3,20,15,.5);backdrop-filter:blur(14px)}
+.ra-admin-portal-brand{display:flex;align-items:center;gap:12px;color:#fff9e9;text-decoration:none}
+.ra-admin-portal-monogram{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(224,196,125,.65);border-radius:13px;color:#e6cc87;font:italic 600 25px Georgia,serif;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.015));box-shadow:inset 0 1px rgba(255,255,255,.12),0 5px 22px #0003}
+.ra-admin-portal-brand>span:last-child{display:grid;gap:3px}
+.ra-admin-portal-brand b{font:700 15px Georgia,serif;letter-spacing:.2em}
+.ra-admin-portal-brand small{font-size:8px;letter-spacing:.2em;color:#d5c28d}
+.ra-admin-portal-secure{display:flex;align-items:center;gap:9px;color:#d8d7c8;font-size:9px;font-weight:750;letter-spacing:.14em}
+.ra-admin-portal-secure svg{color:#d8bd78}
+.ra-admin-portal-secure i{width:4px;height:4px;border-radius:50%;background:#c7aa64}
+.ra-admin-portal-main{position:relative;z-index:1;display:grid;place-items:center;flex:1;padding:42px 18px}
+.ra-admin-login-card{width:min(470px,100%);padding:clamp(27px,5vw,48px);border:1px solid rgba(221,194,128,.35);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.035));box-shadow:0 30px 100px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.12);backdrop-filter:blur(20px);text-align:center}
+.ra-admin-login-emblem{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 23px;border:1px solid rgba(224,198,132,.45);border-radius:20px;color:#e6cb85;background:radial-gradient(circle at 35% 25%,rgba(234,209,146,.2),rgba(255,255,255,.025) 72%)}
+.ra-admin-login-kicker{color:#d8bd7b;font-size:9px;font-weight:800;letter-spacing:.22em}
+.ra-admin-login-card h1{margin:15px 0 12px;color:#fff9e9;font:500 clamp(34px,6vw,46px)/1.1 Georgia,serif;letter-spacing:-.035em}
+.ra-admin-login-card h1 em{color:#e3c77e;font-weight:500}
+.ra-admin-login-card>p{margin:0 auto 25px;max-width:310px;color:#c2d0c5;font-size:13px;line-height:1.7}
+.ra-admin-login-account{display:flex;align-items:center;justify-content:center;gap:8px;margin:-8px 0 18px;color:#e9e5d8;font-size:12px;overflow-wrap:anywhere}
+.ra-admin-login-google{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:54px;padding:12px 17px;border:1px solid #dfc47f;border-radius:11px;background:linear-gradient(105deg,#ead18b,#c5a052);color:#183a2b;font-size:10px;font-weight:850;letter-spacing:.1em;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.2);transition:transform .18s ease,box-shadow .18s ease}
+.ra-admin-login-google svg:last-child{margin-left:auto}
+.ra-admin-login-google:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(0,0,0,.28)}
+.ra-admin-login-google:disabled{opacity:.6;cursor:wait;transform:none}
+.ra-admin-login-message,.ra-admin-login-help{margin:16px 0 0;padding:12px;border:1px solid rgba(231,141,125,.35);border-radius:9px;background:rgba(120,36,29,.22);color:#ffd2c8;font-size:11px;line-height:1.6;text-align:left}
+.ra-admin-login-help{border-color:rgba(220,191,120,.25);background:rgba(174,132,51,.1);color:#e8d7a9}
+.ra-admin-login-progress{margin:12px 0 0!important;color:#e8d7a9!important;font-size:10px!important}
+.ra-admin-login-divider{display:flex;align-items:center;gap:12px;margin:27px 0 15px;color:#9eae9f;font-size:8px;letter-spacing:.18em}
+.ra-admin-login-divider span{height:1px;flex:1;background:rgba(230,215,172,.16)}
+.ra-admin-login-foot{display:flex;align-items:center;justify-content:center;gap:7px;color:#aab9ad;font-size:9px;line-height:1.5}
+.ra-admin-login-foot svg{flex:none;color:#d6bd7c}
+.ra-admin-portal-footer{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;padding:14px clamp(18px,4vw,56px);border-top:1px solid rgba(224,199,137,.14);color:#9fb0a3;font-size:8px;letter-spacing:.12em}
+.ra-admin-portal-footer span:last-child{color:#d6bd7c;font-weight:800}
+.ra-admin-portal .ra-admin-dashboard{width:min(1440px,100%)!important;max-width:1440px!important;max-height:none!important;min-height:calc(100dvh - 150px);margin:0 auto;padding:clamp(18px,3vw,38px)!important;border:1px solid rgba(224,199,137,.25);border-radius:20px;background:linear-gradient(145deg,#fbfaf6,#f2f0e8);box-shadow:0 28px 100px rgba(0,0,0,.3)}
+.ra-admin-portal .ra-admin-head{align-items:center}
+.ra-admin-portal .ra-admin-head h2{font-size:clamp(28px,4vw,40px)}
+.ra-admin-portal .ra-admin-kicker{letter-spacing:.2em}
+.ra-admin-portal .ra-admin-tabs{position:sticky;top:0;z-index:4;background:#f8f7f1}
+.ra-admin-portal .ra-admin-footer{margin-top:30px}
+@media(max-width:700px){.ra-admin-portal-bar{padding:13px 16px}.ra-admin-portal-secure{font-size:7px;gap:5px}.ra-admin-portal-secure svg{width:13px}.ra-admin-portal-main{padding:20px 10px}.ra-admin-login-card{border-radius:18px}.ra-admin-portal-footer{display:grid;grid-template-columns:1fr 1fr;font-size:7px}.ra-admin-portal-footer span:nth-child(2){display:none}.ra-admin-portal .ra-admin-dashboard{min-height:0;border-radius:12px;padding:14px!important}}
+@media(prefers-reduced-motion:reduce){.ra-admin-login-google{transition:none}}
