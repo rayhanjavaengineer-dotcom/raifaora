@@ -176,3 +176,12 @@
 .ra-admin-order-archive-action button.danger{color:#9b3c32;border-color:rgba(155,60,50,.28);background:#fff8f6}
 .ra-admin-order-archive-action button:disabled{opacity:.55;cursor:wait}
 @media(max-width:600px){.ra-admin-order-archive-tools{display:grid;grid-template-columns:1fr 1fr}.ra-admin-order-archive-tools button{padding:9px 7px;font-size:12px}.ra-admin-order-archive-action{justify-content:stretch}.ra-admin-order-archive-action button{width:100%}}
+
+
+/* Completed-order separation and immutable paid indicator */
+.ra-admin-order-locked{display:grid;gap:5px;align-content:end;font-size:10px;color:#777;text-transform:uppercase;letter-spacing:.08em}
+.ra-admin-status-badge,.ra-admin-paid-badge{display:inline-flex;align-items:center;min-height:34px;padding:8px 11px;border-radius:8px;background:#edf4ed;color:#28613b;font-size:11px;font-weight:800;letter-spacing:.04em}
+.ra-admin-paid-badge{background:#e8f3ed;color:#176342}
+.ra-admin-order-archive-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ra-admin-order-archive-tools button{min-width:0}
+@media(max-width:600px){.ra-admin-order-archive-tools{grid-template-columns:repeat(3,minmax(0,1fr))}.ra-admin-order-archive-tools button{font-size:11px;padding:9px 5px}.ra-admin-order-locked{flex:1 1 100%}}
