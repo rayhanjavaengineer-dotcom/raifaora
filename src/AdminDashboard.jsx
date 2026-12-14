@@ -17,7 +17,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const [error,setError]=useState('');
   const [notice,setNotice]=useState('');
   const [busyOrder,setBusyOrder]=useState('');
-  const [showArchivedOrders,setShowArchivedOrders]=useState(false);
+  const [orderQueueView,setOrderQueueView]=useState('active');
   const [saving,setSaving]=useState(false);
   const [editorOpen,setEditorOpen]=useState(false);
   const [editingId,setEditingId]=useState('');
@@ -163,10 +163,11 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const activeProducts=products.filter(p=>p.active&&!p.archived_at&&!p.is_demo);
   const managedProducts=products.filter(p=>!p.is_demo);
   const filteredProducts=managedProducts.filter(p=>[p.name,p.sku,p.category].some(v=>String(v||'').toLowerCase().includes(search.toLowerCase())));
-  const activeOrders=orders.filter(o=>!o.archived_at);
   const archivedOrders=orders.filter(o=>!!o.archived_at);
-  const orderQueue=showArchivedOrders?archivedOrders:activeOrders;
-  const visibleOrders=tab==='orders'?activeOrders:activeOrders.slice(0,6);
+  const completedOrders=orders.filter(o=>!o.archived_at&&o.status==='delivered'&&o.payment_status==='paid');
+  const activeOrders=orders.filter(o=>!o.archived_at&&!(o.status==='delivered'&&o.payment_status==='paid'));
+  const orderQueue=orderQueueView==='archived'?archivedOrders:orderQueueView==='completed'?completedOrders:activeOrders;
+  const visibleOrders=activeOrders.slice(0,6);
 
   return <section className="ra-admin-dashboard">
     <header className="ra-admin-head">
@@ -182,14 +183,14 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       {tab==='overview'&&<div className="ra-admin-overview">
         <div className="ra-admin-stats">
           <article><span>ACTIVE PRODUCTS</span><strong>{activeProducts.length}</strong><small>Verified storefront rows</small></article>
-          <article><span>ACTIVE ORDERS</span><strong>{activeOrders.length}</strong><small>{archivedOrders.length} archived</small></article>
+          <article><span>ACTIVE ORDERS</span><strong>{activeOrders.length}</strong><small>{completedOrders.length} completed · {archivedOrders.length} archived</small></article>
           <article><span>PENDING ORDERS</span><strong>{pending}</strong><small>Awaiting confirmation</small></article>
           <article><span>ORDER VALUE</span><strong>{money(revenue)}</strong><small>Confirmed to delivered</small></article>
         </div>
         <div className="ra-admin-section-title"><div><span>ORDER OPERATIONS</span><h3>Recent orders</h3></div><button onClick={()=>setTab('orders')}>View all orders →</button></div>
         {activeOrders.length?visibleOrders.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})} onArchive={()=>archiveOrder(order,false)}/>):<div className="ra-admin-empty">এখনো কোনো অর্ডার নেই। Staging storefront থেকে একটি test order করলে এখানে দেখা যাবে।</div>}
       </div>}
-      {tab==='orders'&&<div className="ra-admin-overview"><div className="ra-admin-section-title"><div><span>ORDER QUEUE</span><h3>{showArchivedOrders?'Archived orders':'Active orders'}</h3></div><small>{orderQueue.length} records</small></div><div className="ra-admin-order-archive-tools"><button className={!showArchivedOrders?'active':''} onClick={()=>setShowArchivedOrders(false)}>Active Orders ({activeOrders.length})</button><button className={showArchivedOrders?'active':''} onClick={()=>setShowArchivedOrders(true)}>Archived Orders ({archivedOrders.length})</button></div>{orderQueue.length?orderQueue.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})} onArchive={()=>archiveOrder(order,false)} onRestore={()=>archiveOrder(order,true)}/>):<div className="ra-admin-empty">{showArchivedOrders?'কোনো Archived Order নেই।':'কোনো Active Order পাওয়া যায়নি।'}</div>}</div>}
+      {tab==='orders'&&<div className="ra-admin-overview"><div className="ra-admin-section-title"><div><span>ORDER QUEUE</span><h3>{orderQueueView==='archived'?'Archived orders':orderQueueView==='completed'?'Completed orders':'Active orders'}</h3></div><small>{orderQueue.length} records</small></div><div className="ra-admin-order-archive-tools"><button className={orderQueueView==='active'?'active':''} onClick={()=>setOrderQueueView('active')}>Active ({activeOrders.length})</button><button className={orderQueueView==='completed'?'active':''} onClick={()=>setOrderQueueView('completed')}>Completed ({completedOrders.length})</button><button className={orderQueueView==='archived'?'active':''} onClick={()=>setOrderQueueView('archived')}>Archived ({archivedOrders.length})</button></div>{orderQueue.length?orderQueue.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} completed={orderQueueView==='completed'} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})} onArchive={()=>archiveOrder(order,false)} onRestore={()=>archiveOrder(order,true)}/>):<div className="ra-admin-empty">{orderQueueView==='archived'?'কোনো Archived Order নেই।':orderQueueView==='completed'?'এখনো কোনো Completed Order নেই।':'কোনো Active Order পাওয়া যায়নি।'}</div>}</div>}
       {tab==='reviews'&&<div className="ra-admin-overview">
         <div className="ra-admin-section-title"><div><span>CUSTOMER TRUST</span><h3>Review moderation</h3></div><small>{reviews.length} reviews · {reviews.filter(r=>r.moderation_status==='pending').length} pending</small></div>
         <div className="ra-admin-review-list">
@@ -233,13 +234,18 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   </section>;
 }
 
-function OrderCard({order,busy,onStatus,onPayment,onArchive,onRestore}){
+function OrderCard({order,busy,completed=false,onStatus,onPayment,onArchive,onRestore}){
   const lines=Array.isArray(order.items)?order.items:[];
+  const paymentIsPaid=order.payment_status==='paid';
   return <article className="ra-admin-order">
     <div className="ra-admin-order-top"><div><span className="ra-admin-order-code">{order.order_code||order.id}</span><small>{date(order.created_at)} {order.is_demo?'· DEMO':''}</small></div><strong>{money(order.total)}</strong></div>
     <div className="ra-admin-order-customer"><b>{order.customer_name}</b><span>{order.phone}</span><span>{[order.area,order.district].filter(Boolean).join(', ')}</span><p>{order.address}</p></div>
     <div className="ra-admin-order-items">{lines.map((line,index)=><span key={index}>{line.name} × {line.quantity} · {money(line.unit_price*line.quantity)}</span>)}</div>
-    <div className="ra-admin-order-controls"><label>Order status<select disabled={busy} value={order.status} onChange={e=>onStatus(e.target.value)}>{statuses.map(s=><option key={s} value={s}>{s.toUpperCase()}</option>)}</select></label><label>Payment<select disabled={busy} value={order.payment_status||'pending'} onChange={e=>onPayment(e.target.value)}>{['pending','paid','failed','partially_refunded','refunded'].map(s=><option key={s} value={s}>{s.replaceAll('_',' ').toUpperCase()}</option>)}</select></label><span>{order.payment_method?.toUpperCase()||'—'} · Subtotal {money(order.subtotal)}</span></div>
+    <div className="ra-admin-order-controls">
+      {completed?<div className="ra-admin-order-locked"><span>Order status</span><b className="ra-admin-status-badge">DELIVERED</b></div>:<label>Order status<select disabled={busy} value={order.status} onChange={e=>onStatus(e.target.value)}>{statuses.map(s=><option key={s} value={s}>{s.toUpperCase()}</option>)}</select></label>}
+      {paymentIsPaid?<div className="ra-admin-order-locked"><span>Payment</span><b className="ra-admin-paid-badge">PAID · LOCKED</b></div>:<label>Payment<select disabled={busy} value={order.payment_status||'pending'} onChange={e=>onPayment(e.target.value)}>{['pending','paid','failed','partially_refunded','refunded'].map(s=><option key={s} value={s}>{s.replaceAll('_',' ').toUpperCase()}</option>)}</select></label>}
+      <span>{order.payment_method?.toUpperCase()||'—'} · Subtotal {money(order.subtotal)}</span>
+    </div>
     <div className="ra-admin-order-archive-action">{order.archived_at?<button disabled={busy} onClick={onRestore}>↶ Restore Order</button>:<button className="danger" disabled={busy} onClick={onArchive}>Archive Order</button>}</div>
   </article>;
 }
