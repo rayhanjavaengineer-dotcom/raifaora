@@ -260,35 +260,38 @@ function App() {
       }
     };
     loadManagedStoreContent();
-    return ()=>{active=false;};
+    window.addEventListener('focus',loadManagedStoreContent);
+    return ()=>{active=false;window.removeEventListener('focus',loadManagedStoreContent);};
   },[supabaseUrl,supabaseKey]);
   useEffect(()=>{
     let active=true;
     if(!supabaseUrl||!supabaseKey){setCatalogueStatus('error');return ()=>{active=false;};}
     const managedQuery=supabaseUrl+'/rest/v1/products?select=id,sku,name,category,price,old_price,image,description,stock,active,is_demo,archived_at,featured,sort_order,attributes&active=eq.true&is_demo=eq.false&archived_at=is.null&order=sort_order.asc,created_at.asc';
     const legacyQuery=supabaseUrl+'/rest/v1/products?select=id,sku,name,category,price,old_price,image,description,stock,active&active=eq.true&order=created_at.asc';
-    fetch(managedQuery,{headers:supabaseHeaders})
-      .then(response=>response.ok?response.json():fetch(legacyQuery,{headers:supabaseHeaders}).then(fallback=>{if(!fallback.ok)throw new Error('Catalogue request failed');return fallback.json();}))
-      .then(rows=>{
-        if(!active)return;
-        if(!Array.isArray(rows))throw new Error('Catalogue response was invalid');
-        // Only publish the five approved storefront departments. Legacy catalogue
-        // rows remain in the database for historic orders until they are reviewed.
-        const approvedCategories=new Set(categories.filter(item=>item.name!=='All products').map(item=>item.name));
-        const mapped=rows.filter(row=>approvedCategories.has(row.category)&&(row.is_demo===true?false:(row.is_demo===false?true:!demoProductIds.has(row.id)))&&row.archived_at==null&&row.image&&row.name&&Number(row.price)>0&&Number(row.stock)>0).map(row=>({
-          id:row.id,sku:row.sku||row.id,name:row.name,category:row.category,price:Number(row.price),old:row.old_price==null?null:Number(row.old_price),image:row.image,description:row.description||'',stock:Math.max(0,Number(row.stock)||0),active:row.active===true,featured:row.featured===true,sortOrder:Number(row.sort_order)||0,attributes:row.attributes||{}
-        }));
-        setProducts(mapped);
-        setCatalogueStatus('ready');
-        setCart(current=>current.flatMap(item=>{
-          const fresh=mapped.find(product=>product.id===item.id);
-          if(!fresh||fresh.stock<1)return [];
-          return [{...fresh,qty:Math.min(Math.max(1,Number(item.qty)||1),fresh.stock)}];
-        }));
-      })
-      .catch(error=>{if(!active)return;console.error('RAIFAORA catalogue unavailable; storefront is fail-closed.',error);setProducts([]);setCatalogueStatus('error');});
-    return ()=>{active=false;};
-  },[categories]);
+    const refreshCatalogue=()=>{
+      fetch(managedQuery,{headers:supabaseHeaders})
+        .then(response=>response.ok?response.json():fetch(legacyQuery,{headers:supabaseHeaders}).then(fallback=>{if(!fallback.ok)throw new Error('Catalogue request failed');return fallback.json();}))
+        .then(rows=>{
+          if(!active)return;
+          if(!Array.isArray(rows))throw new Error('Catalogue response was invalid');
+          const approvedCategories=new Set(categories.filter(item=>item.name!=='All products').map(item=>item.name));
+          const mapped=rows.filter(row=>approvedCategories.has(row.category)&&(row.is_demo===true?false:(row.is_demo===false?true:!demoProductIds.has(row.id)))&&row.archived_at==null&&row.image&&row.name&&Number(row.price)>0&&Number(row.stock)>0).map(row=>({
+            id:row.id,sku:row.sku||row.id,name:row.name,category:row.category,price:Number(row.price),old:row.old_price==null?null:Number(row.old_price),image:row.image,description:row.description||'',stock:Math.max(0,Number(row.stock)||0),active:row.active===true,featured:row.featured===true,sortOrder:Number(row.sort_order)||0,attributes:row.attributes||{}
+          }));
+          setProducts(mapped);
+          setCatalogueStatus('ready');
+          setCart(current=>current.flatMap(item=>{
+            const fresh=mapped.find(product=>product.id===item.id);
+            if(!fresh||fresh.stock<1)return [];
+            return [{...fresh,qty:Math.min(Math.max(1,Number(item.qty)||1),fresh.stock)}];
+          }));
+        })
+        .catch(error=>{if(!active)return;console.error('RAIFAORA catalogue unavailable; storefront is fail-closed.',error);setProducts([]);setCatalogueStatus('error');});
+    };
+    refreshCatalogue();
+    window.addEventListener('focus',refreshCatalogue);
+    return ()=>{active=false;window.removeEventListener('focus',refreshCatalogue);};
+  },[categories,supabaseUrl,supabaseKey]);
   useEffect(()=>{
     if(catalogueStatus!=='ready'||!products.length)return;
     const requested=new URLSearchParams(window.location.search).get('product');
