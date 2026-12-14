@@ -968,3 +968,21 @@ main{overflow:clip}
  .product-order-whatsapp,.product-order-call{min-height:46px;font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.premium-header .brand-monogram{transition:none}}
+
+
+/* RAIFAORA Admin entry point: visible and tappable on desktop and mobile. */
+.admin-access-trigger{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:38px;padding:0 12px;border:1px solid rgba(32,48,39,.28);
+  border-radius:999px;background:#f8f6ee;color:#203027;
+  font:600 10px/1 inherit;letter-spacing:1.1px;white-space:nowrap;
+  cursor:pointer;flex:0 0 auto;position:relative;z-index:5;
+}
+.admin-access-trigger svg{width:15px;height:15px;flex:0 0 auto}
+.admin-access-trigger:focus-visible{outline:2px solid #a9874c;outline-offset:3px}
+.admin-access-trigger:hover{background:#203027;color:#fff}
+@media(max-width:640px){
+  .premium-header .actions{gap:7px;flex:0 0 auto}
+  .admin-access-trigger{min-height:34px;padding:0 8px;gap:4px;font-size:8px;letter-spacing:.7px}
+  .admin-access-trigger svg{width:13px;height:13px}
+}
