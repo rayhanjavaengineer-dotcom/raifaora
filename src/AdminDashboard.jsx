@@ -4,6 +4,8 @@ import './admin-dashboard.css';
 const money = value => '৳' + Number(value || 0).toLocaleString('en-BD');
 const date = value => value ? new Date(value).toLocaleString('en-BD', { dateStyle:'medium', timeStyle:'short' }) : '—';
 const statuses = ['pending','confirmed','processing','shipped','delivered','cancelled','returned','refunded'];
+const blankProduct = () => ({ id:'', sku:'', name:'', category:'Kitchen', price:'', old_price:'', stock:'', description:'', image:'', active:true, featured:false, sort_order:0 });
+const safeFileName = name => name.normalize('NFKD').replace(/[^a-zA-Z0-9.-]+/g,'-').replace(/^-+|-+$/g,'').slice(-90) || 'product-image';
 
 export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSignOut }) {
   const [tab,setTab]=useState('overview');
@@ -13,6 +15,13 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const [error,setError]=useState('');
   const [notice,setNotice]=useState('');
   const [busyOrder,setBusyOrder]=useState('');
+  const [saving,setSaving]=useState(false);
+  const [editorOpen,setEditorOpen]=useState(false);
+  const [editingId,setEditingId]=useState('');
+  const [form,setForm]=useState(blankProduct);
+  const [imageFile,setImageFile]=useState(null);
+  const [imagePreview,setImagePreview]=useState('');
+  const [search,setSearch]=useState('');
   const headers = useMemo(()=>({ apikey:supabaseKey, Authorization:'Bearer '+session.access_token, 'Content-Type':'application/json' }),[supabaseKey,session.access_token]);
 
   const load = useCallback(async()=>{
@@ -20,7 +29,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
     try {
       const [or,pr]=await Promise.all([
         fetch(supabaseUrl+'/rest/v1/orders?select=id,order_code,customer_name,phone,district,area,address,note,items,subtotal,delivery_charge,total,status,payment_method,payment_status,created_at,is_demo&order=created_at.desc&limit=100',{headers}),
-        fetch(supabaseUrl+'/rest/v1/products?select=id,sku,name,category,price,stock,active,is_demo,archived_at&order=sort_order.asc,created_at.asc',{headers})
+        fetch(supabaseUrl+'/rest/v1/products?select=id,sku,name,category,price,old_price,stock,image,description,active,is_demo,archived_at,featured,sort_order&order=sort_order.asc,created_at.asc',{headers})
       ]);
       if(!or.ok) throw new Error('অর্ডার লোড করা যায়নি: '+(await or.text()).slice(0,220));
       if(!pr.ok) throw new Error('পণ্য লোড করা যায়নি: '+(await pr.text()).slice(0,220));
@@ -45,9 +54,77 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
     finally{setBusyOrder('');}
   };
 
+  const openNew = ()=>{setEditingId('');setForm(blankProduct());setImageFile(null);setImagePreview('');setEditorOpen(true);setError('');setNotice('');};
+  const openEdit = p=>{setEditingId(p.id);setForm({...blankProduct(),...p,price:String(p.price??''),old_price:p.old_price==null?'':String(p.old_price),stock:String(p.stock??''),image:p.image||''});setImageFile(null);setImagePreview(p.image||'');setEditorOpen(true);setError('');setNotice('');};
+  const uploadImage = async()=>{
+    if(!imageFile)return form.image;
+    const ext=(imageFile.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+    const path='products/'+Date.now()+'-'+safeFileName(imageFile.name);
+    const response=await fetch(supabaseUrl+'/storage/v1/object/raifaora-products/'+path,{
+      method:'POST',
+      headers:{apikey:supabaseKey,Authorization:'Bearer '+session.access_token,'Content-Type':imageFile.type||('image/'+ext),'x-upsert':'false'},
+      body:imageFile
+    });
+    if(!response.ok)throw new Error('ছবি আপলোড হয়নি: '+(await response.text()).slice(0,220));
+    return supabaseUrl+'/storage/v1/object/public/raifaora-products/'+path;
+  };
+  const saveProduct = async event=>{
+    event.preventDefault();setSaving(true);setError('');setNotice('');
+    try{
+      if(!form.name.trim()||!form.sku.trim()||!form.category||Number(form.price)<=0||!Number.isFinite(Number(form.stock))||Number(form.stock)<0)throw new Error('নাম, SKU, ক্যাটাগরি, সঠিক দাম ও স্টক পূরণ করুন।');
+      const image=await uploadImage();
+      if(!image)throw new Error('পণ্যের একটি ছবি আপলোড বা ছবির URL দিন।');
+      const id=editingId||('RAI-'+form.sku.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'-'));
+      const payload={
+        id,sku:form.sku.trim(),name:form.name.trim(),category:form.category,
+        price:Number(form.price),old_price:form.old_price===''?null:Number(form.old_price),
+        stock:Math.floor(Number(form.stock)),description:form.description.trim(),image,
+        active:!!form.active,is_demo:false,featured:!!form.featured,
+        sort_order:Number(form.sort_order)||0,updated_at:new Date().toISOString()
+      };
+      const response=await fetch(supabaseUrl+'/rest/v1/products'+(editingId?'?id=eq.'+encodeURIComponent(editingId):''),{
+        method:editingId?'PATCH':'POST',
+        headers:{...headers,Prefer:'return=representation'},
+        body:JSON.stringify(payload)
+      });
+      if(!response.ok)throw new Error('পণ্য সংরক্ষণ হয়নি: '+(await response.text()).slice(0,260));
+      const rows=await response.json();
+      setProducts(current=>editingId?current.map(p=>p.id===editingId?(rows[0]||payload):p):[...(rows.length?rows:[payload]),...current]);
+      setEditorOpen(false);setImageFile(null);setNotice(editingId?'পণ্যের তথ্য আপডেট হয়েছে।':'নতুন পণ্য যোগ হয়েছে।');
+    }catch(e){setError(e.message||'পণ্য সংরক্ষণ করা যায়নি।');}
+    finally{setSaving(false);}
+  };
+  const setProductActive=async(product,active)=>{
+    setError('');setNotice('');
+    try{
+      const response=await fetch(supabaseUrl+'/rest/v1/products?id=eq.'+encodeURIComponent(product.id),{method:'PATCH',headers:{...headers,Prefer:'return=representation'},body:JSON.stringify({active,updated_at:new Date().toISOString()})});
+      if(!response.ok)throw new Error((await response.text()).slice(0,240));
+      const rows=await response.json();setProducts(current=>current.map(p=>p.id===product.id?(rows[0]||{...p,active}):p));setNotice(active?'পণ্য Active করা হয়েছে।':'পণ্য Inactive করা হয়েছে।');
+    }catch(e){setError('স্ট্যাটাস পরিবর্তন হয়নি: '+e.message);}
+  };
+  const archiveProduct=async product=>{
+    if(!window.confirm('এই পণ্যটি Archive করতে চাও? এটি Storefront থেকে লুকানো হবে।'))return;
+    setError('');setNotice('');
+    try{
+      const response=await fetch(supabaseUrl+'/rest/v1/rpc/admin_archive_product',{method:'POST',headers,body:JSON.stringify({p_product_id:product.id})});
+      if(!response.ok)throw new Error((await response.text()).slice(0,220));
+      setProducts(current=>current.map(p=>p.id===product.id?{...p,active:false,archived_at:new Date().toISOString()}:p));setNotice('পণ্য Archive করা হয়েছে।');
+    }catch(e){setError('Archive করা যায়নি: '+e.message);}
+  };
+  const restoreProduct=async product=>{
+    setError('');setNotice('');
+    try{
+      const response=await fetch(supabaseUrl+'/rest/v1/rpc/admin_restore_product',{method:'POST',headers,body:JSON.stringify({p_product_id:product.id})});
+      if(!response.ok)throw new Error((await response.text()).slice(0,220));
+      setProducts(current=>current.map(p=>p.id===product.id?{...p,active:true,archived_at:null}:p));setNotice('পণ্য Restore করা হয়েছে।');
+    }catch(e){setError('Restore করা যায়নি: '+e.message);}
+  };
+
   const pending=orders.filter(o=>o.status==='pending').length;
   const revenue=orders.filter(o=>['confirmed','processing','shipped','delivered'].includes(o.status)).reduce((sum,o)=>sum+Number(o.total||0),0);
   const activeProducts=products.filter(p=>p.active&&!p.archived_at&&!p.is_demo);
+  const managedProducts=products.filter(p=>!p.is_demo);
+  const filteredProducts=managedProducts.filter(p=>[p.name,p.sku,p.category].some(v=>String(v||'').toLowerCase().includes(search.toLowerCase())));
   const visibleOrders=tab==='orders'?orders:orders.slice(0,6);
 
   return <section className="ra-admin-dashboard">
@@ -72,8 +149,29 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
         {orders.length?visibleOrders.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})}/>):<div className="ra-admin-empty">এখনো কোনো অর্ডার নেই। Staging storefront থেকে একটি test order করলে এখানে দেখা যাবে।</div>}
       </div>}
       {tab==='orders'&&<div className="ra-admin-overview"><div className="ra-admin-section-title"><div><span>ORDER QUEUE</span><h3>All recent orders</h3></div><small>{orders.length} records</small></div>{orders.length?orders.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})}/>):<div className="ra-admin-empty">কোনো অর্ডার পাওয়া যায়নি। আগে Staging website থেকে test order দিন।</div>}</div>}
-      {tab==='products'&&<div className="ra-admin-overview"><div className="ra-admin-section-title"><div><span>CATALOGUE</span><h3>Product inventory</h3></div><small>{activeProducts.length} active test/live rows</small></div><div className="ra-admin-table-wrap"><table className="ra-admin-table"><thead><tr><th>Product</th><th>Category</th><th>SKU</th><th>Price</th><th>Stock</th><th>Status</th></tr></thead><tbody>{products.filter(p=>!p.is_demo&&!p.archived_at).map(p=><tr key={p.id}><td><b>{p.name}</b><small>{p.id}</small></td><td>{p.category}</td><td>{p.sku||'—'}</td><td>{money(p.price)}</td><td>{p.stock}</td><td><span className={p.active?'ra-admin-pill good':'ra-admin-pill'}>{p.active?'Active':'Inactive'}</span></td></tr>)}</tbody></table></div></div>}
+      {tab==='products'&&<div className="ra-admin-overview">
+        <div className="ra-admin-section-title"><div><span>CATALOGUE</span><h3>Product inventory</h3></div><button className="ra-admin-primary" onClick={openNew}>＋ Add new product</button></div>
+        <div className="ra-admin-product-tools"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="নাম, SKU বা ক্যাটাগরি দিয়ে খুঁজুন"/><span>{managedProducts.length} products · {activeProducts.length} active</span></div>
+        <div className="ra-admin-product-list">{filteredProducts.map(p=><article className="ra-admin-product" key={p.id}>
+          <img src={p.image||''} alt={p.name} onError={e=>{e.currentTarget.style.visibility='hidden';}}/>
+          <div className="ra-admin-product-main"><b>{p.name}</b><small>{p.sku||p.id} · {p.category}</small><strong>{money(p.price)} <small>· Stock {p.stock}</small></strong><span className={p.archived_at?'ra-admin-pill':'ra-admin-pill good'}>{p.archived_at?'Archived':p.active?'Active':'Inactive'}</span></div>
+          <div className="ra-admin-product-actions"><button onClick={()=>openEdit(p)}>Edit</button>{p.archived_at?<button onClick={()=>restoreProduct(p)}>Restore</button>:<><button onClick={()=>setProductActive(p,!p.active)}>{p.active?'Hide':'Publish'}</button><button className="danger" onClick={()=>archiveProduct(p)}>Archive</button></>}</div>
+        </article>)}
+        {!filteredProducts.length&&<div className="ra-admin-empty">কোনো পণ্য পাওয়া যায়নি। Add new product দিয়ে শুরু করো।</div>}</div>
+      </div>}
     </>}
+    {editorOpen&&<div className="ra-admin-editor-backdrop"><form className="ra-admin-editor" onSubmit={saveProduct}>
+      <div className="ra-admin-editor-head"><div><span className="ra-admin-kicker">PRODUCT CATALOGUE</span><h3>{editingId?'Edit product':'Add new product'}</h3></div><button type="button" onClick={()=>setEditorOpen(false)}>✕</button></div>
+      <label>Product name *<input required value={form.name} onChange={e=>setForm(v=>({...v,name:e.target.value}))} placeholder="e.g. Signature Stainless Steel Cookware Set"/></label>
+      <div className="ra-admin-form-grid"><label>SKU *<input required value={form.sku} onChange={e=>setForm(v=>({...v,sku:e.target.value}))} placeholder="RAI-P-000065" disabled={!!editingId}/></label><label>Category *<select value={form.category} onChange={e=>setForm(v=>({...v,category:e.target.value}))}>{['Kitchen','Bedroom','Men','Women','Kids & Baby'].map(c=><option key={c}>{c}</option>)}</select></label></div>
+      <div className="ra-admin-form-grid"><label>Price (৳) *<input required type="number" min="1" step="1" value={form.price} onChange={e=>setForm(v=>({...v,price:e.target.value}))}/></label><label>Old price (৳)<input type="number" min="0" step="1" value={form.old_price} onChange={e=>setForm(v=>({...v,old_price:e.target.value}))}/></label></div>
+      <div className="ra-admin-form-grid"><label>Stock quantity *<input required type="number" min="0" step="1" value={form.stock} onChange={e=>setForm(v=>({...v,stock:e.target.value}))}/></label><label>Sort order<input type="number" step="1" value={form.sort_order} onChange={e=>setForm(v=>({...v,sort_order:e.target.value}))}/></label></div>
+      <label>Description<textarea rows="3" value={form.description} onChange={e=>setForm(v=>({...v,description:e.target.value}))} placeholder="পণ্যের সংক্ষিপ্ত বিবরণ"/></label>
+      <label>Product image *<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{const file=e.target.files?.[0];if(file){if(file.size>8*1024*1024){setError('ছবির সাইজ ৮ MB-এর কম হতে হবে।');e.target.value='';return;}setImageFile(file);setImagePreview(URL.createObjectURL(file));}}}/><small>JPG, PNG অথবা WebP · সর্বোচ্চ 8 MB</small></label>
+      {imagePreview&&<img className="ra-admin-image-preview" src={imagePreview} alt="Product preview"/>}
+      <div className="ra-admin-form-checks"><label><input type="checkbox" checked={!!form.active} onChange={e=>setForm(v=>({...v,active:e.target.checked}))}/> Active / Storefront-এ দেখাবে</label><label><input type="checkbox" checked={!!form.featured} onChange={e=>setForm(v=>({...v,featured:e.target.checked}))}/> Featured product</label></div>
+      <div className="ra-admin-editor-actions"><button type="button" onClick={()=>setEditorOpen(false)}>Cancel</button><button className="ra-admin-primary" type="submit" disabled={saving}>{saving?'Saving…':editingId?'Save changes':'Create product'}</button></div>
+    </form></div>}
     <footer className="ra-admin-footer"><span>Protected by Supabase Auth · Admin allowlist enforced by database RLS</span><span>STAGING ENVIRONMENT</span></footer>
   </section>;
 }
