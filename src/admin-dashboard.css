@@ -19,3 +19,150 @@
 .ra-admin-review-actions button.danger{color:#a13c37;border-color:rgba(161,60,55,.3);background:#fff}
 .ra-admin-review-actions button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:560px){.ra-admin-review{padding:13px}.ra-admin-review-actions button{flex:1 1 100%}}
+
+
+/* Mobile-first containment for the Admin Dashboard */
+.ra-admin-dashboard,
+.ra-admin-dashboard *,
+.admin-auth-panel-dashboard {
+  box-sizing: border-box;
+}
+.admin-auth-overlay {
+  padding: 12px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  align-items: center;
+}
+.admin-auth-panel-dashboard {
+  width: 100% !important;
+  max-width: 1120px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 auto;
+}
+.ra-admin-dashboard {
+  width: 100% !important;
+  max-width: 1120px;
+  min-width: 0 !important;
+  max-height: calc(100dvh - 24px);
+  margin: 0 auto;
+  overflow-x: hidden !important;
+  overflow-y: auto;
+}
+.ra-admin-dashboard img,
+.ra-admin-dashboard input,
+.ra-admin-dashboard select,
+.ra-admin-dashboard textarea {
+  max-width: 100%;
+}
+.ra-admin-tabs {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.ra-admin-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.ra-admin-order,
+.ra-admin-review,
+.ra-admin-product,
+.ra-admin-stats article {
+  min-width: 0;
+}
+.ra-admin-order-customer,
+.ra-admin-order-items,
+.ra-admin-review p,
+.ra-admin-section-title,
+.ra-admin-head p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .admin-auth-overlay {
+    padding: 8px !important;
+    place-items: center;
+  }
+  .admin-auth-panel-dashboard {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+  }
+  .ra-admin-dashboard {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    max-height: calc(100dvh - 16px);
+    padding: 14px !important;
+    border-radius: 12px;
+  }
+  .ra-admin-head {
+    min-width: 0;
+  }
+  .ra-admin-head > div:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .ra-admin-head h2 {
+    font-size: clamp(23px, 7vw, 30px);
+  }
+  .ra-admin-head-actions {
+    width: 100%;
+  }
+  .ra-admin-head-actions button {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .ra-admin-tabs {
+    gap: 2px;
+    padding: 12px 0;
+  }
+  .ra-admin-tabs button {
+    flex: 0 0 auto;
+    padding: 10px 12px;
+    white-space: nowrap;
+  }
+  .ra-admin-section-title {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .ra-admin-section-title > button {
+    max-width: 100%;
+    white-space: normal;
+  }
+  .ra-admin-order-top {
+    flex-wrap: wrap;
+  }
+  .ra-admin-order-customer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .ra-admin-order-controls label {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+  .ra-admin-product-tools input {
+    width: 100%;
+  }
+  .ra-admin-product-actions button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .ra-admin-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ra-admin-review-top {
+    flex-wrap: wrap;
+  }
+  .ra-admin-review-actions button {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .ra-admin-editor-backdrop {
+    overflow-y: auto;
+  }
+  .ra-admin-editor {
+    width: 100%;
+    min-width: 0;
+  }
+}
