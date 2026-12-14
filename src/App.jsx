@@ -37,6 +37,7 @@ function App() {
   const [cart,setCart]=useState(readCart), [cartOpen,setCartOpen]=useState(false), [checkoutOpen,setCheckoutOpen]=useState(false);
   const [products,setProducts]=useState([]);
   const [storeSettings,setStoreSettings]=useState({delivery_settings:{default_charge:80,free_delivery_minimum:null},support_phone:'01848-607704',whatsapp_number:'01744-719959'});
+  const [sitePages,setSitePages]=useState([]);
   const [catalogueStatus,setCatalogueStatus]=useState('loading');
   const [payment,setPayment]=useState('cod'), [notice,setNotice]=useState(''), [submitting,setSubmitting]=useState(false);
   const [form,setForm]=useState({name:'',phone:'',district:'',area:'',address:'',note:'',senderPhone:'',transactionId:''});
@@ -260,8 +261,11 @@ function App() {
       }
     };
     loadManagedStoreContent();
+    const loadPublishedPages=()=>fetch(supabaseUrl+'/rest/v1/site_pages?select=slug,title,title_bn,content,content_bn,updated_at&published=eq.true',{headers:supabaseHeaders}).then(response=>response.ok?response.json():[]).then(rows=>{if(active&&Array.isArray(rows))setSitePages(rows);}).catch(()=>{});
+    loadPublishedPages();
     window.addEventListener('focus',loadManagedStoreContent);
-    return ()=>{active=false;window.removeEventListener('focus',loadManagedStoreContent);};
+    window.addEventListener('focus',loadPublishedPages);
+    return ()=>{active=false;window.removeEventListener('focus',loadManagedStoreContent);window.removeEventListener('focus',loadPublishedPages);};
   },[supabaseUrl,supabaseKey]);
   useEffect(()=>{
     let active=true;
@@ -391,6 +395,8 @@ function App() {
   const openProductDetails=(product)=>{if(!product?.id)return;setDetailQty(1);setSelectedProduct(product);setNotice('');};
   useEffect(()=>{if(!selectedProduct)return;const frame=window.requestAnimationFrame(()=>orderDeskRef.current?.scrollIntoView({behavior:'smooth',block:'center'}));return()=>window.cancelAnimationFrame(frame);},[selectedProduct]);
   const bn=lang==='বাং';
+  const requestedPageSlug=window.location.pathname.match(/^\\/pages\\/([a-z0-9-]+)\\/?$/i)?.[1]?.toLowerCase()||'';
+  const requestedPage=sitePages.find(page=>page.slug===requestedPageSlug)||null;
   const renderProductCard=(p)=><article className="product-card" key={p.id}><div className="product-image"><img src={photo(p.image,700)} alt={p.name} loading="lazy" decoding="async"/>{p.tag&&<span className="tag">{p.tag}</span>}<button className="quick-add" type="button" onClick={()=>add(p)} disabled={!p.stock}><span>{p.stock?"ADD TO BAG":"DEMO ONLY"}</span>{p.stock?<Plus size={17}/>:null}</button><button className={wishlist.includes(p.id)?'wish active':'wish'} type="button" aria-label={wishlist.includes(p.id)?'Remove from wishlist':'Add to wishlist'} aria-pressed={wishlist.includes(p.id)} onClick={()=>toggleWishlist(p)}><Heart size={17} fill={wishlist.includes(p.id)?'currentColor':'none'}/></button><button className="product-view-hint" type="button" onClick={()=>openProductDetails(p)}>VIEW DETAILS</button></div><div className="product-info"><div><span className="product-category">{p.category}</span><h3>{p.name}</h3><div className="product-card-rating">{reviewSummaries[p.id]?.review_count?<><span className="stars">★★★★★</span><b>{reviewSummaries[p.id].average_rating}</b><small>({reviewSummaries[p.id].review_count})</small></>:<small>{bn?'এখনো কোনো রিভিউ নেই':'No reviews yet'}</small>}</div><p className="product-desc">{p.description}</p></div><div className="price">{money(p.price)}{p.old&&<del>{money(p.old)}</del>}</div><button type="button" className="product-card-shop-now" disabled={!p.stock} aria-label={'Shop now: '+p.name} onClick={event=>{event.preventDefault();event.stopPropagation();openProductDetails(p);}}>{p.stock?"SHOP NOW":"OUT OF STOCK"} <ArrowRight size={15}/></button></div></article>;
 
   useEffect(()=>{document.documentElement.lang=bn?'bn':'en';},[bn]);
@@ -425,6 +431,14 @@ function App() {
     </main>
     <footer className="ra-admin-portal-footer"><span>© {new Date().getFullYear()} RAIFAORA</span><span>THOUGHTFULLY CHOSEN. JOYFULLY YOURS.</span><span>STAGING ENVIRONMENT · NOT LIVE</span></footer>
   </div>;
+
+  if(requestedPageSlug) return requestedPage?<main className="ra-public-page">
+    <header><a href="/" className="ra-public-page-brand"><span>R</span> RAIFAORA</a><a href="/">← Back to store</a></header>
+    <article><span className="ra-public-page-kicker">RAIFAORA · CUSTOMER INFORMATION</span><h1>{bn&&requestedPage.title_bn?requestedPage.title_bn:requestedPage.title}</h1>
+      {bn&&requestedPage.content_bn?<p className="ra-public-page-content">{requestedPage.content_bn}</p>:<p className="ra-public-page-content">{requestedPage.content}</p>}
+      <small>Last updated: {new Date(requestedPage.updated_at).toLocaleDateString(bn?'bn-BD':'en-BD')}</small>
+    </article><footer>© {new Date().getFullYear()} RAIFAORA · THOUGHTFULLY CHOSEN. JOYFULLY YOURS.</footer>
+  </main>:<main className="ra-public-page"><header><a href="/" className="ra-public-page-brand"><span>R</span> RAIFAORA</a><a href="/">← Back to store</a></header><article><span className="ra-public-page-kicker">CUSTOMER INFORMATION</span><h1>Page unavailable</h1><p>This page may be unpublished or the address may be incorrect.</p></article></main>;
 
   if(storeSettings.maintenance_mode) return <div className="ra-store-maintenance">
     <div className="ra-store-maintenance-mark">R</div>
@@ -525,6 +539,7 @@ function App() {
       <a href="#contact">{bn?"যোগাযোগ ও সহায়তা":"Contact & support"} <ArrowUpRight size={13}/></a>
       <a href="#shop">{bn?"পণ্যের তথ্য":"Product information"} <ArrowUpRight size={13}/></a>
       <a href="#contact">{bn?"বাংলাদেশজুড়ে ডেলিভারি":"Delivery across Bangladesh"} <ArrowUpRight size={13}/></a>
+      {sitePages.map(page=><a key={page.slug} href={"/pages/"+page.slug}>{bn&&page.title_bn?page.title_bn:page.title} <ArrowUpRight size={13}/></a>)}
     </div>
     <div className="footer-social-block">
       <span className="footer-kicker">{bn?"RAIFAORA-র সঙ্গে যুক্ত থাকুন":"CONNECT WITH RAIFAORA"}</span>
