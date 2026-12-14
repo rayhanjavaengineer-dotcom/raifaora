@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import raifaoraMonogram from './assets/raifaora-monogram.svg';
 import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Truck, ShieldCheck, Headphones, MessageCircle, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, Plus, Minus, Trash2, SlidersHorizontal, CheckCircle2 } from 'lucide-react';
 
-const categories = [
+const initialCategories = [
   { name: "All products", bn: "সব পণ্য" },
   { name: "Kitchen", bn: "কিচেন", label: "Kitchen", subline: "কুকওয়্যার, টেবিলওয়্যার, স্টোরেজ, ইউটিলিটি ও কিচেন অর্গানাইজার", image: "https://www.rflbd.com/Application/storage/app/public/relativeContentPath/products/8de7b681c104c657ba7232dcb49f51142.jpg", imageAlt: "RFL stainless steel saucepan from its Bangladesh kitchenware range" },
   { name: "Bedroom", bn: "বেডরুম", label: "Bedroom & Living", subline: "বেডশিট, কমফোর্টার, কুইল্ট, পর্দা, কুশন, কার্পেট ও হোম ডেকর", image: "https://img.drz.lazcdn.com/static/bd/p/c91b859c566448820713c7b8f2ce3f5b.jpg_720x720q80.jpg", imageAlt: "Blue and white patterned bedroom bedding set" },
@@ -10,12 +10,12 @@ const categories = [
   { name: "Women", bn: "নারী", label: "Women's Fashion", subline: "আবায়া, বোরখা, হিজাব, খিমার, নিকাব, চুড়ি, জুয়েলারি ও কসমেটিক্স", image: "https://wlfirxaowdvmwqybesjq.supabase.co/storage/v1/object/public/media/products/2026/sample-classic-nida-abaya-1.webp", imageAlt: "Black modest abaya from a Bangladesh modest-fashion collection" },
   { name: "Kids & Baby", bn: "শিশু ও বেবি", label: "Kids & Baby", subline: "শিশুদের পোশাক, নবজাতকের প্রয়োজনীয় পণ্য, খেলনা, ফিডিং ও কেয়ার", image: "https://image.monowamart.com/images/w_400___38883aa-mami-baby-cotton-half-sleeve-romper-2pcs-thailand-0-3-months-3-6-months-6-12-months-6.webp?target=https%3A%2F%2Ferp.monowamart.com%2Fstorage%2Ffiles%2F1%2F38883aa-mami-baby-cotton-half-sleeve-romper-2pcs-thailand-0-3-months-3-6-months-6-12-months-6.jpg", imageAlt: "Baby cotton clothing set" }
 ];
-const heroSlides = [
-  { key:"kitchen", category:"Kitchen", title:"A little more ease in every meal.", bnTitle:"রান্নাঘরে প্রতিদিনের সহজতা।", description:"Cookware, tableware, storage, utensils and clever kitchen essentials for everyday cooking.", bnDescription:"কুকওয়্যার, টেবিলওয়্যার, স্টোরেজ, রান্নার সরঞ্জাম ও প্রয়োজনীয় কিচেন সামগ্রী।", image:categories[1].image, alt:categories[1].imageAlt, position:"center" },
-  { key:"bedroom", category:"Bedroom", title:"Make room for better living.", bnTitle:"আরাম ও সৌন্দর্যে সাজুক ঘর।", description:"Beyond bedsheets: comforters, quilts, pillows, curtains, cushions, rugs and thoughtful home accents.", bnDescription:"শুধু বিছানার চাদর নয়—কমফোর্টার, কুইল্ট, বালিশ, পর্দা, কুশন, কার্পেট ও ঘর সাজানোর সামগ্রী।", image:categories[2].image, alt:categories[2].imageAlt, position:"center" },
-  { key:"men", category:"Men", displayLabel:"FASHION · MEN", title:"Tradition, with a modern point of view.", bnTitle:"ঐতিহ্যে আধুনিকতার ছোঁয়া।", description:"Panjabis, shirts, everyday essentials and occasion wear selected for men's style.", bnDescription:"পাঞ্জাবি, শার্ট, দৈনন্দিন পোশাক ও বিশেষ দিনের ফ্যাশন।", image:categories[3].image, alt:categories[3].imageAlt, position:"center 30%" },
-  { key:"women", category:"Women", displayLabel:"FASHION · WOMEN", title:"Modest style. Beautiful details.", bnTitle:"শালীন সাজে সৌন্দর্যের ছোঁয়া।", description:"Abayas, burqas, hijabs, khimars, niqabs, bangles, jewellery and selected cosmetics.", bnDescription:"আবায়া, বোরখা, হিজাব, খিমার, নিকাব, চুড়ি, গয়না ও নির্বাচিত কসমেটিক্স।", image:categories[4].image, alt:categories[4].imageAlt, position:"center 24%" },
-  { key:"kids", category:"Kids & Baby", title:"Little essentials. A lot of love.", bnTitle:"ছোট্টদের জন্য যত্নের আয়োজন।", description:"Kidswear, newborn essentials, toys, nursery, feeding and baby-care favourites.", bnDescription:"শিশুদের পোশাক, নবজাতকের সামগ্রী, খেলনা, নার্সারি, ফিডিং ও বেবি কেয়ার।", image:categories[5].image, alt:categories[5].imageAlt, position:"center" }
+const defaultHeroSlides = [
+  { key:"kitchen", category:"Kitchen", title:"A little more ease in every meal.", bnTitle:"রান্নাঘরে প্রতিদিনের সহজতা।", description:"Cookware, tableware, storage, utensils and clever kitchen essentials for everyday cooking.", bnDescription:"কুকওয়্যার, টেবিলওয়্যার, স্টোরেজ, রান্নার সরঞ্জাম ও প্রয়োজনীয় কিচেন সামগ্রী।", image:initialCategories[1].image, alt:initialCategories[1].imageAlt, position:"center" },
+  { key:"bedroom", category:"Bedroom", title:"Make room for better living.", bnTitle:"আরাম ও সৌন্দর্যে সাজুক ঘর।", description:"Beyond bedsheets: comforters, quilts, pillows, curtains, cushions, rugs and thoughtful home accents.", bnDescription:"শুধু বিছানার চাদর নয়—কমফোর্টার, কুইল্ট, বালিশ, পর্দা, কুশন, কার্পেট ও ঘর সাজানোর সামগ্রী।", image:initialCategories[2].image, alt:initialCategories[2].imageAlt, position:"center" },
+  { key:"men", category:"Men", displayLabel:"FASHION · MEN", title:"Tradition, with a modern point of view.", bnTitle:"ঐতিহ্যে আধুনিকতার ছোঁয়া।", description:"Panjabis, shirts, everyday essentials and occasion wear selected for men's style.", bnDescription:"পাঞ্জাবি, শার্ট, দৈনন্দিন পোশাক ও বিশেষ দিনের ফ্যাশন।", image:initialCategories[3].image, alt:initialCategories[3].imageAlt, position:"center 30%" },
+  { key:"women", category:"Women", displayLabel:"FASHION · WOMEN", title:"Modest style. Beautiful details.", bnTitle:"শালীন সাজে সৌন্দর্যের ছোঁয়া।", description:"Abayas, burqas, hijabs, khimars, niqabs, bangles, jewellery and selected cosmetics.", bnDescription:"আবায়া, বোরখা, হিজাব, খিমার, নিকাব, চুড়ি, গয়না ও নির্বাচিত কসমেটিক্স।", image:initialCategories[4].image, alt:initialCategories[4].imageAlt, position:"center 24%" },
+  { key:"kids", category:"Kids & Baby", title:"Little essentials. A lot of love.", bnTitle:"ছোট্টদের জন্য যত্নের আয়োজন।", description:"Kidswear, newborn essentials, toys, nursery, feeding and baby-care favourites.", bnDescription:"শিশুদের পোশাক, নবজাতকের সামগ্রী, খেলনা, নার্সারি, ফিডিং ও বেবি কেয়ার।", image:initialCategories[5].image, alt:initialCategories[5].imageAlt, position:"center" }
 ];
 const demoProductIds = new Set(['RAI-BD-001','RAI-BD-002','RAI-BD-003','RAI-BD-004','RAI-BD-005','RAI-BD-006','RAI-BD-007','RAI-BD-008','RAI-BD-009','RAI-BD-010','RAI-BD-011','RAI-BD-012','RAI-BD-013','RAI-BD-014','RAI-BD-015','RAI-BD-016','RAI-BD-017','RAI-BD-018','RAI-BD-019','RAI-BD-020','RAI-BD-021','RAI-BD-022','RAI-BD-023','RAI-BD-024','RAI-BD-025','RAI-BD-026','RAI-BD-027','RAI-BD-028','RAI-BD-029','RAI-BD-030','RAI-BD-031','RAI-BD-032','RAI-BD-033','RAI-BD-034','RAI-BD-035','RAI-BD-036','RAI-BD-037','RAI-BD-038','RAI-BD-039','RAI-BD-040','RAI-BD-041','RAI-BD-042','RAI-BD-043','RAI-BD-044','RAI-BD-045','RAI-BD-046','RAI-BD-047','RAI-BD-048','RAI-BD-049','RAI-BD-050']);
 const photo = id => typeof id==='string' && /^https:\/\//i.test(id) ? id : '';
@@ -27,6 +27,8 @@ function App() {
   const [menuOpen,setMenuOpen]=useState(false), [searchOpen,setSearchOpen]=useState(false), [query,setQuery]=useState('');
   const [wishlistOpen,setWishlistOpen]=useState(false), [wishlist,setWishlist]=useState(readWishlist);
   const [lang,setLang]=useState('EN'), [category,setCategory]=useState('All products'), [sort,setSort]=useState('featured');
+  const [categories,setCategories]=useState(initialCategories);
+  const [heroSlides,setHeroSlides]=useState(defaultHeroSlides);
   const [heroIndex,setHeroIndex]=useState(0), [heroPaused,setHeroPaused]=useState(false);
   const [cart,setCart]=useState(readCart), [cartOpen,setCartOpen]=useState(false), [checkoutOpen,setCheckoutOpen]=useState(false);
   const [products,setProducts]=useState([]);
@@ -89,11 +91,51 @@ function App() {
       setHeroIndex(current=>(current+1)%heroSlides.length);
     },5000);
     return ()=>window.clearTimeout(timer);
-  },[heroPaused,heroIndex]);
+  },[heroPaused,heroIndex,heroSlides.length]);
   const supabaseUrl=import.meta.env.VITE_SUPABASE_URL;
   const supabaseKey=import.meta.env.VITE_SUPABASE_ANON_KEY;
   const reviewsEnabled=import.meta.env.VITE_REVIEWS_ENABLED==='true';
   const supabaseHeaders={apikey:supabaseKey,Authorization:'Bearer '+supabaseKey};
+  useEffect(()=>{
+    let active=true;
+    if(!supabaseUrl||!supabaseKey)return ()=>{active=false;};
+    const loadManagedStoreContent=async()=>{
+      try{
+        const [categoryResponse,slideResponse]=await Promise.all([
+          fetch(supabaseUrl+'/rest/v1/categories?select=slug,name,display_name,name_bn,description,description_bn,image_url,image_alt,sort_order&active=eq.true&order=sort_order.asc',{headers:supabaseHeaders}),
+          fetch(supabaseUrl+'/rest/v1/homepage_slides?select=slug,category_slug,title,title_bn,description,description_bn,image_url,image_alt,image_position,sort_order&active=eq.true&order=sort_order.asc',{headers:supabaseHeaders})
+        ]);
+        if(!categoryResponse.ok||!slideResponse.ok)throw new Error('Managed store content is not available yet');
+        const [categoryRows,slideRows]=await Promise.all([categoryResponse.json(),slideResponse.json()]);
+        if(!active)return;
+        if(Array.isArray(categoryRows)&&categoryRows.length){
+          const managed=categoryRows.map(row=>({
+            name:row.name,bn:row.name_bn||row.name,label:row.display_name||row.name,
+            subline:row.description_bn||row.description||'',description:row.description||'',
+            image:photo(row.image_url),imageAlt:row.image_alt||row.display_name||row.name
+          }));
+          setCategories([{name:'All products',bn:'সব পণ্য'},...managed]);
+        }
+        if(Array.isArray(slideRows)&&slideRows.length){
+          const names=new Map((categoryRows||[]).map(row=>[row.slug,row.name]));
+          const managedSlides=slideRows.map(row=>({
+            key:row.slug,category:names.get(row.category_slug)||row.category_slug||'All products',
+            displayLabel:names.get(row.category_slug)||row.category_slug||'RAIFAORA',
+            title:row.title,bnTitle:row.title_bn||row.title,description:row.description||'',
+            bnDescription:row.description_bn||row.description||'',image:photo(row.image_url),
+            alt:row.image_alt||row.title,imagePosition:row.image_position||'center',position:row.image_position||'center'
+          })).filter(slide=>slide.image);
+          if(managedSlides.length)setHeroSlides(managedSlides);
+        }
+      }catch(error){
+        // Keep the existing, known-good storefront content until the admin-managed
+        // tables have been deployed and populated in the connected Staging project.
+        console.info('RAIFAORA is using its built-in category and hero fallback.',error);
+      }
+    };
+    loadManagedStoreContent();
+    return ()=>{active=false;};
+  },[supabaseUrl,supabaseKey]);
   useEffect(()=>{
     let active=true;
     if(!supabaseUrl||!supabaseKey){setCatalogueStatus('error');return ()=>{active=false;};}
@@ -118,7 +160,7 @@ function App() {
       })
       .catch(error=>{if(!active)return;console.error('RAIFAORA catalogue unavailable; storefront is fail-closed.',error);setProducts([]);setCatalogueStatus('error');});
     return ()=>{active=false;};
-  },[]);
+  },[categories]);
   useEffect(()=>{
     if(catalogueStatus!=='ready'||!products.length)return;
     const requested=new URLSearchParams(window.location.search).get('product');
@@ -239,7 +281,7 @@ function App() {
 
       <section className="promise"><div><Truck/><span><b>{bn?"সারা দেশে ডেলিভারি":"Nationwide Delivery"}</b><small>{bn?"বাংলাদেশজুড়ে":"Across Bangladesh"}</small></span></div><div><ShieldCheck/><span><b>{bn?"নিরাপদ অর্ডার তথ্য":"Secure Order Details"}</b><small>{bn?"গ্রাহককে অগ্রাধিকার":"Customer-first service"}</small></span></div><div><Heart/><span><b>{bn?"দৈনন্দিন জীবনের জন্য":"Made for Living"}</b><small>{bn?"প্রতিদিনের প্রয়োজনীয় পণ্য":"Everyday essentials"}</small></span></div><div><Headphones/><span><b>{bn?"সহায়তায় পাশে আছি":"Here to Help"}</b><small>{bn?"বন্ধুত্বপূর্ণ গ্রাহকসেবা":"Friendly support"}</small></span></div></section>
 
-      <section className="section categories" id="categories"><div className="section-head"><div><span className="eyebrow">{bn?"RAIFAORA সংগ্রহ":"SHOP THE RAIFAORA EDIT"}</span><h2>{bn?<>পছন্দের <em>বিভাগ</em></>:<>Shop by <em>Categories</em></>}</h2><p>{bn?"কিচেন · বেডরুম · পুরুষ ও নারীদের ফ্যাশন · শিশু ও বেবি—দৈনন্দিন জীবনের প্রয়োজন অনুযায়ী সাজানো।":"Kitchen · Bedroom · Fashion for Men & Women · Kids & Baby — thoughtfully arranged for everyday life."}</p></div><a className="text-link" href="#shop">{bn?"সব পণ্য দেখুন":"VIEW ALL PRODUCTS"} <ArrowUpRight size={15}/></a></div><div className="category-grid category-grid-five">{categories.slice(1).map((c,i)=><a className={'category-card category-card-led category-tone-'+i} href="#shop" key={c.name} onClick={()=>setCategory(c.name)}><div className="category-photo-wrap"><img className="category-photo" src={c.image} alt={c.imageAlt} loading="lazy" decoding="async"/></div><div className="category-overlay"><span>RAIFAORA DEPARTMENT · 0{i+1}</span><h3>{bn?(c.name==='Men'?'পুরুষদের ফ্যাশন':c.name==='Women'?'নারীদের ফ্যাশন':c.bn):c.label}</h3><p>{bn?c.subline:c.bn}</p><b>{bn?'পণ্য দেখুন':'EXPLORE COLLECTION'} <ArrowUpRight size={15}/></b></div></a>)}</div></section>
+      <section className="section categories" id="categories"><div className="section-head"><div><span className="eyebrow">{bn?"RAIFAORA সংগ্রহ":"SHOP THE RAIFAORA EDIT"}</span><h2>{bn?<>পছন্দের <em>বিভাগ</em></>:<>Shop by <em>Categories</em></>}</h2><p>{bn?"কিচেন · বেডরুম · পুরুষ ও নারীদের ফ্যাশন · শিশু ও বেবি—দৈনন্দিন জীবনের প্রয়োজন অনুযায়ী সাজানো।":"Kitchen · Bedroom · Fashion for Men & Women · Kids & Baby — thoughtfully arranged for everyday life."}</p></div><a className="text-link" href="#shop">{bn?"সব পণ্য দেখুন":"VIEW ALL PRODUCTS"} <ArrowUpRight size={15}/></a></div><div className="category-grid category-grid-five">{categories.slice(1).map((c,i)=><a className={'category-card category-card-led category-tone-'+i} href="#shop" key={c.name} onClick={()=>setCategory(c.name)}><div className="category-photo-wrap"><img className="category-photo" src={c.image} alt={c.imageAlt} loading="lazy" decoding="async"/></div><div className="category-overlay"><span>RAIFAORA DEPARTMENT · 0{i+1}</span><h3>{bn?(c.name==='Men'?'পুরুষদের ফ্যাশন':c.name==='Women'?'নারীদের ফ্যাশন':c.bn):c.label}</h3><p>{bn?c.subline:(c.description||c.bn)}</p><b>{bn?'পণ্য দেখুন':'EXPLORE COLLECTION'} <ArrowUpRight size={15}/></b></div></a>)}</div></section>
 
       {products.some(p=>(salesSummaries[p.id]?.units_sold||0)>0)&&<section className="section curated-section bestseller-section"><div className="section-head"><div><span className="eyebrow">LOVED BY SHOPPERS</span><h2>{bn?<>জনপ্রিয় <em>পণ্য</em></>:<>Best <em>Sellers</em></>}</h2><p>{bn?"শুধু সম্পন্ন ও যাচাইকৃত বিক্রির পণ্য এখানে দেখানো হয়।":"Only products with completed, verified sales appear in this collection."}</p></div><a className="text-link" href="#shop">DISCOVER MORE <ArrowUpRight size={15}/></a></div><div className="product-grid curated-grid">{products.filter(p=>(salesSummaries[p.id]?.units_sold||0)>0).sort((x,y)=>(salesSummaries[y.id]?.units_sold||0)-(salesSummaries[x.id]?.units_sold||0)).slice(0,5).map(p=>renderProductCard(p))}</div>{!products.some(p=>(salesSummaries[p.id]?.units_sold||0)>0)&&<p className="social-proof-empty">প্রকৃত ডেলিভারি সম্পন্ন অর্ডার থেকে বিক্রির তথ্য যুক্ত হলে এখানে সর্বাধিক বিক্রিত পণ্য দেখা যাবে।</p>}</section>}
 
