@@ -340,7 +340,7 @@ function App() {
   const freeDeliveryMinimum=deliverySettings.free_delivery_minimum==null?null:Number(deliverySettings.free_delivery_minimum);
   const delivery=cart.length?(freeDeliveryMinimum!==null&&subtotal>=freeDeliveryMinimum?0:Number(deliverySettings.default_charge??80)):0;
   const supportPhoneRaw=storeSettings.support_phone||'01848-607704', whatsappRaw=storeSettings.whatsapp_number||'01744-719959';
-  const supportPhoneDigits=supportPhoneRaw.replace(/\\D/g,''), whatsappDigitsRaw=whatsappRaw.replace(/\\D/g,'');
+  const supportPhoneDigits=supportPhoneRaw.replace(/\D/g,''), whatsappDigitsRaw=whatsappRaw.replace(/\D/g,'');
   const supportPhoneIntl=supportPhoneDigits.startsWith('880')?supportPhoneDigits:supportPhoneDigits.startsWith('0')?'88'+supportPhoneDigits:supportPhoneDigits;
   const whatsappIntl=whatsappDigitsRaw.startsWith('880')?whatsappDigitsRaw:whatsappDigitsRaw.startsWith('0')?'88'+whatsappDigitsRaw:whatsappDigitsRaw;
   const add=(p,requestedQty=1)=>{if(!p.stock){setNotice('এই পণ্যটি এখন অর্ডারের জন্য উপলভ্য নয়।');return;}const quantity=Math.max(1,Math.min(Number(requestedQty)||1,p.stock));setCart(old=>{const found=old.find(x=>x.id===p.id);return found?old.map(x=>x.id===p.id?{...x,qty:Math.min(x.qty+quantity,p.stock)}:x):[...old,{...p,qty:quantity}]});setNotice(p.name+' added to your bag');setCartOpen(true);};
