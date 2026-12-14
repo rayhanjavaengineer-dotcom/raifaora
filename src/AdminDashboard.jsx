@@ -11,6 +11,13 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const [tab,setTab]=useState('overview');
   const [orders,setOrders]=useState([]);
   const [products,setProducts]=useState([]);
+  const [categories,setCategories]=useState([]);
+  const [categoryEditorOpen,setCategoryEditorOpen]=useState(false);
+  const [editingCategoryId,setEditingCategoryId]=useState('');
+  const [categoryForm,setCategoryForm]=useState({slug:'',name:'',display_name:'',name_bn:'',description:'',description_bn:'',image_url:'',image_alt:'',sort_order:0,active:true});
+  const [categoryImageFile,setCategoryImageFile]=useState(null);
+  const [categoryImagePreview,setCategoryImagePreview]=useState('');
+  const [categorySaving,setCategorySaving]=useState(false);
   const [reviews,setReviews]=useState([]);
   const [busyReview,setBusyReview]=useState('');
   const [loading,setLoading]=useState(true);
@@ -30,15 +37,18 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const load = useCallback(async()=>{
     setLoading(true);setError('');
     try {
-      const [or,pr,rr]=await Promise.all([
+      const [or,pr,rr,cr]=await Promise.all([
         fetch(supabaseUrl+'/rest/v1/orders?select=id,order_code,customer_name,phone,district,area,address,note,items,subtotal,delivery_charge,total,status,payment_method,payment_status,created_at,is_demo,archived_at&order=created_at.desc&limit=200',{headers}),
         fetch(supabaseUrl+'/rest/v1/products?select=id,sku,name,category,price,old_price,stock,image,description,active,is_demo,archived_at,featured,sort_order&order=sort_order.asc,created_at.asc',{headers}),
-        fetch(supabaseUrl+'/rest/v1/product_reviews?select=id,product_id,reviewer_name,rating,review_text,published,moderation_status,created_at&order=created_at.desc&limit=200',{headers})
+        fetch(supabaseUrl+'/rest/v1/product_reviews?select=id,product_id,reviewer_name,rating,review_text,published,moderation_status,created_at&order=created_at.desc&limit=200',{headers}),
+        fetch(supabaseUrl+'/rest/v1/categories?select=id,slug,name,display_name,name_bn,description,description_bn,image_url,image_alt,sort_order,active,created_at,updated_at&order=sort_order.asc,created_at.asc',{headers})
       ]);
       if(!or.ok) throw new Error('অর্ডার লোড করা যায়নি: '+(await or.text()).slice(0,220));
       if(!pr.ok) throw new Error('পণ্য লোড করা যায়নি: '+(await pr.text()).slice(0,220));
       if(!rr.ok) throw new Error('রিভিউ লোড করা যায়নি: '+(await rr.text()).slice(0,220));
-      setOrders(await or.json());setProducts(await pr.json());setReviews(await rr.json());
+      if(!cr.ok) throw new Error('ক্যাটাগরি লোড করা যায়নি: '+(await cr.text()).slice(0,220));
+      const [orderRows,productRows,reviewRows,categoryRows]=await Promise.all([or.json(),pr.json(),rr.json(),cr.json()]);
+      setOrders(orderRows);setProducts(productRows);setReviews(reviewRows);setCategories(categoryRows);
     } catch(e){setError(e.message||'Dashboard data লোড করা যায়নি।');}
     finally{setLoading(false);}
   },[supabaseUrl,headers]);
@@ -74,6 +84,48 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       setNotice(archived?'অর্ডারটি Restore করা হয়েছে।':'অর্ডারটি Archive করা হয়েছে।');
     }catch(e){setError('অর্ডার Archive/Restore হয়নি: '+e.message);}
     finally{setBusyOrder('');}
+  };
+
+  const openNewCategory=()=>{setEditingCategoryId('');setCategoryForm({slug:'',name:'',display_name:'',name_bn:'',description:'',description_bn:'',image_url:'',image_alt:'',sort_order:categories.length+1,active:true});setCategoryImageFile(null);setCategoryImagePreview('');setCategoryEditorOpen(true);setError('');setNotice('');};
+  const openEditCategory=category=>{setEditingCategoryId(category.id);setCategoryForm({...category});setCategoryImageFile(null);setCategoryImagePreview(category.image_url||'');setCategoryEditorOpen(true);setError('');setNotice('');};
+  const saveCategory=async event=>{
+    event.preventDefault();setCategorySaving(true);setError('');setNotice('');
+    try{
+      const name=categoryForm.name.trim();
+      const displayName=(categoryForm.display_name||name).trim();
+      if(!name||!displayName)throw new Error('Category name এবং Display name পূরণ করুন।');
+      if(!editingCategoryId&&!/^[A-Za-z0-9 &'-]+$/.test(name))throw new Error('নতুন Category name ইংরেজি অক্ষর/সংখ্যা ও সাধারণ চিহ্ন দিয়ে দিন।');
+      const duplicate=categories.some(item=>item.id!==editingCategoryId&&item.name.toLowerCase()===name.toLowerCase());
+      if(duplicate)throw new Error('এই Category name আগে থেকেই আছে।');
+      let imageUrl=categoryForm.image_url.trim();
+      if(categoryImageFile){
+        const ext=(categoryImageFile.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+        const path='categories/'+Date.now()+'-'+safeFileName(categoryImageFile.name);
+        const upload=await fetch(supabaseUrl+'/storage/v1/object/raifaora-products/'+path,{method:'POST',headers:{apikey:supabaseKey,Authorization:'Bearer '+session.access_token,'Content-Type':categoryImageFile.type||('image/'+ext),'x-upsert':'false'},body:categoryImageFile});
+        if(!upload.ok)throw new Error('Category image upload হয়নি: '+(await upload.text()).slice(0,220));
+        imageUrl=supabaseUrl+'/storage/v1/object/public/raifaora-products/'+path;
+      }
+      if(imageUrl&&!/^https?:\/\//i.test(imageUrl))throw new Error('Image URL অবশ্যই http:// অথবা https:// দিয়ে শুরু হতে হবে।');
+      if(!imageUrl)throw new Error('Category image URL দিন অথবা ছবি upload করুন।');
+      const slug=editingCategoryId?categoryForm.slug:(name.toLowerCase().trim().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+      const payload={slug,name,display_name:displayName,name_bn:categoryForm.name_bn.trim(),description:categoryForm.description.trim(),description_bn:categoryForm.description_bn.trim(),image_url:imageUrl,image_alt:categoryForm.image_alt.trim()||displayName,sort_order:Number(categoryForm.sort_order)||0,active:!!categoryForm.active,updated_at:new Date().toISOString()};
+      const response=await fetch(supabaseUrl+'/rest/v1/categories'+(editingCategoryId?'?id=eq.'+encodeURIComponent(editingCategoryId):''),{method:editingCategoryId?'PATCH':'POST',headers:{...headers,Prefer:'return=representation'},body:JSON.stringify(payload)});
+      if(!response.ok)throw new Error('Category save হয়নি: '+(await response.text()).slice(0,260));
+      const rows=await response.json();
+      if(editingCategoryId)setCategories(current=>current.map(item=>item.id===editingCategoryId?(rows[0]||{...item,...payload}):item));
+      else setCategories(current=>[...(rows.length?rows:[payload]),...current]);
+      setCategoryEditorOpen(false);setCategoryImageFile(null);setNotice(editingCategoryId?'Category update হয়েছে।':'নতুন Category তৈরি হয়েছে।');
+    }catch(e){setError(e.message||'Category save করা যায়নি।');}
+    finally{setCategorySaving(false);}
+  };
+  const setCategoryActive=async(category,active)=>{
+    if(!active&&!window.confirm('এই Category Inactive করলে এর সব পণ্য Storefront-এর Category filter থেকে লুকানো থাকবে। চালিয়ে যাবে?'))return;
+    setError('');setNotice('');
+    try{
+      const response=await fetch(supabaseUrl+'/rest/v1/categories?id=eq.'+encodeURIComponent(category.id),{method:'PATCH',headers:{...headers,Prefer:'return=representation'},body:JSON.stringify({active,updated_at:new Date().toISOString()})});
+      if(!response.ok)throw new Error((await response.text()).slice(0,240));
+      const rows=await response.json();setCategories(current=>current.map(item=>item.id===category.id?(rows[0]||{...item,active}):item));setNotice(active?'Category Active করা হয়েছে।':'Category Inactive করা হয়েছে।');
+    }catch(e){setError('Category status পরিবর্তন হয়নি: '+e.message);}
   };
 
   const moderateReview = async(review,status)=>{
@@ -175,7 +227,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       <div className="ra-admin-head-actions"><button onClick={load} disabled={loading}>↻ Refresh</button><button className="ra-admin-signout" onClick={onSignOut}>Sign out</button></div>
     </header>
     <nav className="ra-admin-tabs">
-      {['overview','orders','products','reviews'].map(item=><button key={item} className={tab===item?'active':''} onClick={()=>setTab(item)}>{item==='overview'?'Overview':item==='orders'?'Orders':item==='products'?'Products':`Reviews (${reviews.filter(r=>r.moderation_status==='pending').length})`}</button>)}
+      {['overview','orders','products','categories','reviews'].map(item=><button key={item} className={tab===item?'active':''} onClick={()=>setTab(item)}>{item==='overview'?'Overview':item==='orders'?'Orders':item==='products'?'Products':item==='categories'?'Categories':`Reviews (${reviews.filter(r=>r.moderation_status==='pending').length})`}</button>)}
     </nav>
     {error&&<div className="ra-admin-error" role="alert">{error}</div>}
     {notice&&<div className="ra-admin-notice" role="status">{notice}</div>}
@@ -217,7 +269,30 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
         </article>)}
         {!filteredProducts.length&&<div className="ra-admin-empty">কোনো পণ্য পাওয়া যায়নি। Add new product দিয়ে শুরু করো।</div>}</div>
       </div>}
+      {tab==='categories'&&<div className="ra-admin-overview">
+        <div className="ra-admin-section-title"><div><span>STORE STRUCTURE</span><h3>Category management</h3></div><button className="ra-admin-primary" onClick={openNewCategory}>＋ Add category</button></div>
+        <div className="ra-admin-category-summary"><span>{categories.length} total categories</span><span>{categories.filter(item=>item.active).length} active · {categories.filter(item=>!item.active).length} inactive</span></div>
+        <div className="ra-admin-category-list">{categories.map(category=><article className="ra-admin-category" key={category.id}>
+          <img src={category.image_url||''} alt={category.image_alt||category.display_name||category.name} onError={event=>{event.currentTarget.style.visibility='hidden';}}/>
+          <div className="ra-admin-category-main"><b>{category.display_name||category.name}</b><small>{category.name_bn||'বাংলা নাম যোগ করা হয়নি'} · /{category.slug}</small><p>{category.description||'No description'}</p><span className={category.active?'ra-admin-pill good':'ra-admin-pill'}>{category.active?'ACTIVE':'INACTIVE'}</span></div>
+          <div className="ra-admin-product-actions"><button onClick={()=>openEditCategory(category)}>Edit</button><button onClick={()=>setCategoryActive(category,!category.active)}>{category.active?'Deactivate':'Activate'}</button></div>
+        </article>)}
+        {!categories.length&&<div className="ra-admin-empty">কোনো Category পাওয়া যায়নি। Add category দিয়ে শুরু করুন।</div>}</div>
+        <p className="ra-admin-category-note">নিরাপত্তার জন্য Category স্থায়ীভাবে Delete করা হয় না। Edit-এ মূল English category key ও URL slug অপরিবর্তিত থাকবে, যাতে পুরোনো পণ্য ও Homepage slide-এর সংযোগ নষ্ট না হয়। Display name, বাংলা নাম, বিবরণ, ছবি ও Sort order পরিবর্তন করা যাবে।</p>
+      </div>}
     </>}
+    {categoryEditorOpen&&<div className="ra-admin-editor-backdrop"><form className="ra-admin-editor" onSubmit={saveCategory}>
+      <div className="ra-admin-editor-head"><div><span className="ra-admin-kicker">RAIFAORA DEPARTMENTS</span><h3>{editingCategoryId?'Edit category':'Create category'}</h3></div><button type="button" onClick={()=>setCategoryEditorOpen(false)}>✕</button></div>
+      <div className="ra-admin-form-grid"><label>Category key *<input required value={categoryForm.name} disabled={!!editingCategoryId} onChange={event=>setCategoryForm(value=>({...value,name:event.target.value}))} placeholder="e.g. Home & Living"/><small>{editingCategoryId?'Existing products link to this key; it stays fixed.':'Use a short English name. This becomes the product category key.'}</small></label><label>Display name *<input required value={categoryForm.display_name} onChange={event=>setCategoryForm(value=>({...value,display_name:event.target.value}))} placeholder="e.g. Home & Living"/></label></div>
+      <label>বাংলা নাম<input value={categoryForm.name_bn} onChange={event=>setCategoryForm(value=>({...value,name_bn:event.target.value}))} placeholder="যেমন: ঘর ও বসবাস"/></label>
+      <div className="ra-admin-form-grid"><label>English description<textarea rows="3" value={categoryForm.description} onChange={event=>setCategoryForm(value=>({...value,description:event.target.value}))}/></label><label>বাংলা বিবরণ<textarea rows="3" value={categoryForm.description_bn} onChange={event=>setCategoryForm(value=>({...value,description_bn:event.target.value}))}/></label></div>
+      <label>Category image *<input type="file" accept="image/jpeg,image/png,image/webp" onChange={event=>{const selected=event.target.files?.[0];if(selected){if(selected.size>8*1024*1024){setError('ছবির সাইজ ৮ MB-এর কম হতে হবে।');event.target.value='';return;}setCategoryImageFile(selected);setCategoryImagePreview(URL.createObjectURL(selected));}}}/><small>JPG, PNG অথবা WebP · সর্বোচ্চ 8 MB · অথবা নিচে image URL দিন</small></label>
+      <label>Image URL<input type="url" value={categoryForm.image_url} onChange={event=>{setCategoryImageFile(null);setCategoryImagePreview(event.target.value);setCategoryForm(value=>({...value,image_url:event.target.value}));}} placeholder="https://..."/></label>
+      {categoryImagePreview&&<img className="ra-admin-image-preview" src={categoryImagePreview} alt="Category preview" onError={event=>{event.currentTarget.style.opacity='.35';}}/>}
+      <div className="ra-admin-form-grid"><label>Image alt text<input value={categoryForm.image_alt} onChange={event=>setCategoryForm(value=>({...value,image_alt:event.target.value}))}/></label><label>Sort order<input type="number" step="1" value={categoryForm.sort_order} onChange={event=>setCategoryForm(value=>({...value,sort_order:event.target.value}))}/></label></div>
+      {editingCategoryId&&<div className="ra-admin-form-checks"><label><input type="checkbox" checked={!!categoryForm.active} onChange={event=>setCategoryForm(value=>({...value,active:event.target.checked}))}/> Active / Storefront-এ দেখাবে</label></div>}
+      <div className="ra-admin-editor-actions"><button type="button" onClick={()=>setCategoryEditorOpen(false)}>Cancel</button><button className="ra-admin-primary" type="submit" disabled={categorySaving}>{categorySaving?'Saving…':editingCategoryId?'Save changes':'Create category'}</button></div>
+    </form></div>}
     {editorOpen&&<div className="ra-admin-editor-backdrop"><form className="ra-admin-editor" onSubmit={saveProduct}>
       <div className="ra-admin-editor-head"><div><span className="ra-admin-kicker">PRODUCT CATALOGUE</span><h3>{editingId?'Edit product':'Add new product'}</h3></div><button type="button" onClick={()=>setEditorOpen(false)}>✕</button></div>
       <label>Product name *<input required value={form.name} onChange={e=>setForm(v=>({...v,name:e.target.value}))} placeholder="e.g. Signature Stainless Steel Cookware Set"/></label>
