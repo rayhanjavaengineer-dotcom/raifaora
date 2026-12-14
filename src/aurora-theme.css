@@ -516,3 +516,97 @@ img{max-width:100%;height:auto}
   }
 }
 
+/* Header alignment: keep the brand and controls on one clean mobile row */
+@media(max-width:640px){
+  .announcement{
+    min-height:32px!important;height:auto!important;
+    display:flex!important;flex-wrap:nowrap!important;
+    align-items:center!important;justify-content:center!important;
+    gap:7px!important;padding:5px 8px!important;
+    white-space:nowrap!important;overflow:hidden!important;
+  }
+  .announcement-en{
+    display:block!important;max-width:none!important;
+    white-space:nowrap!important;line-height:1.2!important;
+    font-size:clamp(5.8px,1.75vw,7px)!important;
+    letter-spacing:.45px!important;flex:0 1 auto!important;
+  }
+  .announcement-bn{
+    display:block!important;max-width:none!important;
+    white-space:nowrap!important;line-height:1.2!important;
+    font-size:clamp(7px,2.15vw,8.5px)!important;
+    letter-spacing:0!important;flex:0 1 auto!important;
+  }
+  .announcement i{width:3px!important;height:3px!important;flex:0 0 3px!important}
+  .premium-header{
+    display:grid!important;
+    grid-template-columns:30px minmax(0,1fr) auto!important;
+    grid-template-rows:1fr!important;
+    align-items:center!important;
+    column-gap:5px!important;row-gap:0!important;
+    min-height:62px!important;height:62px!important;
+    padding:6px 3%!important;
+  }
+  .premium-header>.mobile-menu{
+    grid-column:1!important;grid-row:1!important;
+    width:30px!important;min-width:30px!important;height:36px!important;
+    justify-content:center!important;padding:0!important;
+  }
+  .premium-header>.brand{
+    grid-column:2!important;grid-row:1!important;
+    min-width:0!important;max-width:100%!important;
+    justify-self:start!important;gap:5px!important;
+    overflow:hidden!important;
+  }
+  .premium-header .brand-emblem{
+    width:37px!important;height:37px!important;flex:0 0 37px!important;
+  }
+  .premium-header .brand-monogram{width:100%!important;height:100%!important;object-fit:contain!important}
+  .premium-header .brand-name{
+    min-width:0!important;font-size:clamp(10px,3vw,12px)!important;
+    letter-spacing:.75px!important;line-height:1.15!important;
+    white-space:nowrap!important;
+  }
+  .premium-header .brand-name small{display:none!important}
+  .premium-header>.actions{
+    grid-column:3!important;grid-row:1!important;
+    width:auto!important;min-width:0!important;
+    padding:0!important;border:0!important;margin:0!important;
+    justify-self:end!important;justify-content:flex-end!important;
+    flex-wrap:nowrap!important;gap:3px!important;
+  }
+  .premium-header .admin-access-trigger{
+    width:27px!important;min-width:27px!important;height:32px!important;
+    min-height:32px!important;padding:0!important;justify-content:center!important;
+    border-radius:50%!important;flex:0 0 27px!important;
+  }
+  .premium-header .admin-access-trigger span{display:none!important}
+  .premium-header .language-switch{
+    width:59px!important;min-width:59px!important;max-width:59px!important;
+    height:30px!important;min-height:30px!important;padding:2px!important;
+    gap:1px!important;flex:0 0 59px!important;font-size:8px!important;
+  }
+  .premium-header .language-switch span{
+    min-width:0!important;min-height:23px!important;padding:4px 2px!important;
+    white-space:nowrap!important;font-size:8px!important;
+  }
+  .premium-header .actions .icon-btn{
+    display:grid!important;place-items:center!important;
+    width:27px!important;min-width:27px!important;height:32px!important;
+    min-height:32px!important;padding:1px!important;flex:0 0 27px!important;
+  }
+  .premium-header .actions .icon-btn svg{width:17px!important;height:17px!important}
+  .premium-header>.nav{top:100%!important}
+}
+@media(max-width:380px){
+  .premium-header{grid-template-columns:27px minmax(0,1fr) auto!important;column-gap:3px!important;padding-left:2.5%!important;padding-right:2.5%!important}
+  .premium-header .brand-emblem{width:32px!important;height:32px!important;flex-basis:32px!important}
+  .premium-header .brand{gap:3px!important}
+  .premium-header .brand-name{font-size:9.5px!important;letter-spacing:.35px!important}
+  .premium-header>.actions{gap:2px!important}
+  .premium-header .admin-access-trigger{width:24px!important;min-width:24px!important;flex-basis:24px!important}
+  .premium-header .language-switch{width:53px!important;min-width:53px!important;max-width:53px!important;flex-basis:53px!important;font-size:7px!important}
+  .premium-header .language-switch span{font-size:7px!important}
+  .premium-header .actions .icon-btn{width:24px!important;min-width:24px!important;flex-basis:24px!important}
+}
+
