@@ -186,6 +186,7 @@ create table if not exists public.categories (
   id uuid primary key default gen_random_uuid(),
   slug text not null unique,
   name text not null,
+  display_name text not null default '',
   name_bn text not null default '',
   description text not null default '',
   description_bn text not null default '',
@@ -199,15 +200,16 @@ create table if not exists public.categories (
   constraint categories_image_url check (image_url = '' or image_url ~ '^https?://')
 );
 
-insert into public.categories (slug, name, name_bn, description, description_bn, image_url, image_alt, sort_order, active)
+insert into public.categories (slug, name, display_name, name_bn, description, description_bn, image_url, image_alt, sort_order, active)
 values
-('kitchen', 'Kitchen', 'কিচেন', 'Cookware, tableware, storage and everyday kitchen essentials.', 'কুকওয়্যার, টেবিলওয়্যার, স্টোরেজ ও দৈনন্দিন কিচেন সামগ্রী।', 'https://www.rflbd.com/Application/storage/app/public/relativeContentPath/products/8de7b681c104c657ba7232dcb49f51142.jpg', 'Kitchen cookware and household essentials', 1, true),
-('bedroom', 'Bedroom & Living', 'বেডরুম ও লিভিং', 'Bedding, comforters, curtains, cushions, rugs and home decor.', 'বেডিং, কমফোর্টার, পর্দা, কুশন, কার্পেট ও হোম ডেকর।', 'https://img.drz.lazcdn.com/static/bd/p/c91b859c566448820713c7b8f2ce3f5b.jpg_720x720q80.jpg', 'Bedroom bedding and home textile collection', 2, true),
-('men', 'Men’s Fashion', 'পুরুষদের ফ্যাশন', 'Panjabis, shirts, casualwear and occasionwear.', 'পাঞ্জাবি, শার্ট, ক্যাজুয়াল ও বিশেষ দিনের পোশাক।', 'https://twelvebd.com/cdn/shop/files/MY-PANE-TM24-04F-47220_1.jpg?v=1756710553&width=1445', 'Menswear collection', 3, true),
-('women', 'Women’s Fashion', 'নারীদের ফ্যাশন', 'Abayas, hijabs, niqabs, accessories and selected cosmetics.', 'আবায়া, হিজাব, নিকাব, অ্যাকসেসরিজ ও নির্বাচিত কসমেটিক্স।', 'https://wlfirxaowdvmwqybesjq.supabase.co/storage/v1/object/public/media/products/2026/sample-classic-nida-abaya-1.webp', 'Modest womenswear collection', 4, true),
-('kids-baby', 'Kids & Baby', 'শিশু ও বেবি', 'Kidswear, newborn essentials, toys and baby care.', 'শিশুদের পোশাক, নবজাতকের সামগ্রী, খেলনা ও বেবি কেয়ার।', 'https://image.monowamart.com/images/w_400___38883aa-mami-baby-cotton-half-sleeve-romper-2pcs-thailand-0-3-months-3-6-months-6-12-months-6.webp?target=https%3A%2F%2Ferp.monowamart.com%2Fstorage%2Ffiles%2F1%2F38883aa-mami-baby-cotton-half-sleeve-romper-2pcs-thailand-0-3-months-3-6-months-6-12-months-6.jpg', 'Kids and baby clothing collection', 5, true)
+('kitchen', 'Kitchen', 'Kitchen', 'কিচেন', 'Cookware, tableware, storage and everyday kitchen essentials.', 'কুকওয়্যার, টেবিলওয়্যার, স্টোরেজ ও দৈনন্দিন কিচেন সামগ্রী।', 'https://www.rflbd.com/Application/storage/app/public/relativeContentPath/products/8de7b681c104c657ba7232dcb49f51142.jpg', 'Kitchen cookware and household essentials', 1, true),
+('bedroom', 'Bedroom', 'Bedroom & Living', 'বেডরুম ও লিভিং', 'Bedding, comforters, curtains, cushions, rugs and home decor.', 'বেডিং, কমফোর্টার, পর্দা, কুশন, কার্পেট ও হোম ডেকর।', 'https://img.drz.lazcdn.com/static/bd/p/c91b859c566448820713c7b8f2ce3f5b.jpg_720x720q80.jpg', 'Bedroom bedding and home textile collection', 2, true),
+('men', 'Men', 'Men’s Fashion', 'পুরুষদের ফ্যাশন', 'Panjabis, shirts, casualwear and occasionwear.', 'পাঞ্জাবি, শার্ট, ক্যাজুয়াল ও বিশেষ দিনের পোশাক।', 'https://twelvebd.com/cdn/shop/files/MY-PANE-TM24-04F-47220_1.jpg?v=1756710553&width=1445', 'Menswear collection', 3, true),
+('women', 'Women', 'Women’s Fashion', 'নারীদের ফ্যাশন', 'Abayas, hijabs, niqabs, accessories and selected cosmetics.', 'আবায়া, হিজাব, নিকাব, অ্যাকসেসরিজ ও নির্বাচিত কসমেটিক্স।', 'https://wlfirxaowdvmwqybesjq.supabase.co/storage/v1/object/public/media/products/2026/sample-classic-nida-abaya-1.webp', 'Modest womenswear collection', 4, true),
+('kids-baby', 'Kids & Baby', 'Kids & Baby', 'শিশু ও বেবি', 'Kidswear, newborn essentials, toys and baby care.', 'শিশুদের পোশাক, নবজাতকের সামগ্রী, খেলনা ও বেবি কেয়ার।', 'https://image.monowamart.com/images/w_400___38883aa-mami-baby-cotton-half-sleeve-romper-2pcs-thailand-0-3-months-3-6-months-6-12-months-6.webp?target=https%3A%2F%2Ferp.monowamart.com%2Fstorage%2Ffiles%2F1%2F38883aa-mami-baby-cotton-half-sleeve-romper-2pcs-thailand-0-3-months-3-6-months-6-12-months-6.jpg', 'Kids and baby clothing collection', 5, true)
 on conflict (slug) do update set
   name = excluded.name,
+  display_name = excluded.display_name,
   name_bn = excluded.name_bn,
   description = excluded.description,
   description_bn = excluded.description_bn,
@@ -468,6 +470,13 @@ declare
   event_metadata jsonb := '{}'::jsonb;
   actor_email_value text;
 begin
+  -- Ignore anonymous/automated inventory changes (for example checkout stock
+  -- reservation). This log is specifically for authenticated admin actions.
+  if not public.is_raifaora_admin() then
+    if tg_op = 'DELETE' then return old; end if;
+    return new;
+  end if;
+
   if tg_op = 'DELETE' then
     row_data := to_jsonb(old);
   else
