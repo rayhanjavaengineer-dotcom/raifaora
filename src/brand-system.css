@@ -977,3 +977,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .admin-signout-btn{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:8px 0;border:0;background:none;color:var(--ra-forest);font-size:12px;font-weight:700;cursor:pointer}
 .admin-auth-foot{display:block;margin-top:24px;padding-top:16px;border-top:1px solid var(--ra-line);color:#8a8c82;font-size:10px;line-height:1.7}
 @media(max-width:760px){.admin-access-trigger{width:34px;min-width:34px;height:34px;min-height:34px;padding:0;border-radius:50%}.admin-access-trigger span{display:none}.premium-header .actions{gap:8px}.admin-auth-panel{padding:38px 24px 26px}.admin-auth-panel h2{font-size:32px}}
+
+.admin-auth-panel-dashboard{width:min(1240px,97vw);max-width:none;padding:12px;background:transparent;border:0;box-shadow:none}
+@media(max-width:760px){.admin-auth-panel-dashboard{width:100%;padding:0}}
