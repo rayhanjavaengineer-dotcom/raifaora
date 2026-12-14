@@ -11,6 +11,8 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const [tab,setTab]=useState('overview');
   const [orders,setOrders]=useState([]);
   const [products,setProducts]=useState([]);
+  const [reviews,setReviews]=useState([]);
+  const [busyReview,setBusyReview]=useState('');
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState('');
   const [notice,setNotice]=useState('');
@@ -27,13 +29,15 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const load = useCallback(async()=>{
     setLoading(true);setError('');
     try {
-      const [or,pr]=await Promise.all([
+      const [or,pr,rr]=await Promise.all([
         fetch(supabaseUrl+'/rest/v1/orders?select=id,order_code,customer_name,phone,district,area,address,note,items,subtotal,delivery_charge,total,status,payment_method,payment_status,created_at,is_demo&order=created_at.desc&limit=100',{headers}),
-        fetch(supabaseUrl+'/rest/v1/products?select=id,sku,name,category,price,old_price,stock,image,description,active,is_demo,archived_at,featured,sort_order&order=sort_order.asc,created_at.asc',{headers})
+        fetch(supabaseUrl+'/rest/v1/products?select=id,sku,name,category,price,old_price,stock,image,description,active,is_demo,archived_at,featured,sort_order&order=sort_order.asc,created_at.asc',{headers}),
+        fetch(supabaseUrl+'/rest/v1/product_reviews?select=id,product_id,reviewer_name,rating,review_text,published,moderation_status,created_at&order=created_at.desc&limit=200',{headers})
       ]);
       if(!or.ok) throw new Error('অর্ডার লোড করা যায়নি: '+(await or.text()).slice(0,220));
       if(!pr.ok) throw new Error('পণ্য লোড করা যায়নি: '+(await pr.text()).slice(0,220));
-      setOrders(await or.json());setProducts(await pr.json());
+      if(!rr.ok) throw new Error('রিভিউ লোড করা যায়নি: '+(await rr.text()).slice(0,220));
+      setOrders(await or.json());setProducts(await pr.json());setReviews(await rr.json());
     } catch(e){setError(e.message||'Dashboard data লোড করা যায়নি।');}
     finally{setLoading(false);}
   },[supabaseUrl,headers]);
@@ -52,6 +56,22 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       setNotice('Order '+order.order_code+' updated successfully.');
     }catch(e){setError('অর্ডার আপডেট হয়নি: '+e.message);}
     finally{setBusyOrder('');}
+  };
+
+  const moderateReview = async(review,status)=>{
+    setBusyReview(review.id);setError('');setNotice('');
+    try{
+      const response=await fetch(supabaseUrl+'/rest/v1/product_reviews?id=eq.'+encodeURIComponent(review.id),{
+        method:'PATCH',headers:{...headers,Prefer:'return=representation'},
+        body:JSON.stringify({moderation_status:status,published:status==='approved'})
+      });
+      if(!response.ok)throw new Error((await response.text()).slice(0,240)||'Review update failed');
+      const rows=await response.json();
+      if(rows[0])setReviews(current=>current.map(item=>item.id===review.id?rows[0]:item));
+      else setReviews(current=>current.map(item=>item.id===review.id?{...item,moderation_status:status,published:status==='approved'}:item));
+      setNotice(status==='approved'?'রিভিউ অনুমোদন করে প্রকাশ করা হয়েছে।':status==='rejected'?'রিভিউ প্রত্যাখ্যান করা হয়েছে।':'রিভিউ Pending করা হয়েছে।');
+    }catch(e){setError('রিভিউ আপডেট হয়নি: '+e.message);}
+    finally{setBusyReview('');}
   };
 
   const openNew = ()=>{setEditingId('');setForm(blankProduct());setImageFile(null);setImagePreview('');setEditorOpen(true);setError('');setNotice('');};
@@ -133,7 +153,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       <div className="ra-admin-head-actions"><button onClick={load} disabled={loading}>↻ Refresh</button><button className="ra-admin-signout" onClick={onSignOut}>Sign out</button></div>
     </header>
     <nav className="ra-admin-tabs">
-      {['overview','orders','products'].map(item=><button key={item} className={tab===item?'active':''} onClick={()=>setTab(item)}>{item==='overview'?'Overview':item==='orders'?'Orders':'Products'}</button>)}
+      {['overview','orders','products','reviews'].map(item=><button key={item} className={tab===item?'active':''} onClick={()=>setTab(item)}>{item==='overview'?'Overview':item==='orders'?'Orders':item==='products'?'Products':`Reviews (${reviews.filter(r=>r.moderation_status==='pending').length})`}</button>)}
     </nav>
     {error&&<div className="ra-admin-error" role="alert">{error}</div>}
     {notice&&<div className="ra-admin-notice" role="status">{notice}</div>}
@@ -149,6 +169,22 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
         {orders.length?visibleOrders.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})}/>):<div className="ra-admin-empty">এখনো কোনো অর্ডার নেই। Staging storefront থেকে একটি test order করলে এখানে দেখা যাবে।</div>}
       </div>}
       {tab==='orders'&&<div className="ra-admin-overview"><div className="ra-admin-section-title"><div><span>ORDER QUEUE</span><h3>All recent orders</h3></div><small>{orders.length} records</small></div>{orders.length?orders.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})}/>):<div className="ra-admin-empty">কোনো অর্ডার পাওয়া যায়নি। আগে Staging website থেকে test order দিন।</div>}</div>}
+      {tab==='reviews'&&<div className="ra-admin-overview">
+        <div className="ra-admin-section-title"><div><span>CUSTOMER TRUST</span><h3>Review moderation</h3></div><small>{reviews.length} reviews · {reviews.filter(r=>r.moderation_status==='pending').length} pending</small></div>
+        <div className="ra-admin-review-list">
+          {reviews.map(review=><article className="ra-admin-review" key={review.id}>
+            <div className="ra-admin-review-top"><div><b>{review.reviewer_name||'Verified customer'}</b><small>{review.product_id} · {date(review.created_at)}</small></div><span className={'ra-admin-pill '+(review.moderation_status==='approved'?'good':'')}>{(review.moderation_status||'pending').toUpperCase()}</span></div>
+            <div className="ra-admin-review-rating" aria-label={review.rating+' out of 5 stars'}>{'★'.repeat(Number(review.rating)||0)}{'☆'.repeat(5-(Number(review.rating)||0))} <small>{review.rating}/5</small></div>
+            <p>{review.review_text}</p>
+            <div className="ra-admin-review-actions">
+              <button disabled={busyReview===review.id||review.moderation_status==='approved'} onClick={()=>moderateReview(review,'approved')}>Approve & publish</button>
+              <button className="danger" disabled={busyReview===review.id||review.moderation_status==='rejected'} onClick={()=>moderateReview(review,'rejected')}>Reject</button>
+              {review.moderation_status!=='pending'&&<button disabled={busyReview===review.id} onClick={()=>moderateReview(review,'pending')}>Return to pending</button>}
+            </div>
+          </article>)}
+          {!reviews.length&&<div className="ra-admin-empty">এখনো কোনো Customer Review জমা হয়নি।</div>}
+        </div>
+      </div>}
       {tab==='products'&&<div className="ra-admin-overview">
         <div className="ra-admin-section-title"><div><span>CATALOGUE</span><h3>Product inventory</h3></div><button className="ra-admin-primary" onClick={openNew}>＋ Add new product</button></div>
         <div className="ra-admin-product-tools"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="নাম, SKU বা ক্যাটাগরি দিয়ে খুঁজুন"/><span>{managedProducts.length} products · {activeProducts.length} active</span></div>
