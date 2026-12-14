@@ -957,3 +957,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .hero-product-led.hero-carousel .hero-arrows button,.category-grid-five .category-card .category-photo,
   .product-card,.collection-card,.support-card{animation:none!important;transition:none!important;transform:none!important}
 }
+
+
+/* Secure admin entry and Google authentication panel */
+.admin-access-trigger{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 12px;border:1px solid #d8d1bf;border-radius:999px;background:#fffefa;color:var(--ra-forest);font-size:9px;font-weight:700;letter-spacing:1px;cursor:pointer;white-space:nowrap}
+.admin-access-trigger:hover{border-color:var(--ra-gold);background:#f7f3e8}
+.admin-auth-overlay{z-index:120;display:grid;place-items:center;padding:20px;background:rgba(9,28,22,.68);backdrop-filter:blur(8px)}
+.admin-auth-panel{position:relative;width:min(100%,440px);padding:42px 36px 32px;border:1px solid rgba(199,166,90,.45);border-radius:8px;background:var(--ra-paper);box-shadow:0 28px 90px rgba(0,0,0,.24)}
+.admin-auth-close{position:absolute;right:18px;top:18px;width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:#f1eee5;color:var(--ra-forest);cursor:pointer}
+.admin-auth-panel h2{margin:12px 0 10px;color:var(--ra-forest);font:500 36px/1.1 var(--ra-serif)}
+.admin-auth-intro{margin:0 0 24px;color:var(--ra-muted);font-size:13px;line-height:1.8}
+.admin-google-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px}
+.admin-account{display:flex;align-items:center;gap:9px;margin:0 0 16px;padding:12px;border:1px solid var(--ra-line);border-radius:5px;color:var(--ra-forest);font-size:12px;overflow-wrap:anywhere}
+.admin-access-granted{display:flex;gap:12px;align-items:center;padding:15px;border:1px solid #b9d3c2;border-radius:5px;background:#eff7f0;color:#205b38}
+.admin-access-granted div{display:grid;gap:4px}
+.admin-access-granted small{font-size:11px;line-height:1.6;color:#476b54}
+.admin-auth-message{margin:16px 0 0;padding:11px 12px;border-radius:4px;background:#fff0ed;color:#9b352b;font-size:12px;line-height:1.65}
+.admin-auth-help{font-size:11px;line-height:1.7;color:var(--ra-muted)}
+.admin-signout-btn{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:8px 0;border:0;background:none;color:var(--ra-forest);font-size:12px;font-weight:700;cursor:pointer}
+.admin-auth-foot{display:block;margin-top:24px;padding-top:16px;border-top:1px solid var(--ra-line);color:#8a8c82;font-size:10px;line-height:1.7}
+@media(max-width:760px){.admin-access-trigger{width:34px;min-width:34px;height:34px;min-height:34px;padding:0;border-radius:50%}.admin-access-trigger span{display:none}.premium-header .actions{gap:8px}.admin-auth-panel{padding:38px 24px 26px}.admin-auth-panel h2{font-size:32px}}
