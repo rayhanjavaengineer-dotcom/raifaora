@@ -141,3 +141,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .site::before,.site::after{animation:none!important}
   .product-card,.btn.gold{transition:none!important}
 }
+
+/* Direct product purchase action */
+.product-order-buy-now{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #d9b95e;border-radius:7px;background:linear-gradient(115deg,#f0d994,#c6a24a);color:#10291e;font-size:10px;font-weight:800;letter-spacing:1.1px;cursor:pointer;box-shadow:0 8px 24px rgba(205,169,81,.16)}
+.product-order-buy-now:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.product-order-buy-now:focus-visible{outline:2px solid #d8b85b;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.product-order-buy-now{transition:none}}
