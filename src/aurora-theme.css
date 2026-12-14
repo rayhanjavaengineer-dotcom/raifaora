@@ -397,3 +397,72 @@ img{max-width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){
   .site::before,.site::after{animation:none!important}
 }
+
+/* RAIFAORA Product Experience — compact mobile modal + emerald aurora theme */
+.product-detail-overlay{
+  background:rgba(1,12,8,.78)!important;
+  backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important;
+}
+.product-detail-panel{
+  position:relative!important;isolation:isolate;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(43,151,105,.22),transparent 38%),
+    radial-gradient(ellipse at 100% 18%,rgba(218,180,91,.13),transparent 32%),
+    linear-gradient(145deg,#082d22 0%,#0b3c2d 52%,#06251c 100%)!important;
+  color:#f7f2e4!important;border:1px solid rgba(224,193,112,.58)!important;
+  box-shadow:0 24px 80px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.06)!important;
+  border-radius:14px!important;
+}
+.product-detail-panel>.panel-head{
+  background:rgba(7,43,32,.96)!important;border-bottom:1px solid rgba(224,193,112,.24)!important;
+}
+.product-detail-panel>.panel-head .eyebrow,
+.product-detail-panel>.panel-head h2{color:#f4dfa0!important}
+.product-detail-panel .icon-btn{color:#f4dfa0!important;border-color:rgba(244,223,160,.38)!important}
+.product-detail-copy,.product-detail-copy h2,.detail-review-heading h3{color:#fff9e9!important}
+.product-detail-copy>p:not(.detail-sku),
+.product-detail-copy .detail-rating>small,
+.detail-service-note,.review-moderation-note{color:#d1dfd3!important}
+.product-detail-copy .detail-sku,.product-detail-copy .detail-sku b{color:#e5ce8b!important}
+.product-detail-copy .detail-availability{color:#e0e9df!important;border-color:rgba(232,216,166,.22)!important}
+.product-detail-copy .detail-quantity>span{color:#e5d9b6!important}
+.product-detail-copy .detail-quantity>div{background:#fffaf0!important;border-color:#d5c48d!important}
+.product-detail-copy .detail-quantity b,.product-detail-copy .detail-quantity button{color:#143b2b!important}
+.product-detail-copy .detail-price{color:#f5dfa0!important}
+.product-detail-copy .detail-price del{color:#c1c9bb!important}
+.product-detail-copy .detail-service-note{border-color:rgba(232,216,166,.22)!important}
+.product-detail-panel .detail-reviews{border-top:1px solid rgba(232,216,166,.24)!important}
+.product-detail-panel .detail-review-heading{border-color:rgba(232,216,166,.24)!important}
+.product-detail-panel .social-proof-empty,
+.product-detail-panel .review-moderation-note{
+  background:rgba(255,250,235,.09)!important;border-left:2px solid #d7b75e!important;
+  color:#f0ead8!important;border-radius:5px!important;
+}
+.product-detail-panel .detail-order-card{
+  background:linear-gradient(125deg,rgba(13,73,52,.98),rgba(6,42,31,.98))!important;
+  border:1px solid rgba(239,211,130,.8)!important;
+  box-shadow:0 0 0 1px rgba(239,211,130,.08),0 12px 30px rgba(0,0,0,.22),inset 0 0 28px rgba(65,158,111,.12)!important;
+}
+@media(max-width:767px){
+  .product-detail-overlay{
+    position:fixed!important;inset:0!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    padding:14px!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+  }
+  .product-detail-panel{
+    flex:0 1 auto!important;
+    width:min(430px,calc(100vw - 28px))!important;
+    max-width:430px!important;
+    max-height:78dvh!important;min-height:0!important;
+    height:auto!important;margin:auto!important;
+    overflow-y:auto!important;overscroll-behavior:contain!important;
+    padding:13px!important;border-radius:14px!important;
+  }
+  .product-detail-panel>.panel-head{top:-13px!important;background:rgba(7,43,32,.97)!important}
+  .product-detail-hero{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .detail-image-trigger img{height:clamp(125px,34vw,170px)!important;object-fit:contain!important}
+}
+@media(max-width:380px){
+  .product-detail-overlay{padding:10px!important}
+  .product-detail-panel{width:calc(100vw - 20px)!important;max-height:76dvh!important;padding:11px!important}
+}
