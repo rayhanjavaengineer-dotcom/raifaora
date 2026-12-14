@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import raifaoraMonogram from './assets/raifaora-monogram.svg';
+import AdminDashboard from './AdminDashboard.jsx';
 import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Truck, ShieldCheck, Headphones, MessageCircle, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, Plus, Minus, Trash2, SlidersHorizontal, CheckCircle2, LogIn, LogOut, LockKeyhole, UserRound } from 'lucide-react';
 
 const initialCategories = [
@@ -352,7 +353,7 @@ function App() {
       <span className="eyebrow">RAIFAORA · SECURE ADMIN</span><h2>Admin access</h2>
       <p className="admin-auth-intro">Sign in with the Google account approved in the RAIFAORA Admin Allowlist.</p>
       {authSession?.user?.email&&<div className="admin-account"><UserRound size={17}/><span>{authSession.user.email}</span></div>}
-      {adminState==='super-admin'||adminState==='admin'?<div className="admin-access-granted"><ShieldCheck size={23}/><div><b>{adminState==='super-admin'?'Super Admin verified':'Admin verified'}</b><small>Allowlist permission confirmed. Dashboard modules are being prepared.</small></div></div>:<button className="btn dark admin-google-btn" type="button" onClick={startGoogleSignIn} disabled={authBusy}>{authBusy?'CONNECTING...':<><LogIn size={17}/> CONTINUE WITH GOOGLE</>}</button>}
+      {adminState==='super-admin'||adminState==='admin'?<AdminDashboard supabaseUrl={supabaseUrl} supabaseKey={supabaseKey} session={authSession} onSignOut={signOutAdmin}/>:<button className="btn dark admin-google-btn" type="button" onClick={startGoogleSignIn} disabled={authBusy}>{authBusy?'CONNECTING...':<><LogIn size={17}/> CONTINUE WITH GOOGLE</>}</button>}
       {authMessage&&<p className="admin-auth-message" role="alert">{authMessage}</p>}
       {adminState==='denied'&&<p className="admin-auth-help">Access is blocked by default. Ask the Super Admin to activate this email in admin_allowlist.</p>}
       {authSession&&<button className="admin-signout-btn" type="button" onClick={signOutAdmin}><LogOut size={15}/> Sign out</button>}
