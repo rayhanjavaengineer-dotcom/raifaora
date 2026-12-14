@@ -98,13 +98,48 @@
   background:#fbfaf5;color:#203a2c;
 }
 @media(max-width:760px){
-  .product-detail-overlay{padding:8px 0!important}
-  .product-detail-panel{width:100%!important;max-height:calc(100dvh - 16px)!important;margin:auto 0!important;padding:16px!important}
-  .product-detail-panel>.panel-head{position:sticky;top:-16px;padding-top:8px}
-  .detail-order-card{padding:16px 13px 14px;margin-top:14px}
-  .detail-order-heading>b{font-size:23px}
-  .detail-order-card .product-order-buy-now,.detail-order-card .product-order-whatsapp,.detail-order-card .product-order-call{min-height:48px;font-size:9px}
-  .checkout-overlay{padding:8px!important}
+  /* Keep product experience as a compact, centered mobile dialog — not a full-screen takeover. */
+  .product-detail-overlay{
+    padding:12px!important;align-items:center!important;justify-content:center!important;
+    overflow-y:auto!important;background:rgba(4,22,16,.76)!important;
+  }
+  .product-detail-panel{
+    width:min(440px,calc(100vw - 24px))!important;
+    max-height:82dvh!important;min-height:0!important;
+    margin:auto!important;padding:13px!important;border-radius:12px!important;
+    overflow-y:auto!important;overscroll-behavior:contain!important;
+    box-shadow:0 18px 55px rgba(0,0,0,.32)!important;
+  }
+  .product-detail-panel>.panel-head{
+    position:sticky;top:-13px;padding:8px 0 10px!important;
+    margin-bottom:0!important;z-index:4;
+  }
+  .product-detail-panel>.panel-head h2{font-size:20px!important}
+  .product-detail-hero{grid-template-columns:1fr!important;gap:12px!important;padding:8px 0 14px!important}
+  .detail-image-trigger img{height:clamp(135px,38vw,185px)!important;object-fit:contain!important}
+  .detail-image-trigger>span{left:9px!important;bottom:9px!important;padding:7px 9px!important;font-size:8px!important}
+  .product-detail-copy{padding:0!important}
+  .product-detail-copy h2{font-size:21px!important;line-height:1.2!important;margin:5px 0 7px!important}
+  .product-detail-copy>p:not(.detail-sku){font-size:11px!important;line-height:1.55!important;margin:5px 0!important}
+  .detail-sku{font-size:8px!important;margin:2px 0 5px!important}
+  .detail-rating{margin:5px 0 0!important;min-height:18px!important}
+  .detail-price{font-size:23px!important;margin:9px 0!important;gap:8px!important}
+  .detail-availability{padding:8px 0!important;font-size:9px!important}
+  .detail-quantity{margin:9px 0!important}
+  .detail-quantity button{width:32px!important;height:32px!important}
+  .detail-add-button{min-height:42px!important}
+  .detail-order-card{padding:12px 11px!important;margin-top:10px!important}
+  .detail-order-heading{gap:3px!important;padding-bottom:9px!important}
+  .detail-order-heading>b{font-size:19px!important}
+  .detail-order-heading>small{font-size:10px!important}
+  .detail-order-card .product-order-choices{gap:7px!important;margin-top:9px!important}
+  .detail-order-card .product-order-buy-now,.detail-order-card .product-order-whatsapp,.detail-order-card .product-order-call{min-height:40px!important;font-size:8px!important}
+  .detail-service-note{margin-top:10px!important;padding-top:9px!important;font-size:9px!important}
+  .detail-reviews{padding:14px 0 2px!important}
+  .detail-review-heading h3{font-size:19px!important}
+  .social-proof-empty{font-size:10px!important;padding:11px!important;margin-top:10px!important}
+  .review-moderation-note{font-size:10px!important}
+  .checkout-overlay{padding:8px!important;align-items:flex-start!important}
   .checkout-overlay .checkout-panel{max-height:calc(100dvh - 16px);padding:19px 15px!important}
 }
 @media(prefers-reduced-motion:reduce){
