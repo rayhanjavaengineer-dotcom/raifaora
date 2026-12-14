@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import raifaoraMonogram from './assets/raifaora-monogram.svg';
-import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Truck, ShieldCheck, Headphones, MessageCircle, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, Plus, Minus, Trash2, SlidersHorizontal, CheckCircle2 } from 'lucide-react';
+import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Truck, ShieldCheck, Headphones, MessageCircle, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, Plus, Minus, Trash2, SlidersHorizontal, CheckCircle2, LogIn, LogOut, LockKeyhole, UserRound } from 'lucide-react';
 
 const initialCategories = [
   { name: "All products", bn: "সব পণ্য" },
@@ -96,6 +96,89 @@ function App() {
   const supabaseKey=import.meta.env.VITE_SUPABASE_ANON_KEY;
   const reviewsEnabled=import.meta.env.VITE_REVIEWS_ENABLED==='true';
   const supabaseHeaders={apikey:supabaseKey,Authorization:'Bearer '+supabaseKey};
+  const [authSession,setAuthSession]=useState(()=>{try{return JSON.parse(localStorage.getItem('raifaora-auth-session')||'null');}catch{return null;}});
+  const [adminState,setAdminState]=useState('checking');
+  const [adminPanelOpen,setAdminPanelOpen]=useState(false);
+  const [authBusy,setAuthBusy]=useState(false);
+  const [authMessage,setAuthMessage]=useState('');
+  const authHeaders=(token)=>({apikey:supabaseKey,Authorization:'Bearer '+token,'Content-Type':'application/json'});
+  const verifyAdminSession=async(session)=>{
+    if(!session?.access_token||!supabaseUrl||!supabaseKey){setAdminState('signed-out');return;}
+    try{
+      const [userResponse,adminResponse,superResponse]=await Promise.all([
+        fetch(supabaseUrl+'/auth/v1/user',{headers:authHeaders(session.access_token)}),
+        fetch(supabaseUrl+'/rest/v1/rpc/is_raifaora_admin',{method:'POST',headers:authHeaders(session.access_token),body:'{}'}),
+        fetch(supabaseUrl+'/rest/v1/rpc/is_raifaora_super_admin',{method:'POST',headers:authHeaders(session.access_token),body:'{}'})
+      ]);
+      if(!userResponse.ok)throw new Error('Your sign-in session is no longer valid. Please sign in again.');
+      const user=await userResponse.json();
+      const admin=adminResponse.ok?await adminResponse.json():false;
+      const superAdmin=superResponse.ok?await superResponse.json():false;
+      if(!admin){setAdminState('denied');setAuthMessage('এই Google account-টি RAIFAORA Admin Allowlist-এ সক্রিয় নেই।');return;}
+      setAuthSession(current=>{const next={...session,user,role:superAdmin?'super_admin':'admin'};localStorage.setItem('raifaora-auth-session',JSON.stringify(next));return next;});
+      setAdminState(superAdmin?'super-admin':'admin');
+      setAuthMessage('');
+    }catch(error){setAdminState('error');setAuthMessage(error.message||'Admin access যাচাই করা যায়নি।');}
+  };
+  const startGoogleSignIn=async()=>{
+    if(!supabaseUrl||!supabaseKey){setAuthMessage('Supabase environment configuration পাওয়া যায়নি।');return;}
+    setAuthBusy(true);setAuthMessage('');
+    try{
+      const randomBytes=crypto.getRandomValues(new Uint8Array(48));
+      const verifier=Array.from(randomBytes).map(x=>x.toString(16).padStart(2,'0')).join('');
+      const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
+      const challenge=btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+      sessionStorage.setItem('raifaora-pkce-verifier',verifier);
+      const redirectTo=window.location.origin+window.location.pathname;
+      const params=new URLSearchParams({provider:'google',redirect_to:redirectTo,code_challenge:challenge,code_challenge_method:'s256'});
+      window.location.assign(supabaseUrl+'/auth/v1/authorize?'+params.toString());
+    }catch(error){setAuthMessage(error.message||'Google sign-in শুরু করা যায়নি।');setAuthBusy(false);}
+  };
+  const signOutAdmin=async()=>{
+    const token=authSession?.access_token;
+    try{if(token)await fetch(supabaseUrl+'/auth/v1/logout',{method:'POST',headers:authHeaders(token)});}catch{/* local sign-out still clears this browser session */}
+    localStorage.removeItem('raifaora-auth-session');setAuthSession(null);setAdminState('signed-out');setAdminPanelOpen(false);setAuthMessage('');
+  };
+  useEffect(()=>{
+    let active=true;
+    const finishAuth=async()=>{
+      const params=new URLSearchParams(window.location.search);
+      const code=params.get('code');
+      if(code){
+        const verifier=sessionStorage.getItem('raifaora-pkce-verifier');
+        sessionStorage.removeItem('raifaora-pkce-verifier');
+        window.history.replaceState({},'',window.location.pathname+window.location.hash);
+        if(!verifier){setAdminState('error');setAuthMessage('নিরাপদ sign-in verifier পাওয়া যায়নি। আবার চেষ্টা করুন।');return;}
+        setAuthBusy(true);
+        try{
+          const response=await fetch(supabaseUrl+'/auth/v1/token?grant_type=pkce',{method:'POST',headers:{apikey:supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({auth_code:code,code_verifier:verifier})});
+          const data=await response.json();
+          if(!response.ok)throw new Error(data.msg||data.message||'Google sign-in ব্যর্থ হয়েছে।');
+          const next={...data,expires_at:Math.floor(Date.now()/1000)+(Number(data.expires_in)||3600)};
+          localStorage.setItem('raifaora-auth-session',JSON.stringify(next));
+          if(active){setAuthSession(next);await verifyAdminSession(next);}
+        }catch(error){if(active){setAdminState('error');setAuthMessage(error.message);}}
+        finally{if(active)setAuthBusy(false);}
+        return;
+      }
+      if(authSession?.access_token){
+        let current=authSession;
+        if(current.expires_at&&current.expires_at<Math.floor(Date.now()/1000)+60&&current.refresh_token){
+          try{
+            const response=await fetch(supabaseUrl+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:current.refresh_token})});
+            const data=await response.json();
+            if(!response.ok)throw new Error('Session refresh failed');
+            current={...data,expires_at:Math.floor(Date.now()/1000)+(Number(data.expires_in)||3600)};
+            localStorage.setItem('raifaora-auth-session',JSON.stringify(current));if(active)setAuthSession(current);
+          }catch{localStorage.removeItem('raifaora-auth-session');if(active){setAuthSession(null);setAdminState('signed-out');}return;}
+        }
+        if(active)await verifyAdminSession(current);
+      }else if(active)setAdminState('signed-out');
+    };
+    finishAuth();
+    return()=>{active=false;};
+  },[]);
+
   useEffect(()=>{
     let active=true;
     if(!supabaseUrl||!supabaseKey)return ()=>{active=false;};
@@ -259,8 +342,20 @@ function App() {
       <button className="icon-btn mobile-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label={bn?"মেনু খুলুন বা বন্ধ করুন":"Toggle menu"}>{menuOpen?<X/>:<Menu/>}</button>
       <a className="brand" href="#" aria-label={bn?"RAIFAORA হোম":"RAIFAORA home"}><span className="brand-emblem"><img className="brand-monogram" src={raifaoraMonogram} alt="RAIFAORA R monogram"/><span className="brand-emblem-glint" aria-hidden="true"></span></span><span className="brand-name">RAIFAORA<small>SMART SHOPPING. BETTER LIVING.</small></span></a>
       <nav className={menuOpen?'nav open':'nav'} aria-label={bn?"প্রধান নেভিগেশন":"Main navigation"}><a href="#shop" onClick={()=>setMenuOpen(false)}>{bn?"শপ":"Shop"} <ChevronDown size={13}/></a><a href="#categories" onClick={()=>setMenuOpen(false)}>{bn?"বিভাগসমূহ":"Categories"}</a><a href="#story" onClick={()=>setMenuOpen(false)}>{bn?"আমাদের গল্প":"Our Story"}</a><a href="#contact" onClick={()=>setMenuOpen(false)}>{bn?"যোগাযোগ":"Contact"}</a></nav>
-      <div className="actions"><button className="language-switch" type="button" onClick={()=>setLang(current=>current==='EN'?'বাং':'EN')} aria-label={bn?"Switch language to English":"Switch language to Bangla"}><span className={!bn?"selected":""}>EN</span><i aria-hidden="true"></i><span className={bn?"selected":""}>বাংলা</span></button><button className="icon-btn search-action" onClick={()=>setSearchOpen(!searchOpen)} aria-label="Search"><Search/></button><button className="icon-btn wishlist-action" onClick={()=>setWishlistOpen(true)} aria-label={'Wishlist, '+wishlist.length+' saved products'}><Heart/>{wishlist.length>0&&<i>{wishlist.length}</i>}</button><button className="icon-btn bag" onClick={()=>setCartOpen(true)} aria-label={'Shopping bag, '+count+' items'}><ShoppingBag/>{count>0&&<i>{count}</i>}</button></div>
+      <div className="actions"><button className="admin-access-trigger" type="button" onClick={()=>setAdminPanelOpen(true)} aria-label="Admin sign in"><LockKeyhole size={16}/><span>ADMIN</span></button><button className="language-switch" type="button" onClick={()=>setLang(current=>current==='EN'?'বাং':'EN')} aria-label={bn?"Switch language to English":"Switch language to Bangla"}><span className={!bn?"selected":""}>EN</span><i aria-hidden="true"></i><span className={bn?"selected":""}>বাংলা</span></button><button className="icon-btn search-action" onClick={()=>setSearchOpen(!searchOpen)} aria-label="Search"><Search/></button><button className="icon-btn wishlist-action" onClick={()=>setWishlistOpen(true)} aria-label={'Wishlist, '+wishlist.length+' saved products'}><Heart/>{wishlist.length>0&&<i>{wishlist.length}</i>}</button><button className="icon-btn bag" onClick={()=>setCartOpen(true)} aria-label={'Shopping bag, '+count+' items'}><ShoppingBag/>{count>0&&<i>{count}</i>}</button></div>
     </header>
+
+    {adminPanelOpen&&<div className="shop-overlay admin-auth-overlay" role="dialog" aria-modal="true" aria-label="RAIFAORA Admin access"><section className="admin-auth-panel">
+      <button className="admin-auth-close" type="button" onClick={()=>setAdminPanelOpen(false)} aria-label="Close admin panel"><X size={20}/></button>
+      <span className="eyebrow">RAIFAORA · SECURE ADMIN</span><h2>Admin access</h2>
+      <p className="admin-auth-intro">Sign in with the Google account approved in the RAIFAORA Admin Allowlist.</p>
+      {authSession?.user?.email&&<div className="admin-account"><UserRound size={17}/><span>{authSession.user.email}</span></div>}
+      {adminState==='super-admin'||adminState==='admin'?<div className="admin-access-granted"><ShieldCheck size={23}/><div><b>{adminState==='super-admin'?'Super Admin verified':'Admin verified'}</b><small>Allowlist permission confirmed. Dashboard modules are being prepared.</small></div></div>:<button className="btn dark admin-google-btn" type="button" onClick={startGoogleSignIn} disabled={authBusy}>{authBusy?'CONNECTING...':<><LogIn size={17}/> CONTINUE WITH GOOGLE</>}</button>}
+      {authMessage&&<p className="admin-auth-message" role="alert">{authMessage}</p>}
+      {adminState==='denied'&&<p className="admin-auth-help">Access is blocked by default. Ask the Super Admin to activate this email in admin_allowlist.</p>}
+      {authSession&&<button className="admin-signout-btn" type="button" onClick={signOutAdmin}><LogOut size={15}/> Sign out</button>}
+      <small className="admin-auth-foot">Protected by Supabase Auth and server-side role checks. No service-role key is used in the browser.</small>
+    </section></div>}
     {searchOpen&&<div className="searchbar"><Search size={18}/><input autoFocus placeholder={bn?"পণ্য খুঁজুন...":"Search products..."} value={query} onChange={e=>setQuery(e.target.value)}/><button onClick={()=>{setSearchOpen(false);setQuery('')}}><X size={18}/></button></div>}
     <main>
       <section className="hero hero-editorial hero-product-led hero-carousel" aria-label={bn?"RAIFAORA পণ্যের বিভাগসমূহ":"RAIFAORA collection highlights"} aria-roledescription="carousel">
