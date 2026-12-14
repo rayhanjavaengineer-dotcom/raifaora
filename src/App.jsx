@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import raifaoraMonogram from './assets/raifaora-monogram.svg';
 import AdminDashboard from './AdminDashboard.jsx';
-import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Truck, ShieldCheck, Headphones, MessageCircle, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, Plus, Minus, Trash2, SlidersHorizontal, CheckCircle2, LogIn, LogOut, LockKeyhole, UserRound } from 'lucide-react';
+import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Truck, ShieldCheck, Headphones, MessageCircle, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, Plus, Minus, Trash2, SlidersHorizontal, CheckCircle2, LogIn, LogOut, UserRound } from 'lucide-react';
 
 const initialCategories = [
   { name: "All products", bn: "সব পণ্য" },
@@ -121,10 +121,10 @@ function App() {
   const adminRoutePath='/raifaora-control';
   const closeAdminPanel=()=>{
     setAdminPanelOpen(false);
-    if(window.location.pathname.replace(/\\/+$/,'')===adminRoutePath)window.history.replaceState({},'', '/');
+    if(window.location.pathname.replace(/\/+$/,'')===adminRoutePath)window.history.replaceState({},'', '/');
   };
   useEffect(()=>{
-    const syncAdminRoute=()=>setAdminPanelOpen(window.location.pathname.replace(/\\/+$/,'')===adminRoutePath);
+    const syncAdminRoute=()=>setAdminPanelOpen(window.location.pathname.replace(/\/+$/,'')===adminRoutePath);
     syncAdminRoute();
     window.addEventListener('popstate',syncAdminRoute);
     return()=>window.removeEventListener('popstate',syncAdminRoute);
@@ -211,7 +211,7 @@ function App() {
             localStorage.setItem('raifaora-auth-session',JSON.stringify(current));if(active)setAuthSession(current);
           }catch{localStorage.removeItem('raifaora-auth-session');if(active){setAuthSession(null);setAdminState('signed-out');}return;}
         }
-        if(active)await verifyAdminSession(current,window.location.pathname.replace(/\\/+$/,'')==='/raifaora-control');
+        if(active)await verifyAdminSession(current,window.location.pathname.replace(/\/+$/,'')==='/raifaora-control');
       }else if(active)setAdminState('signed-out');
     };
     finishAuth();
