@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import raifaoraMonogram from './assets/raifaora-monogram.svg';
 import AdminDashboard from './AdminDashboard.jsx';
-import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Truck, ShieldCheck, Headphones, MessageCircle, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, Plus, Minus, Trash2, SlidersHorizontal, CheckCircle2, LogIn, LogOut, UserRound } from 'lucide-react';
+import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Truck, ShieldCheck, Headphones, MessageCircle, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, Plus, Minus, Trash2, SlidersHorizontal, CheckCircle2, LogIn, LogOut, UserRound, LockKeyhole } from 'lucide-react';
 
 const initialCategories = [
   { name: "All products", bn: "সব পণ্য" },
@@ -174,7 +174,7 @@ function App() {
   const signOutAdmin=async()=>{
     const token=authSession?.access_token;
     try{if(token)await fetch(supabaseUrl+'/auth/v1/logout',{method:'POST',headers:authHeaders(token)});}catch{/* local sign-out still clears this browser session */}
-    localStorage.removeItem('raifaora-auth-session');setAuthSession(null);setAdminState('signed-out');setAdminPanelOpen(false);setAuthMessage('');
+    localStorage.removeItem('raifaora-auth-session');setAuthSession(null);setAdminState('signed-out');setAdminPanelOpen(window.location.pathname.replace(/\\/+$/,'')===adminRoutePath);setAuthMessage('');
   };
   useEffect(()=>{
     let active=true;
@@ -381,6 +381,38 @@ function App() {
   const renderProductCard=(p)=><article className="product-card" key={p.id}><div className="product-image"><img src={photo(p.image,700)} alt={p.name} loading="lazy" decoding="async"/>{p.tag&&<span className="tag">{p.tag}</span>}<button className="quick-add" type="button" onClick={()=>add(p)} disabled={!p.stock}><span>{p.stock?"ADD TO BAG":"DEMO ONLY"}</span>{p.stock?<Plus size={17}/>:null}</button><button className={wishlist.includes(p.id)?'wish active':'wish'} type="button" aria-label={wishlist.includes(p.id)?'Remove from wishlist':'Add to wishlist'} aria-pressed={wishlist.includes(p.id)} onClick={()=>toggleWishlist(p)}><Heart size={17} fill={wishlist.includes(p.id)?'currentColor':'none'}/></button><button className="product-view-hint" type="button" onClick={()=>openProductDetails(p)}>VIEW DETAILS</button></div><div className="product-info"><div><span className="product-category">{p.category}</span><h3>{p.name}</h3><div className="product-card-rating">{reviewSummaries[p.id]?.review_count?<><span className="stars">★★★★★</span><b>{reviewSummaries[p.id].average_rating}</b><small>({reviewSummaries[p.id].review_count})</small></>:<small>{bn?'এখনো কোনো রিভিউ নেই':'No reviews yet'}</small>}</div><p className="product-desc">{p.description}</p></div><div className="price">{money(p.price)}{p.old&&<del>{money(p.old)}</del>}</div><button type="button" className="product-card-shop-now" disabled={!p.stock} aria-label={'Shop now: '+p.name} onClick={event=>{event.preventDefault();event.stopPropagation();openProductDetails(p);}}>{p.stock?"SHOP NOW":"OUT OF STOCK"} <ArrowRight size={15}/></button></div></article>;
 
   useEffect(()=>{document.documentElement.lang=bn?'bn':'en';},[bn]);
+  if(adminPanelOpen) return <div className="ra-admin-portal" role="application" aria-label="RAIFAORA Admin Control Center">
+    <div className="ra-admin-portal-glow ra-admin-portal-glow-one" aria-hidden="true"></div>
+    <div className="ra-admin-portal-glow ra-admin-portal-glow-two" aria-hidden="true"></div>
+    <header className="ra-admin-portal-bar">
+      <a className="ra-admin-portal-brand" href="/raifaora-control" aria-label="RAIFAORA Admin home">
+        <span className="ra-admin-portal-monogram">R</span>
+        <span><b>RAIFAORA</b><small>ADMIN CONTROL CENTER</small></span>
+      </a>
+      <div className="ra-admin-portal-secure"><ShieldCheck size={16}/> SECURE WORKSPACE <i></i> STAGING</div>
+    </header>
+    <main className="ra-admin-portal-main">
+      {adminState==='super-admin'||adminState==='admin'?
+        <AdminDashboard supabaseUrl={supabaseUrl} supabaseKey={supabaseKey} session={authSession} onSignOut={signOutAdmin}/>:
+        <section className="ra-admin-login-card" aria-labelledby="ra-admin-login-title">
+          <div className="ra-admin-login-emblem"><ShieldCheck size={30}/></div>
+          <span className="ra-admin-login-kicker">PRIVATE ADMINISTRATOR ACCESS</span>
+          <h1 id="ra-admin-login-title">Welcome to your<br/><em>control center.</em></h1>
+          <p>Manage your RAIFAORA store from one secure workspace.</p>
+          {authSession?.user?.email&&<div className="ra-admin-login-account"><UserRound size={16}/>{authSession.user.email}</div>}
+          <button className="ra-admin-login-google" type="button" onClick={startGoogleSignIn} disabled={authBusy}>
+            <LogIn size={18}/>{authBusy?'CONNECTING SECURELY…':'CONTINUE WITH GOOGLE'}<ArrowRight size={17}/>
+          </button>
+          {authMessage&&<div className="ra-admin-login-message" role="alert">{authMessage}</div>}
+          {adminState==='denied'&&<p className="ra-admin-login-help">This account is not on the active Admin Allowlist. Contact the Super Admin.</p>}
+          {authBusy&&<p className="ra-admin-login-progress">Secure authentication in progress…</p>}
+          <div className="ra-admin-login-divider"><span></span>PROTECTED SESSION<span></span></div>
+          <small className="ra-admin-login-foot"><LockKeyhole size={13}/> Supabase Auth · Server-side role verification · No public admin registration</small>
+        </section>}
+    </main>
+    <footer className="ra-admin-portal-footer"><span>© {new Date().getFullYear()} RAIFAORA</span><span>THOUGHTFULLY CHOSEN. JOYFULLY YOURS.</span><span>STAGING ENVIRONMENT · NOT LIVE</span></footer>
+  </div>;
+
   return <div className={bn?'site lang-bn':'site'}>
     <div className="announcement" aria-label="RAIFAORA brand promise"><span className="announcement-en">THOUGHTFULLY CHOSEN. JOYFULLY YOURS.</span><i aria-hidden="true"></i><span className="announcement-bn">যত্নে বেছে নেওয়া, আপনার আনন্দের জন্য।</span></div>
     <header className="header premium-header">
