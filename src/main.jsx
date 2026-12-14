@@ -4,6 +4,7 @@ import App from './App.jsx';
 import './style.css';
 import './product-experience.css';
 import './brand-system.css';
+import './hero-luxury.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
