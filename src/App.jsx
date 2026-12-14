@@ -371,6 +371,18 @@ function App() {
       <div className="actions"><button className="admin-access-trigger" type="button" onClick={()=>setAdminPanelOpen(true)} aria-label="Admin sign in"><LockKeyhole size={16}/><span>ADMIN</span></button><button className="language-switch" type="button" onClick={()=>setLang(current=>current==='EN'?'বাং':'EN')} aria-label={bn?"Switch language to English":"Switch language to Bangla"}><span className={!bn?"selected":""}>EN</span><i aria-hidden="true"></i><span className={bn?"selected":""}>বাংলা</span></button><button className="icon-btn search-action" onClick={()=>setSearchOpen(!searchOpen)} aria-label="Search"><Search/></button><button className="icon-btn wishlist-action" onClick={()=>setWishlistOpen(true)} aria-label={'Wishlist, '+wishlist.length+' saved products'}><Heart/>{wishlist.length>0&&<i>{wishlist.length}</i>}</button><button className="icon-btn bag" onClick={()=>setCartOpen(true)} aria-label={'Shopping bag, '+count+' items'}><ShoppingBag/>{count>0&&<i>{count}</i>}</button></div>
     </header>
 
+    <section className="top-trust-bar" aria-label={bn?"RAIFAORA-এর সেবাসমূহ":"RAIFAORA service promises"}>
+      <div className="top-trust-inner">
+        <div className="top-trust-item"><span className="top-trust-icon"><Truck size={19}/></span><span className="top-trust-copy"><b>{bn?"সারা দেশে ডেলিভারি":"Nationwide Delivery"}</b><small>{bn?"বাংলাদেশজুড়ে":"Across Bangladesh"}</small></span></div>
+        <span className="top-trust-divider" aria-hidden="true"></span>
+        <div className="top-trust-item"><span className="top-trust-icon"><ShieldCheck size={19}/></span><span className="top-trust-copy"><b>{bn?"নিরাপদ অর্ডার তথ্য":"Secure Order Details"}</b><small>{bn?"গ্রাহককে অগ্রাধিকার":"Customer-first service"}</small></span></div>
+        <span className="top-trust-divider" aria-hidden="true"></span>
+        <div className="top-trust-item"><span className="top-trust-icon"><Heart size={19}/></span><span className="top-trust-copy"><b>{bn?"দৈনন্দিন জীবনের জন্য":"Made for Living"}</b><small>{bn?"প্রতিদিনের প্রয়োজনীয় পণ্য":"Everyday essentials"}</small></span></div>
+        <span className="top-trust-divider" aria-hidden="true"></span>
+        <div className="top-trust-item"><span className="top-trust-icon"><Headphones size={19}/></span><span className="top-trust-copy"><b>{bn?"সহায়তায় পাশে আছি":"Here to Help"}</b><small>{bn?"বন্ধুত্বপূর্ণ গ্রাহকসেবা":"Friendly support"}</small></span></div>
+      </div>
+    </section>
+
     {adminPanelOpen&&<div className="shop-overlay admin-auth-overlay" role="dialog" aria-modal="true" aria-label="RAIFAORA Admin access"><section className={adminState==='super-admin'||adminState==='admin'?"admin-auth-panel admin-auth-panel-dashboard":"admin-auth-panel"}>
       <button className="admin-auth-close" type="button" onClick={()=>setAdminPanelOpen(false)} aria-label="Close admin panel"><X size={20}/></button>
       <span className="eyebrow">RAIFAORA · SECURE ADMIN</span><h2>Admin access</h2>
@@ -415,7 +427,7 @@ function App() {
 
       {products.some(p=>p.old&&p.old>p.price&&p.stock>0)&&<section className="section offers-section"><div className="section-head"><div><span className="eyebrow">A LITTLE SOMETHING EXTRA</span><h2>{bn?<>বিশেষ <em>অফার</em></>:<>Special <em>Offers</em></>}</h2><p>{bn?"আপনার জন্য বাছাই করা বিশেষ কিছু পণ্য।":"Thoughtful finds, selected for a little something extra."}</p></div><span className="offer-mark">{bn?"যাচাইকৃত ছাড়":"VERIFIED SAVINGS"}</span></div><div className="product-grid curated-grid">{products.filter(p=>p.old&&p.old>p.price&&p.stock>0).slice(0,5).map(p=>renderProductCard(p))}</div></section>}
 
-      <section className="promise"><div><Truck/><span><b>{bn?"সারা দেশে ডেলিভারি":"Nationwide Delivery"}</b><small>{bn?"বাংলাদেশজুড়ে":"Across Bangladesh"}</small></span></div><div><ShieldCheck/><span><b>{bn?"নিরাপদ অর্ডার তথ্য":"Secure Order Details"}</b><small>{bn?"গ্রাহককে অগ্রাধিকার":"Customer-first service"}</small></span></div><div><Heart/><span><b>{bn?"দৈনন্দিন জীবনের জন্য":"Made for Living"}</b><small>{bn?"প্রতিদিনের প্রয়োজনীয় পণ্য":"Everyday essentials"}</small></span></div><div><Headphones/><span><b>{bn?"সহায়তায় পাশে আছি":"Here to Help"}</b><small>{bn?"বন্ধুত্বপূর্ণ গ্রাহকসেবা":"Friendly support"}</small></span></div></section>
+
 
       <section className="story story-bengal story-product-led" id="story"><div className="story-copy"><span className="eyebrow">{bn?'আমাদের অঙ্গীকার · আপনার দৈনন্দিন জীবন':'OUR PROMISE · EVERYDAY LIVING'}</span><h2>{bn?<>যা প্রয়োজন,<br/>তা-ই হোক <em>সেরা পছন্দ।</em></>:<>Less noise.<br/><em>Better choices.</em></>}</h2><p>{bn?'RAIFAORA-তে আমরা গুরুত্ব দিই আপনার বাস্তব প্রয়োজনকে। কিচেন, বেডরুম, ফ্যাশন ও শিশুদের ব্যবহার্য পণ্য—প্রতিটি পণ্যের ছবি, বিবরণ, দাম ও মজুত যাচাই করেই সংগ্রহে যুক্ত করা হবে।':'RAIFAORA is focused on useful products for real everyday life. Kitchen, bedroom, fashion and kids’ essentials will appear here only when their product details, images, prices and availability are ready to be verified.'}</p><p className="bangla">{bn?'কোনো অপ্রাসঙ্গিক ছবি নয়, কোনো কাল্পনিক পণ্য নয়—শুধু আমাদের প্রকৃত সংগ্রহ, সঠিক তথ্যসহ।':'No unrelated stock imagery. No invented listings. Just our actual collection, presented with clear and accurate information.'}</p><a className="btn dark" href="#categories">{bn?'বিভাগ বেছে নিন':'SHOP BY DEPARTMENT'} <ArrowUpRight size={16}/></a></div><div className="story-product-seal" aria-hidden="true"><span>THOUGHTFULLY CHOSEN</span><img src={raifaoraMonogram} alt=""/><small>RAIFAORA · BANGLADESH</small></div></section>
 
