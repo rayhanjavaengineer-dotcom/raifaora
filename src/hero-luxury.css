@@ -75,3 +75,43 @@
 @media(prefers-reduced-motion:reduce){
  .hero-product-led.hero-carousel .hero-visual .hero-img,.hero-product-led.hero-carousel .hero-arrows button{transition:none!important}
 }
+
+
+/* Full-frame photography: show every image edge without cropping */
+.hero-product-led.hero-carousel .hero-visual{
+  background:#092b21!important;
+}
+.hero-product-led.hero-carousel .hero-visual .hero-img{
+  left:auto!important;
+  right:0!important;
+  width:64%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:none!important;
+  padding:0!important;
+  background:#092b21!important;
+}
+.hero-product-led.hero-carousel .hero-visual .hero-img.active{
+  transform:none!important;
+}
+@media(max-width:767px){
+  .hero-product-led.hero-carousel .hero-visual{
+    inset:0 0 auto!important;
+    height:45%!important;
+    background:#092b21!important;
+  }
+  .hero-product-led.hero-carousel .hero-visual .hero-img{
+    left:0!important;
+    right:0!important;
+    top:0!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    background:#092b21!important;
+  }
+  .hero-product-led.hero-carousel .hero-shade{
+    background:linear-gradient(0deg,rgba(4,24,18,.98),rgba(4,24,18,.88) 39%,rgba(4,24,18,.16) 70%,rgba(4,24,18,.04))!important;
+  }
+}
