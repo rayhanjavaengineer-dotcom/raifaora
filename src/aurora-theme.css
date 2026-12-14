@@ -943,3 +943,15 @@ img{max-width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){
   .checkout-panel-compact .payment-method-card{transition:none!important}
 }
+
+/* Mobile navigation must layer above the trust bar when the drawer is open */
+@media(max-width:767px){
+  .site .premium-header{
+    position:relative!important;
+    z-index:30!important;
+    isolation:isolate!important;
+  }
+  .site .premium-header>.nav{
+    z-index:31!important;
+  }
+}
