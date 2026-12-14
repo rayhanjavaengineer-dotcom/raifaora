@@ -17,6 +17,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const [error,setError]=useState('');
   const [notice,setNotice]=useState('');
   const [busyOrder,setBusyOrder]=useState('');
+  const [showArchivedOrders,setShowArchivedOrders]=useState(false);
   const [saving,setSaving]=useState(false);
   const [editorOpen,setEditorOpen]=useState(false);
   const [editingId,setEditingId]=useState('');
@@ -30,7 +31,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
     setLoading(true);setError('');
     try {
       const [or,pr,rr]=await Promise.all([
-        fetch(supabaseUrl+'/rest/v1/orders?select=id,order_code,customer_name,phone,district,area,address,note,items,subtotal,delivery_charge,total,status,payment_method,payment_status,created_at,is_demo&order=created_at.desc&limit=100',{headers}),
+        fetch(supabaseUrl+'/rest/v1/orders?select=id,order_code,customer_name,phone,district,area,address,note,items,subtotal,delivery_charge,total,status,payment_method,payment_status,created_at,is_demo,archived_at&order=created_at.desc&limit=200',{headers}),
         fetch(supabaseUrl+'/rest/v1/products?select=id,sku,name,category,price,old_price,stock,image,description,active,is_demo,archived_at,featured,sort_order&order=sort_order.asc,created_at.asc',{headers}),
         fetch(supabaseUrl+'/rest/v1/product_reviews?select=id,product_id,reviewer_name,rating,review_text,published,moderation_status,created_at&order=created_at.desc&limit=200',{headers})
       ]);
@@ -55,6 +56,23 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       if(rows[0])setOrders(current=>current.map(item=>item.id===order.id?rows[0]:item));
       setNotice('Order '+order.order_code+' updated successfully.');
     }catch(e){setError('অর্ডার আপডেট হয়নি: '+e.message);}
+    finally{setBusyOrder('');}
+  };
+
+  const archiveOrder = async(order, archived)=>{
+    const action=archived?'Restore':'Archive';
+    if(!window.confirm(`${action} order ${order.order_code||order.id}? ${archived?'এটি Active Orders-এ ফিরে আসবে।':'অর্ডারটি মুছে যাবে না; Archived Orders-এ থাকবে।'}`))return;
+    setBusyOrder(order.id);setError('');setNotice('');
+    try{
+      const response=await fetch(supabaseUrl+'/rest/v1/orders?id=eq.'+encodeURIComponent(order.id),{
+        method:'PATCH',headers:{...headers,Prefer:'return=representation'},
+        body:JSON.stringify({archived_at:archived?null:new Date().toISOString()})
+      });
+      if(!response.ok)throw new Error((await response.text()).slice(0,240)||'Order archive update failed');
+      const rows=await response.json();
+      if(rows[0])setOrders(current=>current.map(item=>item.id===order.id?rows[0]:item));
+      setNotice(archived?'অর্ডারটি Restore করা হয়েছে।':'অর্ডারটি Archive করা হয়েছে।');
+    }catch(e){setError('অর্ডার Archive/Restore হয়নি: '+e.message);}
     finally{setBusyOrder('');}
   };
 
@@ -145,7 +163,10 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const activeProducts=products.filter(p=>p.active&&!p.archived_at&&!p.is_demo);
   const managedProducts=products.filter(p=>!p.is_demo);
   const filteredProducts=managedProducts.filter(p=>[p.name,p.sku,p.category].some(v=>String(v||'').toLowerCase().includes(search.toLowerCase())));
-  const visibleOrders=tab==='orders'?orders:orders.slice(0,6);
+  const activeOrders=orders.filter(o=>!o.archived_at);
+  const archivedOrders=orders.filter(o=>!!o.archived_at);
+  const orderQueue=showArchivedOrders?archivedOrders:activeOrders;
+  const visibleOrders=tab==='orders'?activeOrders:activeOrders.slice(0,6);
 
   return <section className="ra-admin-dashboard">
     <header className="ra-admin-head">
@@ -161,14 +182,14 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       {tab==='overview'&&<div className="ra-admin-overview">
         <div className="ra-admin-stats">
           <article><span>ACTIVE PRODUCTS</span><strong>{activeProducts.length}</strong><small>Verified storefront rows</small></article>
-          <article><span>TOTAL ORDERS</span><strong>{orders.length}</strong><small>Latest 100 orders</small></article>
+          <article><span>ACTIVE ORDERS</span><strong>{activeOrders.length}</strong><small>{archivedOrders.length} archived</small></article>
           <article><span>PENDING ORDERS</span><strong>{pending}</strong><small>Awaiting confirmation</small></article>
           <article><span>ORDER VALUE</span><strong>{money(revenue)}</strong><small>Confirmed to delivered</small></article>
         </div>
         <div className="ra-admin-section-title"><div><span>ORDER OPERATIONS</span><h3>Recent orders</h3></div><button onClick={()=>setTab('orders')}>View all orders →</button></div>
-        {orders.length?visibleOrders.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})}/>):<div className="ra-admin-empty">এখনো কোনো অর্ডার নেই। Staging storefront থেকে একটি test order করলে এখানে দেখা যাবে।</div>}
+        {activeOrders.length?visibleOrders.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})} onArchive={()=>archiveOrder(order,false)}/>):<div className="ra-admin-empty">এখনো কোনো অর্ডার নেই। Staging storefront থেকে একটি test order করলে এখানে দেখা যাবে।</div>}
       </div>}
-      {tab==='orders'&&<div className="ra-admin-overview"><div className="ra-admin-section-title"><div><span>ORDER QUEUE</span><h3>All recent orders</h3></div><small>{orders.length} records</small></div>{orders.length?orders.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})}/>):<div className="ra-admin-empty">কোনো অর্ডার পাওয়া যায়নি। আগে Staging website থেকে test order দিন।</div>}</div>}
+      {tab==='orders'&&<div className="ra-admin-overview"><div className="ra-admin-section-title"><div><span>ORDER QUEUE</span><h3>{showArchivedOrders?'Archived orders':'Active orders'}</h3></div><small>{orderQueue.length} records</small></div><div className="ra-admin-order-archive-tools"><button className={!showArchivedOrders?'active':''} onClick={()=>setShowArchivedOrders(false)}>Active Orders ({activeOrders.length})</button><button className={showArchivedOrders?'active':''} onClick={()=>setShowArchivedOrders(true)}>Archived Orders ({archivedOrders.length})</button></div>{orderQueue.length?orderQueue.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})} onArchive={()=>archiveOrder(order,false)} onRestore={()=>archiveOrder(order,true)}/>):<div className="ra-admin-empty">{showArchivedOrders?'কোনো Archived Order নেই।':'কোনো Active Order পাওয়া যায়নি।'}</div>}</div>}
       {tab==='reviews'&&<div className="ra-admin-overview">
         <div className="ra-admin-section-title"><div><span>CUSTOMER TRUST</span><h3>Review moderation</h3></div><small>{reviews.length} reviews · {reviews.filter(r=>r.moderation_status==='pending').length} pending</small></div>
         <div className="ra-admin-review-list">
@@ -212,12 +233,13 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   </section>;
 }
 
-function OrderCard({order,busy,onStatus,onPayment}){
+function OrderCard({order,busy,onStatus,onPayment,onArchive,onRestore}){
   const lines=Array.isArray(order.items)?order.items:[];
   return <article className="ra-admin-order">
     <div className="ra-admin-order-top"><div><span className="ra-admin-order-code">{order.order_code||order.id}</span><small>{date(order.created_at)} {order.is_demo?'· DEMO':''}</small></div><strong>{money(order.total)}</strong></div>
     <div className="ra-admin-order-customer"><b>{order.customer_name}</b><span>{order.phone}</span><span>{[order.area,order.district].filter(Boolean).join(', ')}</span><p>{order.address}</p></div>
     <div className="ra-admin-order-items">{lines.map((line,index)=><span key={index}>{line.name} × {line.quantity} · {money(line.unit_price*line.quantity)}</span>)}</div>
     <div className="ra-admin-order-controls"><label>Order status<select disabled={busy} value={order.status} onChange={e=>onStatus(e.target.value)}>{statuses.map(s=><option key={s} value={s}>{s.toUpperCase()}</option>)}</select></label><label>Payment<select disabled={busy} value={order.payment_status||'pending'} onChange={e=>onPayment(e.target.value)}>{['pending','paid','failed','partially_refunded','refunded'].map(s=><option key={s} value={s}>{s.replaceAll('_',' ').toUpperCase()}</option>)}</select></label><span>{order.payment_method?.toUpperCase()||'—'} · Subtotal {money(order.subtotal)}</span></div>
+    <div className="ra-admin-order-archive-action">{order.archived_at?<button disabled={busy} onClick={onRestore}>↶ Restore Order</button>:<button className="danger" disabled={busy} onClick={onArchive}>Archive Order</button>}</div>
   </article>;
 }
