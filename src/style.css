@@ -986,3 +986,10 @@ main{overflow:clip}
   .admin-access-trigger{min-height:34px;padding:0 8px;gap:4px;font-size:8px;letter-spacing:.7px}
   .admin-access-trigger svg{width:13px;height:13px}
 }
+
+/* FIX: fixed product/checkout dialogs must not be clipped by the storefront shell.
+   Keep horizontal overflow controlled at the page level while allowing overlays
+   to escape the .site wrapper and cover the viewport. */
+.site{
+  overflow:visible!important;
+}
