@@ -967,3 +967,18 @@ img{max-width:100%;height:auto}
 .ra-store-maintenance-contact{padding:13px 18px;border:1px solid rgba(224,197,128,.3);border-radius:10px;color:#d9e1d7;font-size:12px}
 .ra-store-maintenance-contact a{color:#f0d68f;font-weight:800;text-decoration:none}
 .ra-store-maintenance>small{margin-top:24px;color:#9fb0a3;font-size:8px;letter-spacing:.18em}
+
+
+/* Published customer-facing policy/content pages */
+.ra-public-page{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 90% 5%,rgba(211,184,119,.12),transparent 35%),#f7f5ef;color:#1d3429}
+.ra-public-page>header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px clamp(20px,6vw,80px);border-bottom:1px solid #e8e1d2;background:rgba(255,255,255,.84)}
+.ra-public-page>header>a:last-child{color:#315b43;text-decoration:none;font-size:12px;font-weight:700}
+.ra-public-page-brand{display:flex;align-items:center;gap:10px;color:#173e2c;text-decoration:none;font:700 16px Georgia,serif;letter-spacing:.12em}
+.ra-public-page-brand span{display:grid;place-items:center;width:36px;height:36px;border:1px solid #c8a85e;border-radius:11px;color:#a27e35;font:italic 600 23px Georgia,serif}
+.ra-public-page>article{width:min(820px,calc(100% - 40px));margin:clamp(46px,8vh,90px) auto;flex:1;padding:clamp(26px,5vw,56px);border:1px solid #e9e2d5;border-radius:18px;background:#fff;box-shadow:0 22px 70px rgba(33,57,43,.06)}
+.ra-public-page-kicker{color:#9b7b3e;font-size:9px;font-weight:800;letter-spacing:.2em}
+.ra-public-page h1{margin:18px 0 28px;color:#183c2b;font:500 clamp(32px,6vw,48px)/1.12 Georgia,serif}
+.ra-public-page-content{white-space:pre-wrap;overflow-wrap:anywhere;color:#49574e;font-size:15px;line-height:1.95}
+.ra-public-page article>small{display:block;margin-top:34px;color:#8a918a;font-size:10px}
+.ra-public-page>footer{padding:24px;text-align:center;border-top:1px solid #e8e1d2;color:#78877b;font-size:9px;letter-spacing:.12em}
+@media(max-width:600px){.ra-public-page>header{padding:16px 18px}.ra-public-page>article{margin:28px auto;padding:24px 20px}.ra-public-page-content{font-size:14px}}
