@@ -120,7 +120,8 @@ function App() {
   const [authMessage,setAuthMessage]=useState('');
   const authHeaders=(token)=>({apikey:supabaseKey,Authorization:'Bearer '+token,'Content-Type':'application/json'});
   const verifyAdminSession=async(session)=>{
-    if(!session?.access_token||!supabaseUrl||!supabaseKey){setAdminState('signed-out');return;}
+    setAdminPanelOpen(true);
+    if(!session?.access_token||!supabaseUrl||!supabaseKey){setAdminState('signed-out');setAuthMessage('Admin sign-in session পাওয়া যায়নি। আবার Google দিয়ে sign in করুন।');return;}
     try{
       const [userResponse,adminResponse,superResponse]=await Promise.all([
         fetch(supabaseUrl+'/auth/v1/user',{headers:authHeaders(session.access_token)}),
@@ -129,12 +130,19 @@ function App() {
       ]);
       if(!userResponse.ok)throw new Error('Your sign-in session is no longer valid. Please sign in again.');
       const user=await userResponse.json();
-      const admin=adminResponse.ok?await adminResponse.json():false;
+      if(!adminResponse.ok){
+        const detail=(await adminResponse.text()).slice(0,240);
+        throw new Error('Admin Allowlist যাচাই করা যায়নি ('+adminResponse.status+'). '+detail);
+      }
+      const admin=await adminResponse.json();
       const superAdmin=superResponse.ok?await superResponse.json():false;
-      if(!admin){setAdminState('denied');setAuthMessage('এই Google account-টি RAIFAORA Admin Allowlist-এ সক্রিয় নেই।');return;}
+      if(!admin){
+        const next={...session,user};localStorage.setItem('raifaora-auth-session',JSON.stringify(next));setAuthSession(next);
+        setAdminState('denied');setAuthMessage('এই Google account-টি RAIFAORA Admin Allowlist-এ সক্রিয় নেই।');
+        return;
+      }
       const next={...session,user,role:superAdmin?'super_admin':'admin'};localStorage.setItem('raifaora-auth-session',JSON.stringify(next));setAuthSession(next);
       setAdminState(superAdmin?'super-admin':'admin');
-      setAdminPanelOpen(true);
       setAuthMessage('');
     }catch(error){setAdminState('error');setAuthMessage(error.message||'Admin access যাচাই করা যায়নি।');}
   };
@@ -163,12 +171,12 @@ function App() {
       const params=new URLSearchParams(window.location.search);
       const code=params.get('code');
       const oauthError=params.get('error_description')||params.get('error');
-      if(oauthError){window.history.replaceState({},'',window.location.pathname+window.location.hash);if(active){setAdminState('error');setAuthMessage(decodeURIComponent(oauthError.replace(/\\+/g,' ')));}return;}
+      if(oauthError){window.history.replaceState({},'',window.location.pathname+window.location.hash);if(active){setAdminPanelOpen(true);setAdminState('error');setAuthMessage(decodeURIComponent(oauthError.replace(/\\+/g,' ')));}return;}
       if(code){
         const verifier=sessionStorage.getItem('raifaora-pkce-verifier');
         sessionStorage.removeItem('raifaora-pkce-verifier');
         window.history.replaceState({},'',window.location.pathname+window.location.hash);
-        if(!verifier){setAdminState('error');setAuthMessage('নিরাপদ sign-in verifier পাওয়া যায়নি। আবার চেষ্টা করুন।');return;}
+        if(!verifier){setAdminPanelOpen(true);setAdminState('error');setAuthMessage('নিরাপদ sign-in verifier পাওয়া যায়নি। আবার চেষ্টা করুন।');return;}
         setAuthBusy(true);
         try{
           const response=await fetch(supabaseUrl+'/auth/v1/token?grant_type=pkce',{method:'POST',headers:{apikey:supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({auth_code:code,code_verifier:verifier})});
@@ -177,7 +185,7 @@ function App() {
           const next={...data,expires_at:Math.floor(Date.now()/1000)+(Number(data.expires_in)||3600)};
           localStorage.setItem('raifaora-auth-session',JSON.stringify(next));
           if(active){setAuthSession(next);await verifyAdminSession(next);}
-        }catch(error){if(active){setAdminState('error');setAuthMessage(error.message);}}
+        }catch(error){if(active){setAdminPanelOpen(true);setAdminState('error');setAuthMessage(error.message);}}
         finally{if(active)setAuthBusy(false);}
         return;
       }
