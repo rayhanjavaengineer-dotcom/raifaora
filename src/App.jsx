@@ -118,6 +118,7 @@ function App() {
       if(!admin){setAdminState('denied');setAuthMessage('এই Google account-টি RAIFAORA Admin Allowlist-এ সক্রিয় নেই।');return;}
       const next={...session,user,role:superAdmin?'super_admin':'admin'};localStorage.setItem('raifaora-auth-session',JSON.stringify(next));setAuthSession(next);
       setAdminState(superAdmin?'super-admin':'admin');
+      setAdminPanelOpen(true);
       setAuthMessage('');
     }catch(error){setAdminState('error');setAuthMessage(error.message||'Admin access যাচাই করা যায়নি।');}
   };
