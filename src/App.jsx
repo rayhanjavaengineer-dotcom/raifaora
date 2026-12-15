@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import raifaoraMonogram from './assets/raifaora-monogram.svg';
 import AdminDashboard from './AdminDashboard.jsx';
-import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Truck, ShieldCheck, Headphones, MessageCircle, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, Plus, Minus, Trash2, SlidersHorizontal, CheckCircle2, LogIn, LogOut, UserRound, LockKeyhole } from 'lucide-react';
+import { Search, ShoppingBag, Menu, X, ArrowRight, ArrowUpRight, Heart, Truck, ShieldCheck, Headphones, MessageCircle, ChevronDown, ChevronLeft, ChevronRight, Pause, Play, Plus, Minus, Trash2, SlidersHorizontal, CheckCircle2, LogIn, LogOut, UserRound, LockKeyhole, Home, LayoutGrid } from 'lucide-react';
 
 const initialCategories = [
   { name: "All products", bn: "সব পণ্য" },
@@ -450,7 +450,7 @@ function App() {
   </div>;
 
   return <div className={bn?'site lang-bn':'site'}>
-    <div className="announcement" aria-label="RAIFAORA brand promise"><span className="announcement-en">THOUGHTFULLY CHOSEN. JOYFULLY YOURS.</span><i aria-hidden="true"></i><span className="announcement-bn">যত্নে বেছে নেওয়া, আপনার আনন্দের জন্য।</span></div>
+    <div className="announcement" id="top" aria-label="RAIFAORA brand promise"><span className="announcement-en">THOUGHTFULLY CHOSEN. JOYFULLY YOURS.</span><i aria-hidden="true"></i><span className="announcement-bn">যত্নে বেছে নেওয়া, আপনার আনন্দের জন্য।</span></div>
     <header className="header premium-header">
       <button className="icon-btn mobile-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label={bn?"মেনু খুলুন বা বন্ধ করুন":"Toggle menu"}>{menuOpen?<X/>:<Menu/>}</button>
       <a className="brand" href="#" aria-label={bn?"RAIFAORA হোম":"RAIFAORA home"}><span className="brand-emblem"><img className="brand-monogram" src={raifaoraMonogram} alt="RAIFAORA R monogram"/><span className="brand-emblem-glint" aria-hidden="true"></span></span><span className="brand-name">RAIFAORA<small>SMART SHOPPING. BETTER LIVING.</small></span></a>
@@ -520,6 +520,13 @@ function App() {
 
       <section className="newsletter" id="contact"><div><span className="eyebrow light">{bn?"যোগাযোগ রাখুন":"LET’S STAY CONNECTED"}</span><h2>{bn?<>সুন্দর কিছু <em>আসছে শিগগিরই।</em></>:<>Something good is <em>on its way.</em></>}</h2><p>{bn?"পণ্য সম্পর্কে জানতে বা অর্ডারের সহায়তায় সরাসরি যোগাযোগ করুন।":"For product enquiries and order support, reach us directly."}</p></div><div className="contact-actions support-cards"><a className="support-card support-call" href={'tel:+'+supportPhoneIntl}><span className="support-icon"><Headphones size={20}/></span><span><small>{bn?"গ্রাহক সহায়তা":"CUSTOMER HELPLINE"}</small><b>{supportPhoneRaw}</b><em>{bn?"অর্ডারের সহায়তায় কল করুন":"Call for order assistance"}</em></span><ArrowUpRight size={17}/></a><a className="support-card support-whatsapp" href={'https://wa.me/'+whatsappIntl} target="_blank" rel="noreferrer"><span className="support-icon"><MessageCircle size={20}/></span><span><small>{bn?"অফিশিয়াল হোয়াটসঅ্যাপ":"OFFICIAL WHATSAPP"}</small><b>{whatsappRaw}</b><em>{bn?"আমাদের সাপোর্ট টিমের সঙ্গে কথা বলুন":"Chat with our support team"}</em></span><ArrowUpRight size={17}/></a></div></section>
     </main>
+    <nav className="mobile-bottom-nav" aria-label={bn?"মোবাইল নেভিগেশন":"Mobile navigation"}>
+      <a className="mobile-bottom-item" href="#top" aria-label={bn?"হোম":"Home"}><Home size={20}/><span>{bn?"হোম":"HOME"}</span></a>
+      <button className={menuOpen?"mobile-bottom-item active":"mobile-bottom-item"} type="button" onClick={()=>{setMenuOpen(value=>!value);setSearchOpen(false);}} aria-label={bn?"মেনু":"Menu"} aria-expanded={menuOpen}><LayoutGrid size={20}/><span>{bn?"মেনু":"MENU"}</span></button>
+      <button className="mobile-bottom-item mobile-bottom-cart" type="button" onClick={()=>{setCartOpen(true);setMenuOpen(false);}} aria-label={(bn?"কার্ট, ":"Cart, ")+count+(bn?"টি পণ্য":" items")}><ShoppingBag size={20}/>{count>0&&<i>{count}</i>}<span>{bn?"কার্ট":"CART"}</span></button>
+      <button className="mobile-bottom-item" type="button" onClick={()=>{setSearchOpen(value=>!value);setMenuOpen(false);}} aria-label={bn?"পণ্য খুঁজুন":"Search"} aria-expanded={searchOpen}><Search size={20}/><span>{bn?"খুঁজুন":"SEARCH"}</span></button>
+      <a className="mobile-bottom-item" href="#contact" aria-label={bn?"সহায়তা ও যোগাযোগ":"Help and contact"}><Headphones size={20}/><span>{bn?"সহায়তা":"HELP"}</span></a>
+    </nav>
     <footer className="premium-footer">
   <div className="footer-main">
     <div className="footer-brand-block">
