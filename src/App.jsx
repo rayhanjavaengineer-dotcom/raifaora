@@ -130,7 +130,7 @@ function App() {
     if(heroPaused)return;
     const timer=window.setTimeout(()=>{
       setHeroIndex(current=>(current+1)%heroSlides.length);
-    },5000);
+    },2000);
     return ()=>window.clearTimeout(timer);
   },[heroPaused,heroIndex,heroSlides.length]);
   const supabaseUrl=import.meta.env.VITE_SUPABASE_URL;
