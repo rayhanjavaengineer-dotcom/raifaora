@@ -342,7 +342,7 @@ function App() {
     if(sort==='name') list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
     if(sort==='featured') list=[...list].sort((a,b)=>Number(b.featured)-Number(a.featured)||a.sortOrder-b.sortOrder);
     return list;
-  },[query,category,sort,featuredOnly]);
+  },[products,query,category,sort,featuredOnly]);
   const count=cart.reduce((n,x)=>n+x.qty,0), subtotal=cart.reduce((n,x)=>n+x.price*x.qty,0);
   const deliverySettings=storeSettings.delivery_settings||{};
   const freeDeliveryMinimum=deliverySettings.free_delivery_minimum==null?null:Number(deliverySettings.free_delivery_minimum);
