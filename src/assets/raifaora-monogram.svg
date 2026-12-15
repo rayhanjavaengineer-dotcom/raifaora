@@ -1,45 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
-<title id="title">RAIFAORA Signature Emblem</title>
-<desc id="desc">An elegant RA ligature inside a refined emerald and champagne-gold medallion, with subtle Jamdani-inspired geometry and a lotus accent.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-labelledby="title desc">
+<title id="title">RAIFAORA Signature Shopping Emblem</title>
+<desc id="desc">A custom flat-vector emerald shopping bag emblem with champagne-gold detailing and refined illustrations representing kitchen, bedroom and living, women's fashion, men's fashion, and kids and baby.</desc>
 <defs>
- <linearGradient id="gold" x1="58" y1="30" x2="264" y2="292" gradientUnits="userSpaceOnUse"><stop stop-color="#fff0c4"/><stop offset=".28" stop-color="#d8b86d"/><stop offset=".62" stop-color="#a77a32"/><stop offset="1" stop-color="#f3dfa2"/></linearGradient>
- <linearGradient id="green" x1="75" y1="34" x2="246" y2="286" gradientUnits="userSpaceOnUse"><stop stop-color="#17634a"/><stop offset=".5" stop-color="#0b3c2e"/><stop offset="1" stop-color="#06271e"/></linearGradient>
- <linearGradient id="ivory" x1="90" y1="80" x2="235" y2="240" gradientUnits="userSpaceOnUse"><stop stop-color="#fff9e9"/><stop offset="1" stop-color="#e8d8ad"/></linearGradient>
- <pattern id="weave" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M9 1 16 9 9 17 2 9Z" fill="none" stroke="#d8bd78" stroke-width=".8" opacity=".62"/><circle cx="9" cy="9" r="1.25" fill="#e8d49a"/></pattern>
- <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
- <radialGradient id="ambient"><stop offset="0" stop-color="#d8b86d" stop-opacity=".26"/><stop offset=".58" stop-color="#17634a" stop-opacity=".16"/><stop offset="1" stop-color="#17634a" stop-opacity="0"/></radialGradient>
- <linearGradient id="motionGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c4" stop-opacity=".08"/><stop offset=".48" stop-color="#e5c77c" stop-opacity=".7"/><stop offset="1" stop-color="#fff0c4" stop-opacity=".08"/></linearGradient>
- <style>
-  .ambient-pulse{transform-origin:160px 154px;animation:ambientPulse 7s ease-in-out infinite}
-  .orbit{transform-origin:160px 154px;animation:orbit 32s linear infinite}
-  .light-sweep{transform-origin:160px 154px;animation:lightSweep 9s ease-in-out infinite}
-  @keyframes ambientPulse{0%,100%{opacity:.48;transform:scale(.96)}50%{opacity:.9;transform:scale(1.04)}}
-  @keyframes orbit{to{transform:rotate(360deg)}}
-  @keyframes lightSweep{0%,100%{opacity:.08}50%{opacity:.42}}
-  @media(prefers-reduced-motion:reduce){.ambient-pulse,.orbit,.light-sweep{animation:none}}
- </style>
+  <linearGradient id="gold" x1="70" y1="42" x2="348" y2="365" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#F4E2B4"/><stop offset=".48" stop-color="#C5A15B"/><stop offset="1" stop-color="#E8D29B"/>
+  </linearGradient>
+  <linearGradient id="emerald" x1="75" y1="82" x2="342" y2="354" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#174C3B"/><stop offset="1" stop-color="#082D23"/>
+  </linearGradient>
+  <linearGradient id="ivory" x1="130" y1="110" x2="290" y2="300" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#FFFDF6"/><stop offset="1" stop-color="#EDE4D1"/>
+  </linearGradient>
 </defs>
-<circle class="ambient-pulse" cx="160" cy="154" r="155" fill="url(#ambient)"/>
-<circle cx="160" cy="164" r="139" fill="#071f19" opacity=".13" filter="url(#shadow)"/>
-<circle cx="160" cy="154" r="137" fill="url(#green)" stroke="url(#gold)" stroke-width="3"/>
-<circle cx="160" cy="154" r="125" fill="none" stroke="#d9bd78" stroke-width="1.2" opacity=".9"/>
-<circle class="orbit" cx="160" cy="154" r="116" fill="none" stroke="url(#motionGold)" stroke-width="1.1" stroke-dasharray="18 13 3 13" opacity=".72"/>
-<circle cx="160" cy="154" r="116" fill="none" stroke="#d9bd78" stroke-width=".7" stroke-dasharray="1.5 5" opacity=".8"/>
-<circle class="light-sweep" cx="160" cy="154" r="131" fill="none" stroke="url(#motionGold)" stroke-width="4" stroke-dasharray="68 760" stroke-linecap="round"/>
-<path d="M160 35 169 48 160 61 151 48Z M160 247 169 260 160 273 151 260Z M41 154 54 145 67 154 54 163Z M253 154 266 145 279 154 266 163Z" fill="url(#gold)"/>
-<path d="M70 64h180v180H70z" fill="url(#weave)" opacity=".24"/>
-<!-- Interwoven R/A ligature -->
-<path d="M103 224V91h64c39 0 62 20 62 54 0 25-13 43-37 50l44 58h-39l-39-53h-21v53h-34Zm34-82h29c19 0 29-8 29-24s-10-24-29-24h-29v48Z" fill="url(#ivory)"/>
-<path d="m124 222 58-126 58 126h-37l-21-49-22 49h-36Z" fill="url(#green)" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round"/>
-<path d="m182 96 58 126" fill="none" stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M151 173h55" stroke="#d9bd78" stroke-width="2" opacity=".9"/>
-<!-- Lotus / heritage accent -->
-<g transform="translate(160 42)">
- <path d="M0 0c-12 11-13 21 0 29 13-8 12-18 0-29Z" fill="url(#gold)"/>
- <path d="M-2 12c-18-4-25 2-23 14 12 4 20-1 23-14Z" fill="#4c9478"/>
- <path d="M2 12c18-4 25 2 23 14-12 4-20-1-23-14Z" fill="#4c9478"/>
- <path d="M-13 28h26" stroke="url(#gold)" stroke-width="1.5" stroke-linecap="round"/>
+<!-- Shopping-bag handle -->
+<path d="M151 113V91c0-39 26-66 59-66s59 27 59 66v22" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round"/>
+<path d="M151 111V91c0-30 22-51 59-51s59 21 59 51v20" fill="none" stroke="#F8EBCB" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>
+<!-- Main bag silhouette -->
+<path d="M78 111h264l22 249H56l22-249Z" fill="url(#emerald)" stroke="url(#gold)" stroke-width="8" stroke-linejoin="round"/>
+<path d="M91 126h238l18 218H73l18-218Z" fill="none" stroke="#E6D2A1" stroke-width="1.8"/>
+<!-- top inset -->
+<path d="M105 143h210v14H105z" fill="#0A2B22" stroke="#C9A45E" stroke-width="1.5"/>
+<!-- soft display panel -->
+<path d="M96 172c0-10 8-18 18-18h192c10 0 18 8 18 18v144H96V172Z" fill="#F7F2E6" stroke="#D6B978" stroke-width="2"/>
+<!-- kitchen: pot and pan -->
+<g stroke="#9A7A3F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M111 240h70l-5 36h-60l-5-36Z" fill="#D9E0D9"/>
+  <path d="M106 239h80M121 232h50M132 226h27" fill="none"/>
+  <path d="M117 247h-9M175 247h9" fill="none"/>
+  <path d="M120 281h54" fill="none"/>
+  <path d="M180 267c10-7 21-7 31 0l-6 12h-20l-5-12Z" fill="#E8E0D0"/>
+  <path d="M181 266l-8-6M206 266l8-6" fill="none"/>
 </g>
-<path d="M115 253h90" stroke="url(#gold)" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
-<circle cx="105" cy="253" r="2.2" fill="#d8b86d"/><circle cx="215" cy="253" r="2.2" fill="#d8b86d"/>
+<!-- women's fashion: elegant dress -->
+<g>
+  <path d="M215 177c-9 0-15 7-15 16l-9 18 12 8-10 64h55l-10-64 12-8-9-18c0-9-6-16-15-16l-5 10-6-10Z" fill="#B99A9A" stroke="#8A5B62" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M209 192c5 8 12 11 20 12M208 218l-9 58M238 218l9 58" fill="none" stroke="#F4E6D6" stroke-width="2" opacity=".9"/>
+  <path d="M205 234c11 6 24 6 36 0" fill="none" stroke="#D8B879" stroke-width="2"/>
+</g>
+<!-- men's shirt -->
+<g>
+  <path d="M269 198l16-9 13 8 13-8 17 9-8 22-9-4v57h-39v-57l-9 4-8-22Z" fill="#294B62" stroke="#B99A63" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="m285 189 13 14 13-14M298 203v60" fill="none" stroke="#E9D9B5" stroke-width="2"/>
+  <circle cx="298" cy="218" r="1.8" fill="#E9D9B5"/><circle cx="298" cy="231" r="1.8" fill="#E9D9B5"/>
+</g>
+<!-- bedroom/living: cushion and lamp -->
+<g>
+  <path d="M112 292l26-7 23 15-7 27-29 4-18-17 5-22Z" fill="#E6D7B9" stroke="#B89555" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M119 300l29 21M148 297l-28 28" stroke="#C2A46C" stroke-width="1.5"/>
+  <path d="M164 296h21l-3 34h-15l-3-34Z" fill="#D8C49A" stroke="#A9874B" stroke-width="2"/>
+  <path d="M159 296h31l-7-17h-17l-7 17ZM174 330v7M163 338h23" fill="#F1E7D2" stroke="#A9874B" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<!-- kids: teddy -->
+<g>
+  <circle cx="267" cy="294" r="11" fill="#C89B69" stroke="#8D6B45" stroke-width="2"/>
+  <circle cx="294" cy="294" r="11" fill="#C89B69" stroke="#8D6B45" stroke-width="2"/>
+  <circle cx="280" cy="311" r="22" fill="#D9B184" stroke="#8D6B45" stroke-width="2.2"/>
+  <ellipse cx="280" cy="333" rx="19" ry="14" fill="#D9B184" stroke="#8D6B45" stroke-width="2"/>
+  <ellipse cx="280" cy="314" rx="10" ry="8" fill="#F1DFC5"/>
+  <circle cx="273" cy="307" r="2" fill="#49392C"/><circle cx="287" cy="307" r="2" fill="#49392C"/>
+  <path d="M276 317q4 4 8 0" fill="none" stroke="#805D42" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M280 325v6M268 329l-7 7M292 329l7 7" stroke="#8D6B45" stroke-width="2" stroke-linecap="round"/>
+</g>
+<!-- gold ribbon crossing lower bag -->
+<path d="M61 333c71 22 149 17 298-12l5 25c-125 34-226 38-307 8l4-21Z" fill="url(#gold)" stroke="#A77F3E" stroke-width="2"/>
+<path d="M73 341c83 22 179 19 277-5" fill="none" stroke="#FFF0C9" stroke-width="2" opacity=".85"/>
+<!-- small brand mark -->
+<path d="M194 91c-9 9-9 16 0 22 9-6 9-13 0-22Z" fill="url(#gold)"/>
+<path d="M191 103c-12-3-17 2-15 10 8 3 13-1 15-10ZM197 103c12-3 17 2 15 10-8 3-13-1-15-10Z" fill="#A8B99A"/>
 </svg>
