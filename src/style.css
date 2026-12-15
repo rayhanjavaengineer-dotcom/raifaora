@@ -757,11 +757,9 @@ main{overflow:clip}
  .curated-grid .product-desc{display:block}
 }
 @media(min-width:641px) and (max-width:1050px){
- .premium-header{min-height:90px}
- .premium-header .nav{display:none}
- .premium-header .mobile-menu{display:flex;grid-column:1;grid-row:1;justify-self:start;align-self:center}
- .premium-header .brand{grid-column:2}
- .premium-header .actions{grid-column:3}
+ .premium-header{display:flex!important;justify-content:space-between!important;align-items:center!important;min-height:90px;height:auto}
+ .premium-header .nav{display:none!important}
+ .premium-header .mobile-menu{display:none!important}
  .hero-editorial{height:min(620px,76vw);min-height:480px}
  .section{padding-left:5%;padding-right:5%}
  .category-grid-five{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -773,7 +771,9 @@ main{overflow:clip}
  .announcement{min-height:35px;padding:6px 8px;gap:7px}
  .announcement-en{font-size:6.5px;letter-spacing:.55px;max-width:48%;white-space:normal;line-height:1.25}
  .announcement-bn{font-size:9px;letter-spacing:0;max-width:44%;white-space:normal;line-height:1.3}
- .premium-header{position:sticky;top:0;min-height:70px;height:70px;padding:6px 10px}
+ .premium-header{position:sticky;top:0;min-height:70px;height:70px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center}
+ .premium-header .mobile-menu{display:none!important}
+ .premium-header .nav{display:none!important}
  .premium-header .brand{max-width:calc(100% - 130px)}
  .brand-emblem{width:45px;height:45px}
  .premium-header .brand-name{font-size:12px;letter-spacing:1.55px}
