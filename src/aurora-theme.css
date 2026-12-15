@@ -982,3 +982,161 @@ img{max-width:100%;height:auto}
 .ra-public-page article>small{display:block;margin-top:34px;color:#8a918a;font-size:10px}
 .ra-public-page>footer{padding:24px;text-align:center;border-top:1px solid #e8e1d2;color:#78877b;font-size:9px;letter-spacing:.12em}
 @media(max-width:600px){.ra-public-page>header{padding:16px 18px}.ra-public-page>article{margin:28px auto;padding:24px 20px}.ra-public-page-content{font-size:14px}}
+
+
+/* FINAL OVERRIDE: editorial Best Sellers / Special Offers panels.
+   This file loads after brand-system.css, so these rules intentionally win. */
+.bestseller-section,
+.offers-section{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  margin-block:clamp(34px,5vw,68px)!important;
+  padding:clamp(26px,3.4vw,46px)!important;
+  border:1px solid #d2b978!important;
+  border-radius:4px!important;
+  background:
+    radial-gradient(ellipse at 92% 4%,rgba(216,184,91,.2),transparent 36%),
+    linear-gradient(128deg,#08291f 0%,#104331 54%,#08291f 100%)!important;
+  color:#fffdf6!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.22),inset 0 0 0 5px rgba(225,205,157,.06)!important;
+}
+.bestseller-section:before,
+.offers-section:before{
+  content:""!important;
+  position:absolute!important;
+  z-index:-1!important;
+  inset:0!important;
+  pointer-events:none!important;
+  opacity:.55!important;
+  background:repeating-linear-gradient(135deg,transparent 0 25px,rgba(226,205,158,.035) 26px,transparent 27px)!important;
+}
+.bestseller-section .section-head,
+.offers-section .section-head{
+  position:relative!important;
+  display:flex!important;
+  align-items:flex-end!important;
+  justify-content:space-between!important;
+  gap:22px!important;
+  margin:0 0 28px!important;
+  padding:0 0 22px!important;
+  border-bottom:1px solid rgba(221,198,143,.38)!important;
+}
+.bestseller-section .section-head .eyebrow,
+.offers-section .section-head .eyebrow{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin-bottom:11px!important;
+  color:#f0d994!important;
+  font-size:10px!important;
+  font-weight:800!important;
+  letter-spacing:2.2px!important;
+  line-height:1.5!important;
+}
+.bestseller-section .section-head h2,
+.offers-section .section-head h2{
+  margin:0 0 10px!important;
+  color:#fffdf7!important;
+  font-family:'Playfair Display',Georgia,serif!important;
+  font-size:clamp(30px,3.2vw,44px)!important;
+  line-height:1.16!important;
+  font-weight:600!important;
+  letter-spacing:-.6px!important;
+  text-shadow:none!important;
+}
+.bestseller-section .section-head h2 em,
+.offers-section .section-head h2 em{
+  color:#efd58e!important;
+  font-style:italic!important;
+}
+.bestseller-section .section-head p,
+.offers-section .section-head p{
+  max-width:620px!important;
+  margin:0!important;
+  color:#f4f0e5!important;
+  font-size:13px!important;
+  font-weight:400!important;
+  line-height:1.85!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+.bestseller-section .section-head>.text-link{
+  color:#f3dda1!important;
+  border-color:rgba(239,217,148,.7)!important;
+}
+.offers-section .offer-mark{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:40px!important;
+  padding:8px 15px!important;
+  border:1px solid #e2c77e!important;
+  border-radius:3px!important;
+  background:#f5ecd4!important;
+  color:#173b2c!important;
+  font-size:9px!important;
+  font-weight:850!important;
+  letter-spacing:1.25px!important;
+  line-height:1.4!important;
+  white-space:nowrap!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.16)!important;
+}
+.bestseller-section .product-card,
+.offers-section .product-card{
+  border:1px solid rgba(215,197,154,.72)!important;
+  border-radius:8px!important;
+  background:#fffdf8!important;
+  color:#18392b!important;
+  box-shadow:0 9px 24px rgba(0,0,0,.2)!important;
+}
+.bestseller-section .product-info,
+.offers-section .product-info{background:#fffdf8!important}
+.bestseller-section .product-info h3,
+.offers-section .product-info h3,
+.bestseller-section .product-info .price,
+.offers-section .product-info .price{color:#173d2e!important}
+.bestseller-section .product-info .product-desc,
+.offers-section .product-info .product-desc{color:#647268!important}
+.lang-bn .bestseller-section .section-head .eyebrow,
+.lang-bn .offers-section .section-head .eyebrow{font-family:'Hind Siliguri',sans-serif!important;font-size:13px!important;letter-spacing:0!important}
+.lang-bn .bestseller-section .section-head h2,
+.lang-bn .offers-section .section-head h2{font-family:'Hind Siliguri',sans-serif!important;letter-spacing:0!important}
+.lang-bn .bestseller-section .section-head p,
+.lang-bn .offers-section .section-head p{font-family:'Hind Siliguri',sans-serif!important;font-size:14px!important;line-height:1.85!important}
+@media(max-width:760px){
+  .bestseller-section,.offers-section{
+    margin-block:26px!important;
+    padding:22px 14px 18px!important;
+    border-radius:3px!important;
+  }
+  .bestseller-section .section-head,.offers-section .section-head{
+    align-items:flex-start!important;
+    flex-direction:column!important;
+    gap:12px!important;
+    margin-bottom:19px!important;
+    padding-bottom:17px!important;
+  }
+  .bestseller-section .section-head .eyebrow,.offers-section .section-head .eyebrow{
+    margin-bottom:8px!important;
+    font-size:8px!important;
+    letter-spacing:1.5px!important;
+  }
+  .bestseller-section .section-head h2,.offers-section .section-head h2{
+    font-size:28px!important;
+    line-height:1.22!important;
+  }
+  .bestseller-section .section-head p,.offers-section .section-head p{
+    font-size:12px!important;
+    line-height:1.8!important;
+  }
+  .offers-section .offer-mark{
+    min-height:32px!important;
+    padding:6px 10px!important;
+    font-size:8px!important;
+  }
+  .bestseller-section .product-grid,.offers-section .product-grid{gap:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .bestseller-section *,.offers-section *{transition:none!important}
+}
