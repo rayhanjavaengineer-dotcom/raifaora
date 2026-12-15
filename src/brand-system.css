@@ -1537,3 +1537,212 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
   .top-trust-icon{transition:none!important}
 }
+
+ 
+/* Premium editorial panels for Best Sellers and Special Offers. */
+.bestseller-section,
+.offers-section{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  margin-block:clamp(34px,5vw,68px);
+  padding:clamp(24px,3.2vw,44px);
+  border:1px solid #c8b477;
+  border-radius:3px;
+  background:
+    radial-gradient(ellipse at 92% 4%,rgba(196,166,101,.16),transparent 36%),
+    linear-gradient(128deg,#0b3025 0%,#123e2f 54%,#0b3025 100%);
+  box-shadow:0 16px 42px rgba(20,47,35,.12),inset 0 0 0 5px rgba(225,205,157,.045);
+}
+.bestseller-section:before,
+.offers-section:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  opacity:.5;
+  background:
+    linear-gradient(90deg,transparent 0%,rgba(226,205,158,.08) 50%,transparent 100%),
+    repeating-linear-gradient(135deg,transparent 0,transparent 22px,rgba(226,205,158,.025) 23px,transparent 24px);
+}
+.bestseller-section .section-head,
+.offers-section .section-head{
+  position:relative;
+  align-items:flex-end;
+  gap:22px;
+  margin:0 0 30px;
+  padding:0 0 22px;
+  border-bottom:1px solid rgba(221,198,143,.34);
+}
+.bestseller-section .section-head:after,
+.offers-section .section-head:after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-1px;
+  width:82px;
+  height:2px;
+  background:#d5bc7e;
+}
+.bestseller-section .section-head .eyebrow,
+.offers-section .section-head .eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:11px;
+  color:#e5cf98;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2.4px;
+  line-height:1.5;
+  text-shadow:none;
+}
+.bestseller-section .section-head .eyebrow:before,
+.offers-section .section-head .eyebrow:before{
+  content:"";
+  display:inline-block;
+  width:25px;
+  height:1px;
+  background:#d5bc7e;
+}
+.bestseller-section .section-head h2,
+.offers-section .section-head h2{
+  margin:0 0 9px;
+  color:#fffdf7;
+  font-size:clamp(27px,3vw,40px);
+  line-height:1.16;
+  font-weight:600;
+  letter-spacing:-.7px;
+  text-shadow:none;
+}
+.bestseller-section .section-head h2 em,
+.offers-section .section-head h2 em{
+  color:#e3c982;
+  font-style:italic;
+}
+.bestseller-section .section-head p,
+.offers-section .section-head p{
+  max-width:600px;
+  margin:0;
+  color:#f0eadb;
+  font-size:13px;
+  font-weight:400;
+  line-height:1.8;
+  letter-spacing:.05px;
+  opacity:1;
+  text-shadow:none;
+}
+.bestseller-section .section-head .text-link{
+  color:#f0d99f;
+  border-color:rgba(229,207,152,.55);
+}
+.bestseller-section .section-head .text-link:hover{
+  color:#fffdf7;
+  border-color:#e5cf98;
+}
+.offers-section .offer-mark{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:8px 14px;
+  border:1px solid #d8c184;
+  border-radius:2px;
+  background:#f4ecd9;
+  color:#173d2e;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:1.35px;
+  line-height:1.4;
+  white-space:nowrap;
+  box-shadow:0 4px 14px rgba(0,0,0,.12);
+}
+.bestseller-section .product-grid,
+.offers-section .product-grid{
+  position:relative;
+  gap:18px;
+}
+.bestseller-section .product-card,
+.offers-section .product-card{
+  border:1px solid rgba(215,197,154,.65);
+  background:#fffdf8;
+  box-shadow:0 8px 22px rgba(0,0,0,.14);
+}
+.bestseller-section .product-card:hover,
+.offers-section .product-card:hover{
+  border-color:#d8bd79;
+  box-shadow:0 14px 30px rgba(0,0,0,.2);
+}
+.bestseller-section .product-info,
+.offers-section .product-info{background:#fffdf8}
+.bestseller-section .product-info h3,
+.offers-section .product-info h3,
+.bestseller-section .product-info .price,
+.offers-section .product-info .price{color:#173d2e}
+.lang-bn .bestseller-section .section-head .eyebrow,
+.lang-bn .offers-section .section-head .eyebrow{
+  font-family:"Hind Siliguri",sans-serif;
+  font-size:13px;
+  letter-spacing:0;
+}
+.lang-bn .bestseller-section .section-head h2,
+.lang-bn .offers-section .section-head h2{
+  font-family:"Hind Siliguri",sans-serif;
+  letter-spacing:0;
+}
+.lang-bn .bestseller-section .section-head p,
+.lang-bn .offers-section .section-head p{
+  font-family:"Hind Siliguri",sans-serif;
+  font-size:14px;
+  line-height:1.8;
+}
+@media(max-width:760px){
+  .bestseller-section,
+  .offers-section{
+    margin-block:28px;
+    padding:21px 14px 17px;
+    border-radius:2px;
+    box-shadow:0 10px 28px rgba(20,47,35,.11),inset 0 0 0 3px rgba(225,205,157,.045);
+  }
+  .bestseller-section .section-head,
+  .offers-section .section-head{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:12px;
+    margin-bottom:20px;
+    padding-bottom:17px;
+  }
+  .bestseller-section .section-head .eyebrow,
+  .offers-section .section-head .eyebrow{
+    margin-bottom:8px;
+    font-size:8px;
+    letter-spacing:1.6px;
+  }
+  .bestseller-section .section-head h2,
+  .offers-section .section-head h2{
+    font-size:27px;
+    line-height:1.2;
+  }
+  .bestseller-section .section-head p,
+  .offers-section .section-head p{
+    font-size:12px;
+    line-height:1.75;
+  }
+  .offers-section .offer-mark{
+    min-height:32px;
+    padding:6px 10px;
+    font-size:8px;
+    letter-spacing:1px;
+  }
+  .bestseller-section .product-grid,
+  .offers-section .product-grid{gap:11px}
+  .lang-bn .bestseller-section .section-head .eyebrow,
+  .lang-bn .offers-section .section-head .eyebrow{font-size:11px}
+  .lang-bn .bestseller-section .section-head p,
+  .lang-bn .offers-section .section-head p{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .bestseller-section *,
+  .offers-section *{transition:none!important}
+}
