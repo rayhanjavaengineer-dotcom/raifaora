@@ -23,17 +23,20 @@ const demoProductIds = new Set(['RAI-BD-001','RAI-BD-002','RAI-BD-003','RAI-BD-0
 const normalizeSearchText = value => String(value??'').toLocaleLowerCase().normalize('NFKD').replace(/[’']/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
 const categoryGroup = value => {
   const text=normalizeSearchText(value);
-  if(/\b(kitchen|cookware|cook ware|tableware)\b/.test(text)||text.includes('কিচেন'))return 'Kitchen';
-  if(/\b(bedroom|bed|bedding|living|home textile|home decor)\b/.test(text)||text.includes('বেডরুম'))return 'Bedroom';
-  if(/\b(men|man|mens|mans|male|panjabi|panjabis|gents)\b/.test(text)||text.includes('পুরুষ'))return 'Men';
-  if(/\b(women|woman|womens|womans|female|ladies|abaya|hijab)\b/.test(text)||text.includes('নারী'))return 'Women';
-  if(/\b(kids|kid|children|child|baby|babies|newborn|toys|feeding|nursery)\b/.test(text)||text.includes('শিশু')||text.includes('বেবি'))return 'Kids & Baby';
-  return '';
+  const aliases={
+    Kitchen:['kitchen','kitchens','kitchen essentials','kitchen cookware','cookware'],
+    Bedroom:['bedroom','bedrooms','bedroom living','bedroom and living','bedroom living collection'],
+    Men:['men','man','mens','mans','mens fashion','mans fashion','men fashion','male'],
+    Women:['women','woman','womens','womans','womens fashion','womans fashion','women fashion','ladies'],
+    'Kids & Baby':['kids','kid','children','child','baby','babies','kids baby','kids and baby','kids baby collection','newborn']
+  };
+  return Object.entries(aliases).find(([,values])=>values.includes(text))?.[0]||'';
 };
+const categoryEntryGroup = item => categoryGroup(item.name)||categoryGroup(item.label)||categoryGroup(item.bn);
 const resolveCategorySearch = (value,items) => {
   const group=categoryGroup(value);
   if(!group)return null;
-  return items.find(item=>item.name!=='All products'&&categoryGroup(item.name+' '+(item.label||'')+' '+(item.bn||''))===group)||null;
+  return items.find(item=>item.name!=='All products'&&categoryEntryGroup(item)===group)||null;
 };
 const photo = id => typeof id==='string' && /^https:\/\//i.test(id) ? id : '';
 const money = n => '৳'+Number(n||0).toLocaleString('en-BD');
@@ -298,8 +301,8 @@ function App() {
           if(!active)return;
           if(!Array.isArray(rows))throw new Error('Catalogue response was invalid');
           const approvedCategories=categories.filter(item=>item.name!=='All products');
-          const mapped=rows.filter(row=>approvedCategories.some(item=>categoryGroup(item.name+' '+(item.label||'')+' '+(item.bn||''))===categoryGroup(row.category))&&(row.is_demo===true?false:(row.is_demo===false?true:!demoProductIds.has(row.id)))&&row.archived_at==null&&row.image&&row.name&&Number(row.price)>0&&Number(row.stock)>0).map(row=>({
-            id:row.id,sku:row.sku||row.id,name:row.name,category:approvedCategories.find(item=>categoryGroup(item.name+' '+(item.label||'')+' '+(item.bn||''))===categoryGroup(row.category))?.name||row.category,price:Number(row.price),old:row.old_price==null?null:Number(row.old_price),image:row.image,description:row.description||'',stock:Math.max(0,Number(row.stock)||0),active:row.active===true,featured:row.featured===true,sortOrder:Number(row.sort_order)||0,attributes:row.attributes||{}
+          const mapped=rows.filter(row=>approvedCategories.some(item=>categoryEntryGroup(item)===categoryGroup(row.category))&&(row.is_demo===true?false:(row.is_demo===false?true:!demoProductIds.has(row.id)))&&row.archived_at==null&&row.image&&row.name&&Number(row.price)>0&&Number(row.stock)>0).map(row=>({
+            id:row.id,sku:row.sku||row.id,name:row.name,category:approvedCategories.find(item=>categoryEntryGroup(item)===categoryGroup(row.category))?.name||row.category,price:Number(row.price),old:row.old_price==null?null:Number(row.old_price),image:row.image,description:row.description||'',stock:Math.max(0,Number(row.stock)||0),active:row.active===true,featured:row.featured===true,sortOrder:Number(row.sort_order)||0,attributes:row.attributes||{}
           }));
           setProducts(mapped);
           setCatalogueStatus('ready');
