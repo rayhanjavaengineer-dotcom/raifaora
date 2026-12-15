@@ -8,12 +8,13 @@
   "display": "standalone",
   "background_color": "#071f19",
   "theme_color": "#0B3D2E",
+  "prefer_related_applications": false,
   "icons": [
     {
-      "src": "/favicon.svg?v=raifaora-signature-20261215",
-      "sizes": "192x192 512x512",
+      "src": "/favicon.svg?v=raifaora-current-signature-20261215-2",
+      "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
