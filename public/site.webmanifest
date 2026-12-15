@@ -1,16 +1,17 @@
 {
-  "id": "/raifaora-control",
-  "name": "RAIFAORA Admin Control Center",
-  "short_name": "RAIFAORA Admin",
-  "description": "Private RAIFAORA administration workspace.",
-  "start_url": "/raifaora-control",
+  "id": "/",
+  "name": "RAIFAORA",
+  "short_name": "RAIFAORA",
+  "description": "Thoughtfully chosen. Joyfully yours.",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#071f19",
   "theme_color": "#0B3D2E",
+  "orientation": "portrait",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
     { "src": "/favicon.svg?v=raifaora-signature-20261215", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
