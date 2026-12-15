@@ -1075,3 +1075,90 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     margin-top: 10px !important;
   }
 }
+
+
+/* RAIFAORA premium desktop masthead — staging refinement */
+@media (min-width:1051px){
+  .announcement{
+    min-height:40px!important;
+    padding:9px 24px!important;
+    gap:18px!important;
+    background:#173b30!important;
+    color:#eee7d6!important;
+    border-bottom:1px solid rgba(190,160,104,.28)!important;
+    font-size:9px!important;
+    letter-spacing:1.75px!important;
+  }
+  .announcement-bn{font-size:12px!important;letter-spacing:.12px!important}
+  .premium-header{
+    height:126px!important;
+    min-height:126px!important;
+    padding:0 clamp(28px,5vw,82px)!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+    grid-template-rows:78px 48px!important;
+    column-gap:0!important;
+    row-gap:0!important;
+    align-items:center!important;
+    background:rgba(255,254,250,.98)!important;
+    border-bottom:1px solid rgba(151,125,78,.24)!important;
+    box-shadow:0 7px 24px rgba(30,43,34,.035)!important;
+  }
+  .premium-header .brand{
+    grid-column:2!important;
+    grid-row:1!important;
+    justify-self:center!important;
+    align-self:center!important;
+    gap:15px!important;
+    min-width:0!important;
+    margin:0!important;
+  }
+  .premium-header .brand-emblem{
+    width:57px!important;
+    height:57px!important;
+    flex:0 0 57px!important;
+  }
+  .premium-header .brand-name{
+    font-size:22px!important;
+    line-height:1!important;
+    letter-spacing:4.1px!important;
+    font-weight:700!important;
+  }
+  .premium-header .brand-name small{display:none!important}
+  .premium-header .nav{
+    grid-column:1/-1!important;
+    grid-row:2!important;
+    justify-self:center!important;
+    align-self:stretch!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:clamp(22px,3vw,44px)!important;
+    width:100%!important;
+    border-top:1px solid rgba(151,125,78,.16)!important;
+  }
+  .premium-header .nav a{
+    font-size:9px!important;
+    letter-spacing:1.15px!important;
+    color:#34483e!important;
+  }
+  .premium-header .actions{
+    position:absolute!important;
+    top:17px!important;
+    right:clamp(24px,4.5vw,72px)!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:12px!important;
+  }
+  .premium-header .mobile-menu{display:none!important}
+}
+@media (min-width:1051px) and (max-width:1240px){
+  .premium-header{padding-inline:22px!important}
+  .premium-header .nav{gap:18px!important}
+  .premium-header .actions{right:22px!important;gap:7px!important}
+  .premium-header .language-switch{min-width:68px!important}
+  .premium-header .icon-btn{width:34px!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .premium-header,.premium-header .brand-emblem,.premium-header .nav a{transition:none!important}
+}
