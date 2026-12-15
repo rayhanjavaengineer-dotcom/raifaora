@@ -1351,3 +1351,137 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
   .products.section .category-pills button{transition:none}
 }
+
+
+/* Signature service assurance band — premium editorial treatment, crisp contrast. */
+.top-trust-bar{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:17px clamp(18px,5.2vw,82px);
+  background:linear-gradient(112deg,#09291f 0%,#123d2e 48%,#0b3024 100%);
+  border-top:1px solid #b79a5a;
+  border-bottom:1px solid #b79a5a;
+  color:#fbf8ef;
+}
+.top-trust-bar:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,transparent 0%,rgba(220,197,139,.075) 50%,transparent 100%),
+    repeating-linear-gradient(90deg,transparent 0,transparent 118px,rgba(226,207,158,.035) 119px,transparent 120px);
+}
+.top-trust-inner{
+  width:100%;
+  max-width:1500px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:stretch;
+  gap:0;
+}
+.top-trust-divider{display:none!important}
+.top-trust-item{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  min-width:0;
+  min-height:68px;
+  padding:9px clamp(9px,1.6vw,24px);
+  border-right:1px solid rgba(221,199,145,.28);
+}
+.top-trust-item:last-child{border-right:0}
+.top-trust-icon{
+  flex:0 0 43px;
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(222,198,137,.72);
+  border-radius:50%;
+  background:#173f30;
+  color:#e4cb8d;
+  box-shadow:inset 0 0 0 3px rgba(228,203,141,.07);
+}
+.top-trust-icon svg{
+  width:19px;
+  height:19px;
+  stroke-width:1.55;
+}
+.top-trust-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+  gap:5px;
+}
+.top-trust-copy b{
+  display:block;
+  color:#fffdf6;
+  font-family:var(--ra-sans);
+  font-size:10px;
+  font-weight:700;
+  line-height:1.35;
+  letter-spacing:.9px;
+  text-transform:uppercase;
+  white-space:normal;
+}
+.top-trust-copy small{
+  display:block;
+  color:#e0d7c2;
+  font-family:var(--ra-sans);
+  font-size:9px;
+  font-weight:400;
+  line-height:1.5;
+  letter-spacing:.2px;
+}
+.lang-bn .top-trust-copy b,
+.lang-bn .top-trust-copy small{
+  font-family:"Hind Siliguri",sans-serif;
+  letter-spacing:0;
+}
+.lang-bn .top-trust-copy b{font-size:12px;font-weight:600}
+.lang-bn .top-trust-copy small{font-size:11px}
+@media(min-width:1200px){
+  .top-trust-bar{padding-top:20px;padding-bottom:20px}
+  .top-trust-item{min-height:72px;gap:16px}
+  .top-trust-icon{width:46px;height:46px;flex-basis:46px}
+  .top-trust-copy b{font-size:10.5px;letter-spacing:1.05px}
+  .top-trust-copy small{font-size:9.5px}
+}
+@media(max-width:760px){
+  .top-trust-bar{padding:11px 12px;background:linear-gradient(135deg,#09291f,#123d2e 52%,#0b3024)}
+  .top-trust-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+  .top-trust-item{
+    justify-content:flex-start;
+    min-height:66px;
+    gap:10px;
+    padding:10px 9px;
+    border-right:1px solid rgba(221,199,145,.24);
+    border-bottom:1px solid rgba(221,199,145,.24);
+  }
+  .top-trust-item:nth-child(2n){border-right:0}
+  .top-trust-item:nth-last-child(-n+2){border-bottom:0}
+  .top-trust-icon{width:36px;height:36px;flex-basis:36px}
+  .top-trust-icon svg{width:17px;height:17px}
+  .top-trust-copy{gap:3px}
+  .top-trust-copy b{font-size:8px;letter-spacing:.45px;line-height:1.35}
+  .top-trust-copy small{font-size:8px;line-height:1.4}
+  .lang-bn .top-trust-copy b{font-size:10px}
+  .lang-bn .top-trust-copy small{font-size:9px}
+}
+@media(max-width:360px){
+  .top-trust-bar{padding-inline:8px}
+  .top-trust-item{gap:7px;padding-inline:6px}
+  .top-trust-icon{width:32px;height:32px;flex-basis:32px}
+  .top-trust-copy b{font-size:7.3px}
+  .top-trust-copy small{font-size:7.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .top-trust-bar *{scroll-behavior:auto!important;transition:none!important}
+}
