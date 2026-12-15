@@ -69,7 +69,7 @@ function App() {
       document.body.style.overflow=previousOverflow;
       document.body.style.overscrollBehavior=previousOverscroll;
     };
-  },[checkoutOpen,orderResult,selectedProduct,cartOpen,wishlistOpen,searchOpen,menuOpen]);
+  },[checkoutOpen,orderResult,selectedProduct,cartOpen,wishlistOpen,searchOpen,menuOpen,mobileMenuOpen,mobileSearchOpen,accountOpen]);
   useEffect(()=>{
     const hasOverlay=Boolean(checkoutOpen||orderResult||selectedProduct||cartOpen||wishlistOpen||searchOpen||menuOpen||mobileMenuOpen||mobileSearchOpen||accountOpen);
     const closeTopOverlay=()=>{
@@ -107,7 +107,7 @@ function App() {
       window.removeEventListener('popstate',onPopState);
       navigation?.removeEventListener?.('navigate',onNavigate);
     };
-  },[checkoutOpen,orderResult,selectedProduct,cartOpen,wishlistOpen,searchOpen,menuOpen]);
+  },[checkoutOpen,orderResult,selectedProduct,cartOpen,wishlistOpen,searchOpen,menuOpen,mobileMenuOpen,mobileSearchOpen,accountOpen]);
   useEffect(()=>{
     if(heroPaused)return;
     const timer=window.setTimeout(()=>{
