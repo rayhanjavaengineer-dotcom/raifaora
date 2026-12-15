@@ -1572,3 +1572,172 @@ img{max-width:100%;height:auto}
     object-position:center!important;
   }
 }
+
+
+/* FINAL HEADER + SERVICE PROMISE REFINEMENT — premium RAIFAORA identity */
+.site>.premium-header{
+  position:relative!important;
+  min-height:112px!important;
+  padding:18px clamp(22px,5vw,76px)!important;
+  display:grid!important;
+  grid-template-columns:minmax(220px,1fr) auto minmax(180px,1fr)!important;
+  grid-template-rows:64px 34px!important;
+  align-items:center!important;
+  column-gap:28px!important;row-gap:8px!important;
+  background:linear-gradient(180deg,#fffefa 0%,#f8f5ec 100%)!important;
+  border-bottom:1px solid rgba(184,151,82,.28)!important;
+  box-shadow:0 9px 26px rgba(25,49,37,.055)!important;
+}
+.site>.premium-header:after{
+  content:"";position:absolute!important;left:5%;right:5%;bottom:0;height:1px!important;
+  background:linear-gradient(90deg,transparent,#c9a85e 18%,#e4d4a9 50%,#c9a85e 82%,transparent)!important;
+}
+.site>.premium-header>.brand{
+  grid-column:1!important;grid-row:1!important;justify-self:start!important;
+  display:flex!important;align-items:center!important;gap:13px!important;
+  text-decoration:none!important;min-width:0!important;
+}
+.site>.premium-header .brand-emblem{
+  width:58px!important;height:58px!important;flex:0 0 58px!important;
+  display:grid!important;place-items:center!important;border-radius:50%!important;
+  padding:4px!important;background:linear-gradient(145deg,#fffdf6,#eee5ce)!important;
+  border:1px solid rgba(181,145,69,.72)!important;
+  box-shadow:0 3px 12px rgba(71,57,28,.10),inset 0 0 0 2px rgba(255,255,255,.8)!important;
+}
+.site>.premium-header .brand-monogram{width:100%!important;height:100%!important;object-fit:contain!important}
+.site>.premium-header .brand-name{
+  display:flex!important;flex-direction:column!important;gap:5px!important;
+  color:#173b2d!important;font-family:var(--ra-serif,Georgia,serif)!important;
+  font-size:clamp(18px,1.65vw,23px)!important;font-weight:700!important;
+  letter-spacing:3.4px!important;line-height:1!important;white-space:nowrap!important;
+}
+.site>.premium-header .brand-name small{
+  color:#9a7a3d!important;font-family:var(--ra-sans,Arial,sans-serif)!important;
+  font-size:8px!important;font-weight:700!important;letter-spacing:1.65px!important;
+}
+.site>.premium-header>.nav{
+  grid-column:2!important;grid-row:2!important;justify-self:center!important;
+  position:static!important;display:flex!important;align-items:center!important;
+  gap:clamp(18px,2.7vw,38px)!important;padding:0!important;
+}
+.site>.premium-header>.nav a{
+  color:#294637!important;font-size:10px!important;font-weight:700!important;
+  letter-spacing:1.45px!important;text-transform:uppercase!important;
+  text-decoration:none!important;transition:color .2s ease!important;
+}
+.site>.premium-header>.nav a:hover{color:#a17c37!important}
+.site>.premium-header>.actions{
+  grid-column:3!important;grid-row:1!important;justify-self:end!important;
+  display:flex!important;align-items:center!important;gap:13px!important;
+}
+.site>.premium-header .language-switch{
+  min-width:126px!important;min-height:40px!important;padding:4px!important;gap:3px!important;
+  border:1px solid rgba(181,145,69,.58)!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#fffefa,#f1ead9)!important;
+  box-shadow:0 3px 10px rgba(48,57,38,.055)!important;
+}
+.site>.premium-header .language-switch span{font-size:10px!important;letter-spacing:.15px!important}
+.site>.premium-header .wishlist-action{
+  width:42px!important;height:42px!important;min-width:42px!important;
+  color:#244332!important;border:1px solid rgba(181,145,69,.42)!important;
+  border-radius:50%!important;background:#fffdf7!important;
+  box-shadow:0 3px 10px rgba(48,57,38,.055)!important;
+}
+.site>.premium-header .wishlist-action:hover{background:#f3ead5!important;color:#997437!important}
+.site>.top-trust-bar{
+  position:relative!important;min-height:104px!important;padding:18px clamp(16px,4vw,64px)!important;
+  background:linear-gradient(112deg,#f7f3e8 0%,#fffdf7 48%,#f2ecdc 100%)!important;
+  border-top:0!important;border-bottom:1px solid rgba(184,151,82,.35)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 20px rgba(26,50,37,.045)!important;
+}
+.site>.top-trust-bar:before{
+  content:"";position:absolute!important;top:0;left:5%;right:5%;height:1px!important;
+  background:linear-gradient(90deg,transparent,#c5a35b,transparent)!important;
+}
+.site>.top-trust-bar .top-trust-inner{
+  max-width:1380px!important;margin:0 auto!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:center!important;gap:0!important;
+}
+.site>.top-trust-bar .top-trust-item{
+  min-height:64px!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;gap:13px!important;padding:8px 18px!important;
+}
+.site>.top-trust-bar .top-trust-icon{
+  width:46px!important;height:46px!important;flex:0 0 46px!important;
+  display:grid!important;place-items:center!important;border-radius:50%!important;
+  color:#b18b43!important;background:linear-gradient(145deg,#fffefa,#eee5d0)!important;
+  border:1px solid rgba(185,151,83,.72)!important;
+  box-shadow:0 3px 9px rgba(70,57,29,.08),inset 0 0 0 3px rgba(255,255,255,.75)!important;
+}
+.site>.top-trust-bar .top-trust-icon svg{
+  width:23px!important;height:23px!important;fill:none!important;stroke:currentColor!important;
+  stroke-width:1.65!important;stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.site>.top-trust-bar .top-trust-copy{display:flex!important;flex-direction:column!important;gap:4px!important;min-width:0!important}
+.site>.top-trust-bar .top-trust-copy b{
+  color:#173b2d!important;font-size:10px!important;font-weight:800!important;
+  line-height:1.35!important;letter-spacing:1.05px!important;text-transform:uppercase!important;
+}
+.site>.top-trust-bar .top-trust-copy small{
+  color:#77776a!important;font-size:9px!important;font-weight:500!important;
+  line-height:1.4!important;letter-spacing:.2px!important;
+}
+.site.lang-bn>.top-trust-bar .top-trust-copy b{
+  font-family:'Hind Siliguri',sans-serif!important;font-size:13px!important;
+  font-weight:600!important;letter-spacing:0!important;text-transform:none!important;
+}
+.site.lang-bn>.top-trust-bar .top-trust-copy small{
+  font-family:'Hind Siliguri',sans-serif!important;font-size:11px!important;letter-spacing:0!important;
+}
+.site>.top-trust-bar .top-trust-divider{display:none!important}
+@media(min-width:768px) and (max-width:1050px){
+  .site>.premium-header{padding-inline:20px!important;column-gap:14px!important}
+  .site>.premium-header .brand-emblem{width:49px!important;height:49px!important;flex-basis:49px!important}
+  .site>.premium-header .brand-name{font-size:17px!important;letter-spacing:2.2px!important}
+  .site>.premium-header .nav{gap:17px!important}
+  .site>.top-trust-bar .top-trust-item{gap:8px!important;padding-inline:8px!important}
+  .site>.top-trust-bar .top-trust-icon{width:39px!important;height:39px!important;flex-basis:39px!important}
+  .site>.top-trust-bar .top-trust-copy b{font-size:8px!important;letter-spacing:.4px!important}
+  .site.lang-bn>.top-trust-bar .top-trust-copy b{font-size:10px!important}
+}
+@media(max-width:767px){
+  .site>.premium-header{
+    min-height:72px!important;height:auto!important;padding:10px 13px!important;
+    display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+  }
+  .site>.premium-header>.brand{gap:8px!important;flex:1 1 auto!important}
+  .site>.premium-header .brand-emblem{width:40px!important;height:40px!important;flex-basis:40px!important}
+  .site>.premium-header .brand-name{font-size:13px!important;letter-spacing:1.6px!important;gap:4px!important}
+  .site>.premium-header .brand-name small{font-size:5.5px!important;letter-spacing:.8px!important}
+  .site>.premium-header>.actions{gap:7px!important;flex:0 0 auto!important}
+  .site>.premium-header .language-switch{min-width:88px!important;min-height:34px!important}
+  .site>.premium-header .wishlist-action{width:34px!important;height:34px!important;min-width:34px!important}
+  .site>.premium-header .nav{display:none!important}
+  .site>.top-trust-bar{min-height:0!important;padding:12px 10px!important}
+  .site>.top-trust-bar .top-trust-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:0!important}
+  .site>.top-trust-bar .top-trust-item{
+    min-height:67px!important;justify-content:flex-start!important;gap:8px!important;
+    padding:9px 7px!important;border-right:1px solid rgba(185,151,83,.25)!important;
+    border-bottom:1px solid rgba(185,151,83,.25)!important;
+  }
+  .site>.top-trust-bar .top-trust-item:nth-child(2n){border-right:0!important}
+  .site>.top-trust-bar .top-trust-item:nth-last-child(-n+2){border-bottom:0!important}
+  .site>.top-trust-bar .top-trust-icon{width:34px!important;height:34px!important;flex-basis:34px!important}
+  .site>.top-trust-bar .top-trust-icon svg{width:18px!important;height:18px!important}
+  .site>.top-trust-bar .top-trust-copy{gap:2px!important}
+  .site>.top-trust-bar .top-trust-copy b{font-size:7.5px!important;letter-spacing:.1px!important}
+  .site.lang-bn>.top-trust-bar .top-trust-copy b{font-size:10px!important}
+  .site>.top-trust-bar .top-trust-copy small{font-size:7.5px!important}
+  .site.lang-bn>.top-trust-bar .top-trust-copy small{font-size:9px!important}
+}
+@media(max-width:380px){
+  .site>.premium-header{padding-inline:8px!important}
+  .site>.premium-header .brand-emblem{width:36px!important;height:36px!important;flex-basis:36px!important}
+  .site>.premium-header .brand-name{font-size:11px!important;letter-spacing:1.2px!important}
+  .site>.premium-header .language-switch{min-width:80px!important}
+  .site>.top-trust-bar .top-trust-item{gap:5px!important;padding-inline:5px!important}
+  .site>.top-trust-bar .top-trust-icon{width:30px!important;height:30px!important;flex-basis:30px!important}
+  .site>.top-trust-bar .top-trust-copy b{font-size:7px!important}
+  .site.lang-bn>.top-trust-bar .top-trust-copy b{font-size:9px!important}
+}
