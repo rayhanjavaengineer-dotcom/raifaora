@@ -274,3 +274,12 @@
 .ra-admin-modules .ra-admin-editor label{min-width:0}
 .ra-admin-modules .ra-admin-editor input,.ra-admin-modules .ra-admin-editor select,.ra-admin-modules .ra-admin-editor textarea{box-sizing:border-box}
 @media(max-width:700px){.ra-admin-module-card{grid-template-columns:minmax(0,1fr) auto;padding:11px}.ra-admin-slide-card{grid-template-columns:58px minmax(0,1fr)}.ra-admin-slide-card>img{width:58px;height:58px}.ra-admin-module-card>.ra-admin-product-actions{justify-content:stretch}.ra-admin-module-card>.ra-admin-product-actions button{flex:1}.ra-admin-modules>.ra-admin-editor{top:12px;transform:translateX(-50%);max-height:calc(100dvh - 24px)}}
+
+
+/* Product image loading and unavailable-state fallback in Admin inventory */
+.ra-admin-product>img,
+.ra-admin-product>.ra-admin-product-image-fallback{width:76px;height:76px;min-width:76px;object-fit:cover;border-radius:8px;background:#f1eee7}
+.ra-admin-product-image-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;overflow:hidden;border:1px dashed #d8cfbd;background:linear-gradient(145deg,#f7f4ec,#ece7db);color:#806d48;text-align:center}
+.ra-admin-product-image-fallback>span{display:grid;place-items:center;width:29px;height:29px;border:1px solid #c9b98f;border-radius:9px;color:#9b8350;font:italic 600 14px Georgia,serif;letter-spacing:-.04em}
+.ra-admin-product-image-fallback>small{font-size:8px;line-height:1.2;font-weight:700;letter-spacing:.02em;color:#827b6b}
+@media(max-width:700px){.ra-admin-product>img,.ra-admin-product>.ra-admin-product-image-fallback{width:58px;height:58px;min-width:58px}.ra-admin-product-image-fallback>span{width:24px;height:24px;font-size:12px}.ra-admin-product-image-fallback>small{font-size:7px}}
