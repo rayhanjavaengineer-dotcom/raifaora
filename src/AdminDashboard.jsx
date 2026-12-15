@@ -264,7 +264,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
         <div className="ra-admin-section-title"><div><span>CATALOGUE</span><h3>Product inventory</h3></div><button className="ra-admin-primary" onClick={openNew}>＋ Add new product</button></div>
         <div className="ra-admin-product-tools"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="নাম, SKU বা ক্যাটাগরি দিয়ে খুঁজুন"/><span>{managedProducts.length} products · {activeProducts.length} active</span></div>
         <div className="ra-admin-product-list">{filteredProducts.map(p=><article className="ra-admin-product" key={p.id}>
-          <img src={p.image||''} alt={p.name} onError={e=>{e.currentTarget.style.visibility='hidden';}}/>
+          <AdminProductImage key={p.id} src={p.image} alt={p.name}/>
           <div className="ra-admin-product-main"><b>{p.name}</b><small>{p.sku||p.id} · {p.category}</small><strong>{money(p.price)} <small>· Stock {p.stock}</small></strong><span className={p.archived_at?'ra-admin-pill':'ra-admin-pill good'}>{p.archived_at?'Archived':p.active?'Active':'Inactive'}</span></div>
           <div className="ra-admin-product-actions"><button onClick={()=>openEdit(p)}>Edit</button>{p.archived_at?<button onClick={()=>restoreProduct(p)}>Restore</button>:<><button onClick={()=>setProductActive(p,!p.active)}>{p.active?'Hide':'Publish'}</button><button className="danger" onClick={()=>archiveProduct(p)}>Archive</button></>}</div>
         </article>)}
@@ -324,4 +324,11 @@ function OrderCard({order,busy,completed=false,onStatus,onPayment,onArchive,onRe
     </div>
     <div className="ra-admin-order-archive-action">{order.archived_at?<button disabled={busy} onClick={onRestore}>↶ Restore Order</button>:<button className="danger" disabled={busy} onClick={onArchive}>Archive Order</button>}</div>
   </article>;
+}
+
+
+function AdminProductImage({src,alt}){
+  const [failed,setFailed]=useState(!String(src||'').trim());
+  if(failed)return <div className="ra-admin-product-image-fallback" role="img" aria-label={alt+' — image unavailable'}><span aria-hidden="true">RA</span><small>Image unavailable</small></div>;
+  return <img src={src} alt={alt||'Product image'} loading="lazy" decoding="async" onError={()=>setFailed(true)}/>;
 }
