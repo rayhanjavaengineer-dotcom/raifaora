@@ -1162,3 +1162,192 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media (prefers-reduced-motion:reduce){
   .premium-header,.premium-header .brand-emblem,.premium-header .nav a{transition:none!important}
 }
+
+
+/* Premium collection showcase — crisp, readable surfaces; no blur or overlays. */
+.products.section{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-color:#f5f2e9;
+  background-image:
+    radial-gradient(ellipse at 7% 8%,rgba(190,164,105,.13) 0,rgba(190,164,105,0) 34%),
+    radial-gradient(ellipse at 94% 88%,rgba(25,72,54,.075) 0,rgba(25,72,54,0) 38%),
+    linear-gradient(135deg,#faf8f1 0%,#f1eee4 48%,#f8f5ed 100%);
+  border-top:1px solid #e2d9c4;
+  border-bottom:1px solid #e2d9c4;
+}
+.products.section:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  background-image:linear-gradient(90deg,rgba(151,123,66,.055) 1px,transparent 1px);
+  background-size:clamp(42px,5vw,76px) 100%;
+  mask-image:linear-gradient(90deg,rgba(0,0,0,.45),transparent 28%,transparent 72%,rgba(0,0,0,.35));
+}
+.products.section .section-head{
+  position:relative;
+  align-items:flex-end;
+  margin-bottom:30px;
+}
+.products.section .section-head:after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-16px;
+  width:76px;
+  height:2px;
+  background:#b69a5a;
+}
+.products.section .section-head .eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:#8c7444;
+  letter-spacing:2.5px;
+}
+.products.section .section-head .eyebrow:before{
+  content:"";
+  display:inline-block;
+  width:24px;
+  height:1px;
+  background:#b69a5a;
+}
+.products.section .section-head h2{
+  color:#123c2f;
+  text-shadow:none;
+}
+.products.section .section-head h2 em{color:#a8894c}
+.products.section .section-head p{
+  color:#4f5d53;
+  font-size:13px;
+  line-height:1.85;
+}
+.products.section .product-count{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:0 15px;
+  border:1px solid #cbb985;
+  background:#fffdf8;
+  color:#173f31;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.4px;
+  white-space:nowrap;
+  box-shadow:0 3px 12px rgba(29,54,41,.045);
+}
+.products.section .catalog-tools{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:14px 16px;
+  margin:0 0 25px;
+  border:1px solid #ded5c1;
+  background:#fffdf8;
+  box-shadow:0 8px 24px rgba(32,48,37,.045);
+}
+.products.section .category-pills{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.products.section .category-pills button{
+  min-height:38px;
+  padding:0 14px;
+  border:1px solid #ded8ca;
+  background:#f9f7f0;
+  color:#3d5145;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.25px;
+  transition:background-color .2s,border-color .2s,color .2s;
+}
+.products.section .category-pills button:hover{
+  border-color:#b69a5a;
+  background:#f3eddf;
+  color:#123c2f;
+}
+.products.section .category-pills button.active{
+  border-color:#123c2f;
+  background:#123c2f;
+  color:#fff;
+  box-shadow:inset 0 -2px 0 #c7aa67;
+}
+.products.section .sort-control{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:38px;
+  padding:0 10px;
+  border:1px solid #ded8ca;
+  background:#f9f7f0;
+  color:#244536;
+  white-space:nowrap;
+}
+.products.section .sort-control select{
+  max-width:180px;
+  min-height:36px;
+  border:0;
+  outline-offset:2px;
+  background:transparent;
+  color:#244536;
+  font:inherit;
+}
+.products.section .product-grid{position:relative;gap:20px}
+.products.section .product-card{
+  overflow:hidden;
+  border:1px solid #e4dece;
+  background:#fffefa;
+  box-shadow:0 5px 18px rgba(26,47,36,.055);
+}
+.products.section .product-card:hover{
+  border-color:#c9b477;
+  box-shadow:0 13px 30px rgba(26,47,36,.11);
+}
+.products.section .product-image{background:#eee9dd}
+.products.section .product-info{background:#fffefa}
+.products.section .product-info h3,
+.products.section .product-info .price{color:#173f31}
+.products.section .catalogue-state,
+.products.section .catalog-empty,
+.products.section .empty{
+  position:relative;
+  color:#344c3e;
+}
+@media(max-width:760px){
+  .products.section{
+    background-image:
+      radial-gradient(ellipse at 0% 0%,rgba(190,164,105,.12),transparent 42%),
+      linear-gradient(145deg,#faf8f1,#f0ede3 55%,#f8f5ed);
+  }
+  .products.section:before{background-size:42px 100%;opacity:.55}
+  .products.section .section-head{align-items:flex-start;gap:12px;margin-bottom:29px}
+  .products.section .section-head p{font-size:11px;line-height:1.75}
+  .products.section .product-count{min-height:32px;padding:0 9px;font-size:7px;letter-spacing:.8px}
+  .products.section .catalog-tools{
+    padding:11px;
+    gap:12px;
+    border-radius:2px;
+    background:#fffdf8;
+  }
+  .products.section .category-pills{gap:6px}
+  .products.section .category-pills button{
+    min-height:36px;
+    padding:0 12px;
+    border-radius:2px;
+    font-size:8px;
+  }
+  .products.section .sort-control{min-height:36px;align-self:flex-end}
+  .products.section .sort-control select{max-width:190px;font-size:9px}
+  .products.section .product-grid{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .products.section .category-pills button{transition:none}
+}
