@@ -354,11 +354,12 @@ function App() {
   useEffect(()=>{localStorage.setItem('raifaora-wishlist',JSON.stringify(wishlist));},[wishlist]);
   useEffect(()=>{localStorage.setItem('raifaora-wishlist-products',JSON.stringify(wishlistProducts));},[wishlistProducts]);
   const filtered=useMemo(()=>{
-    const selectedGroup=categoryGroup(category);
-    const search=normalizeSearchText(query);
+    const typedCategoryGroup=categoryGroup(query);
+    const selectedGroup=typedCategoryGroup||categoryGroup(category);
+    const search=typedCategoryGroup?'':normalizeSearchText(query);
     let list=products.filter(p=>{
       const productGroup=categoryGroup(p.category);
-      const categoryMatch=category==='All products'||(selectedGroup?productGroup===selectedGroup:p.category===category);
+      const categoryMatch=selectedGroup?productGroup===selectedGroup:(category==='All products'||p.category===category);
       const searchable=normalizeSearchText([p.name,p.category,p.description,p.sku,JSON.stringify(p.attributes||{})].join(' '));
       return categoryMatch&&(!featuredOnly||p.featured)&&(!search||searchable.includes(search));
     });
@@ -510,7 +511,7 @@ function App() {
       {authSession&&<button className="admin-signout-btn" type="button" onClick={signOutAdmin}><LogOut size={15}/> Sign out</button>}
       <small className="admin-auth-foot">Protected by Supabase Auth and server-side role checks. No service-role key is used in the browser.</small>
     </section></div>}
-    {searchOpen&&<div className="searchbar" role="search" aria-label={bn?"পণ্য খুঁজুন":"Search the RAIFAORA catalogue"}><div className="searchbar-input-row"><Search size={18}/><input autoFocus placeholder={bn?"পণ্যের নাম, ক্যাটাগরি বা পণ্যের ধরন লিখুন...":"Search any product, category or item type..."} value={query} onChange={e=>{const value=e.target.value;const matched=resolveCategorySearch(value,categories);if(matched){setCategory(matched.name);setQuery("");}else{setCategory("All products");setQuery(value);}}}/><button type="button" aria-label={bn?"সার্চ বন্ধ করুন":"Close search"} onClick={()=>{setSearchOpen(false);setQuery("");setCategory("All products");}}><X size={18}/></button></div><div className="search-results-panel">{(query.trim()||category!=="All products")&&<><div className="search-results-heading"><strong>{category!=="All products"?(bn?category+' বিভাগের পণ্য':category+' products'):(bn?'সার্চের ফলাফল':'Search results')}</strong><span>{filtered.length} {bn?'টি পণ্য':'products'}</span></div>{catalogueStatus==='loading'?<p className="search-results-state">{bn?'পণ্য লোড হচ্ছে...':'Loading products...'}</p>:catalogueStatus==='error'?<p className="search-results-state">{bn?'পণ্যের তালিকা পাওয়া যাচ্ছে না।':'The product catalogue is temporarily unavailable.'}</p>:filtered.length?<div className="search-results-grid">{filtered.map(renderProductCard)}</div>:<p className="search-results-state">{bn?'এই ক্যাটাগরি বা সার্চে কোনো যাচাইকৃত পণ্য পাওয়া যায়নি।':'No verified products match this search yet.'}</p>}</>}</div></div>}
+    {searchOpen&&<div className="searchbar" role="search" aria-label={bn?"পণ্য খুঁজুন":"Search the RAIFAORA catalogue"}><div className="searchbar-input-row"><Search size={18}/><input autoFocus placeholder={bn?"পণ্যের নাম, ক্যাটাগরি বা পণ্যের ধরন লিখুন...":"Search any product, category or item type..."} value={query} onChange={e=>setQuery(e.target.value)}/><button type="button" aria-label={bn?"সার্চ বন্ধ করুন":"Close search"} onClick={()=>{setSearchOpen(false);setQuery("");setCategory("All products");}}><X size={18}/></button></div><div className="search-results-panel">{(query.trim()||category!=="All products")&&<><div className="search-results-heading"><strong>{category!=="All products"?(bn?category+' বিভাগের পণ্য':category+' products'):(bn?'সার্চের ফলাফল':'Search results')}</strong><span>{filtered.length} {bn?'টি পণ্য':'products'}</span></div>{catalogueStatus==='loading'?<p className="search-results-state">{bn?'পণ্য লোড হচ্ছে...':'Loading products...'}</p>:catalogueStatus==='error'?<p className="search-results-state">{bn?'পণ্যের তালিকা পাওয়া যাচ্ছে না।':'The product catalogue is temporarily unavailable.'}</p>:filtered.length?<div className="search-results-grid">{filtered.map(renderProductCard)}</div>:<p className="search-results-state">{bn?'এই ক্যাটাগরি বা সার্চে কোনো যাচাইকৃত পণ্য পাওয়া যায়নি।':'No verified products match this search yet.'}</p>}</>}</div></div>}
     <main>
       <section className="hero hero-editorial hero-product-led hero-carousel" aria-label={bn?"RAIFAORA পণ্যের বিভাগসমূহ":"RAIFAORA collection highlights"} aria-roledescription="carousel">
         <div className="hero-visual" aria-hidden="true">{heroSlides.map((slide,index)=><img className={index===heroIndex?"hero-img active":"hero-img"} key={slide.key} src={slide.image} alt="" style={{objectPosition:slide.position}} loading={index===heroIndex?"eager":"lazy"} fetchPriority={index===heroIndex?"high":"low"} decoding="async" />)}</div>
