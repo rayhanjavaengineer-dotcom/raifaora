@@ -20,14 +20,14 @@ const defaultHeroSlides = [
   { key:"kids", category:"Kids & Baby", title:"Little essentials. A lot of love.", bnTitle:"ছোট্টদের জন্য যত্নের আয়োজন।", description:"Kidswear, newborn essentials, toys, nursery, feeding and baby-care favourites.", bnDescription:"শিশুদের পোশাক, নবজাতকের সামগ্রী, খেলনা, নার্সারি, ফিডিং ও বেবি কেয়ার।", image:"https://images.unsplash.com/photo-1777397660834-67c6d0eabe15?auto=format&fit=max&w=2600&q=85", alt:"Neutral baby outfit flat lay with sandals and wooden toy", position:"center" }
 ];
 const demoProductIds = new Set(['RAI-BD-001','RAI-BD-002','RAI-BD-003','RAI-BD-004','RAI-BD-005','RAI-BD-006','RAI-BD-007','RAI-BD-008','RAI-BD-009','RAI-BD-010','RAI-BD-011','RAI-BD-012','RAI-BD-013','RAI-BD-014','RAI-BD-015','RAI-BD-016','RAI-BD-017','RAI-BD-018','RAI-BD-019','RAI-BD-020','RAI-BD-021','RAI-BD-022','RAI-BD-023','RAI-BD-024','RAI-BD-025','RAI-BD-026','RAI-BD-027','RAI-BD-028','RAI-BD-029','RAI-BD-030','RAI-BD-031','RAI-BD-032','RAI-BD-033','RAI-BD-034','RAI-BD-035','RAI-BD-036','RAI-BD-037','RAI-BD-038','RAI-BD-039','RAI-BD-040','RAI-BD-041','RAI-BD-042','RAI-BD-043','RAI-BD-044','RAI-BD-045','RAI-BD-046','RAI-BD-047','RAI-BD-048','RAI-BD-049','RAI-BD-050']);
-const normalizeSearchText = value => String(value??'').toLocaleLowerCase().normalize('NFKD').replace(/[’']/g,'').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim().replace(/\\s+/g,' ');
+const normalizeSearchText = value => String(value??'').toLocaleLowerCase().normalize('NFKD').replace(/[’']/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
 const categoryGroup = value => {
   const text=normalizeSearchText(value);
-  if(/\\b(kitchen|cookware|cook ware|tableware)\\b/.test(text)||text.includes('কিচেন'))return 'Kitchen';
-  if(/\\b(bedroom|bed|bedding|living|home textile|home decor)\\b/.test(text)||text.includes('বেডরুম'))return 'Bedroom';
-  if(/\\b(men|man|mens|mans|male|panjabi|panjabis|gents)\\b/.test(text)||text.includes('পুরুষ'))return 'Men';
-  if(/\\b(women|woman|womens|womans|female|ladies|abaya|hijab)\\b/.test(text)||text.includes('নারী'))return 'Women';
-  if(/\\b(kids|kid|children|child|baby|babies|newborn|toys|feeding|nursery)\\b/.test(text)||text.includes('শিশু')||text.includes('বেবি'))return 'Kids & Baby';
+  if(/\b(kitchen|cookware|cook ware|tableware)\b/.test(text)||text.includes('কিচেন'))return 'Kitchen';
+  if(/\b(bedroom|bed|bedding|living|home textile|home decor)\b/.test(text)||text.includes('বেডরুম'))return 'Bedroom';
+  if(/\b(men|man|mens|mans|male|panjabi|panjabis|gents)\b/.test(text)||text.includes('পুরুষ'))return 'Men';
+  if(/\b(women|woman|womens|womans|female|ladies|abaya|hijab)\b/.test(text)||text.includes('নারী'))return 'Women';
+  if(/\b(kids|kid|children|child|baby|babies|newborn|toys|feeding|nursery)\b/.test(text)||text.includes('শিশু')||text.includes('বেবি'))return 'Kids & Baby';
   return '';
 };
 const resolveCategorySearch = (value,items) => {
