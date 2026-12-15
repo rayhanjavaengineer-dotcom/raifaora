@@ -28,6 +28,7 @@ const readWishlistProducts = () => { try { const value=JSON.parse(localStorage.g
 
 function App() {
   const [menuOpen,setMenuOpen]=useState(false), [searchOpen,setSearchOpen]=useState(false), [query,setQuery]=useState('');
+  const [mobileMenuOpen,setMobileMenuOpen]=useState(false), [mobileSearchOpen,setMobileSearchOpen]=useState(false), [accountOpen,setAccountOpen]=useState(false);
   const [wishlistOpen,setWishlistOpen]=useState(false), [wishlist,setWishlist]=useState(readWishlist);
   const [wishlistProducts,setWishlistProducts]=useState(readWishlistProducts);
   const [lang,setLang]=useState('EN'), [category,setCategory]=useState('All products'), [sort,setSort]=useState('featured'), [featuredOnly,setFeaturedOnly]=useState(false);
@@ -58,7 +59,7 @@ function App() {
   const [reviewForm,setReviewForm]=useState({orderCode:'',phone:'',text:''});
   const overlayHistoryRef=useRef(false);
   useEffect(()=>{
-    const hasOverlay=Boolean(checkoutOpen||orderResult||selectedProduct||cartOpen||wishlistOpen||searchOpen||menuOpen);
+    const hasOverlay=Boolean(checkoutOpen||orderResult||selectedProduct||cartOpen||wishlistOpen||searchOpen||menuOpen||mobileMenuOpen||mobileSearchOpen||accountOpen);
     if(!hasOverlay)return;
     const previousOverflow=document.body.style.overflow;
     const previousOverscroll=document.body.style.overscrollBehavior;
@@ -70,7 +71,7 @@ function App() {
     };
   },[checkoutOpen,orderResult,selectedProduct,cartOpen,wishlistOpen,searchOpen,menuOpen]);
   useEffect(()=>{
-    const hasOverlay=Boolean(checkoutOpen||orderResult||selectedProduct||cartOpen||wishlistOpen||searchOpen||menuOpen);
+    const hasOverlay=Boolean(checkoutOpen||orderResult||selectedProduct||cartOpen||wishlistOpen||searchOpen||menuOpen||mobileMenuOpen||mobileSearchOpen||accountOpen);
     const closeTopOverlay=()=>{
       if(!overlayHistoryRef.current)return;
       overlayHistoryRef.current=false;
@@ -80,7 +81,10 @@ function App() {
       if(cartOpen){setCartOpen(false);return;}
       if(wishlistOpen){setWishlistOpen(false);return;}
       if(searchOpen){setSearchOpen(false);return;}
-      if(menuOpen){setMenuOpen(false);}
+      if(menuOpen){setMenuOpen(false);return;}
+      if(mobileMenuOpen){setMobileMenuOpen(false);return;}
+      if(mobileSearchOpen){setMobileSearchOpen(false);return;}
+      if(accountOpen){setAccountOpen(false);}
     };
     const onPopState=()=>{
       if(hasOverlay)closeTopOverlay();
@@ -520,13 +524,18 @@ function App() {
 
       <section className="newsletter" id="contact"><div><span className="eyebrow light">{bn?"যোগাযোগ রাখুন":"LET’S STAY CONNECTED"}</span><h2>{bn?<>সুন্দর কিছু <em>আসছে শিগগিরই।</em></>:<>Something good is <em>on its way.</em></>}</h2><p>{bn?"পণ্য সম্পর্কে জানতে বা অর্ডারের সহায়তায় সরাসরি যোগাযোগ করুন।":"For product enquiries and order support, reach us directly."}</p></div><div className="contact-actions support-cards"><a className="support-card support-call" href={'tel:+'+supportPhoneIntl}><span className="support-icon"><Headphones size={20}/></span><span><small>{bn?"গ্রাহক সহায়তা":"CUSTOMER HELPLINE"}</small><b>{supportPhoneRaw}</b><em>{bn?"অর্ডারের সহায়তায় কল করুন":"Call for order assistance"}</em></span><ArrowUpRight size={17}/></a><a className="support-card support-whatsapp" href={'https://wa.me/'+whatsappIntl} target="_blank" rel="noreferrer"><span className="support-icon"><MessageCircle size={20}/></span><span><small>{bn?"অফিশিয়াল হোয়াটসঅ্যাপ":"OFFICIAL WHATSAPP"}</small><b>{whatsappRaw}</b><em>{bn?"আমাদের সাপোর্ট টিমের সঙ্গে কথা বলুন":"Chat with our support team"}</em></span><ArrowUpRight size={17}/></a></div></section>
     </main>
-    <nav className="mobile-bottom-nav" aria-label={bn?"মোবাইল নেভিগেশন":"Mobile navigation"}>
+    {createPortal(<>
+      {mobileMenuOpen&&<div className="mobile-action-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setMobileMenuOpen(false);}}><section className="mobile-action-sheet" role="dialog" aria-modal="true" aria-label={bn?"শপিং মেনু":"Shopping menu"}><div className="mobile-sheet-head"><div><small>RAIFAORA</small><h2>{bn?"কোথায় যেতে চান?":"Explore RAIFAORA"}</h2></div><button type="button" onClick={()=>setMobileMenuOpen(false)} aria-label="Close menu"><X/></button></div><a href="#shop" onClick={()=>setMobileMenuOpen(false)}>{bn?"সব পণ্য":"Shop all products"}<ArrowRight/></a><a href="#categories" onClick={()=>setMobileMenuOpen(false)}>{bn?"বিভাগসমূহ":"Shop by category"}<ArrowRight/></a><a href="#story" onClick={()=>setMobileMenuOpen(false)}>{bn?"আমাদের গল্প":"Our story"}<ArrowRight/></a><a href="#contact" onClick={()=>setMobileMenuOpen(false)}>{bn?"যোগাযোগ ও সহায়তা":"Contact & support"}<ArrowRight/></a></section></div>}
+      {mobileSearchOpen&&<div className="mobile-action-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setMobileSearchOpen(false);}}><section className="mobile-action-sheet mobile-search-sheet" role="dialog" aria-modal="true" aria-label={bn?"পণ্য খুঁজুন":"Search products"}><div className="mobile-sheet-head"><div><small>RAIFAORA SEARCH</small><h2>{bn?"আপনার পণ্য খুঁজুন":"Find what you need"}</h2></div><button type="button" onClick={()=>setMobileSearchOpen(false)} aria-label="Close search"><X/></button></div><form className="mobile-search-form" onSubmit={e=>{e.preventDefault();setMobileSearchOpen(false);document.getElementById('shop')?.scrollIntoView({behavior:'smooth',block:'start'});}}><Search/><input autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder={bn?"পণ্যের নাম লিখুন...":"Search products..."}/><button type="submit">{bn?"খুঁজুন":"SEARCH"}</button></form><p>{bn?"সার্চের ফলাফল দেখতে পণ্য তালিকায় নিয়ে যাওয়া হবে।":"Submit to view matching items in the product catalogue."}</p></section></div>}
+      {accountOpen&&<div className="mobile-action-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setAccountOpen(false);}}><section className="mobile-action-sheet" role="dialog" aria-modal="true" aria-label={bn?"কাস্টমার অ্যাকাউন্ট":"Customer account"}><div className="mobile-sheet-head"><div><small>RAIFAORA ACCOUNT</small><h2>{bn?"আপনার অ্যাকাউন্ট":"Your account"}</h2></div><button type="button" onClick={()=>setAccountOpen(false)} aria-label="Close account"><X/></button></div><div className="mobile-account-notice"><UserRound/><div><b>{bn?"কাস্টমার লগইন এখনো চালু হয়নি":"Customer sign-in is not available yet"}</b><p>{bn?"কাস্টমার অ্যাকাউন্ট ও অর্ডার হিস্ট্রির সুবিধা চালু হলে এখানে পাওয়া যাবে।":"Customer sign-in and order history are not enabled yet. This panel will connect when that feature is ready."}</p></div></div><a href="#contact" onClick={()=>setAccountOpen(false)}>{bn?"সহায়তার জন্য যোগাযোগ করুন":"Contact customer support"}<ArrowRight/></a></section></div>}
+    </>,document.body)}
+    {createPortal(<nav className="mobile-bottom-nav" aria-label={bn?"মোবাইল নেভিগেশন":"Mobile navigation"}>
       <a className="mobile-bottom-item" href="#top" aria-label={bn?"হোম":"Home"}><Home size={20}/><span>{bn?"হোম":"HOME"}</span></a>
-      <button className={menuOpen?"mobile-bottom-item active":"mobile-bottom-item"} type="button" onClick={()=>{setMenuOpen(value=>!value);setSearchOpen(false);}} aria-label={bn?"মেনু":"Menu"} aria-expanded={menuOpen}><LayoutGrid size={20}/><span>{bn?"মেনু":"MENU"}</span></button>
-      <button className="mobile-bottom-item mobile-bottom-cart" type="button" onClick={()=>{setCartOpen(true);setMenuOpen(false);}} aria-label={(bn?"কার্ট, ":"Cart, ")+count+(bn?"টি পণ্য":" items")}><ShoppingBag size={20}/>{count>0&&<i>{count}</i>}<span>{bn?"কার্ট":"CART"}</span></button>
-      <button className="mobile-bottom-item" type="button" onClick={()=>{setSearchOpen(value=>!value);setMenuOpen(false);}} aria-label={bn?"পণ্য খুঁজুন":"Search"} aria-expanded={searchOpen}><Search size={20}/><span>{bn?"খুঁজুন":"SEARCH"}</span></button>
-      <a className="mobile-bottom-item" href="#contact" aria-label={bn?"সহায়তা ও যোগাযোগ":"Help and contact"}><Headphones size={20}/><span>{bn?"সহায়তা":"HELP"}</span></a>
-    </nav>
+      <button className={mobileMenuOpen?"mobile-bottom-item active":"mobile-bottom-item"} type="button" onClick={()=>{setMobileMenuOpen(true);setMobileSearchOpen(false);setAccountOpen(false);}} aria-label={bn?"মেনু খুলুন":"Open menu"} aria-expanded={mobileMenuOpen}><LayoutGrid size={20}/><span>{bn?"মেনু":"MENU"}</span></button>
+      <button className="mobile-bottom-item mobile-bottom-cart" type="button" onClick={()=>{setCartOpen(true);setMobileMenuOpen(false);setMobileSearchOpen(false);setAccountOpen(false);}} aria-label={(bn?"কার্ট, ":"Cart, ")+count+(bn?"টি পণ্য":" items")}><ShoppingBag size={20}/>{count>0&&<i>{count}</i>}<span>{bn?"কার্ট":"CART"}</span></button>
+      <button className={mobileSearchOpen?"mobile-bottom-item active":"mobile-bottom-item"} type="button" onClick={()=>{setMobileSearchOpen(true);setMobileMenuOpen(false);setAccountOpen(false);}} aria-label={bn?"পণ্য খুঁজুন":"Open product search"} aria-expanded={mobileSearchOpen}><Search size={20}/><span>{bn?"খুঁজুন":"SEARCH"}</span></button>
+      <button className={accountOpen?"mobile-bottom-item active":"mobile-bottom-item"} type="button" onClick={()=>{setAccountOpen(true);setMobileMenuOpen(false);setMobileSearchOpen(false);}} aria-label={bn?"কাস্টমার অ্যাকাউন্ট":"Customer account"} aria-expanded={accountOpen}><UserRound size={20}/><span>{bn?"অ্যাকাউন্ট":"ACCOUNT"}</span></button>
+    </nav>,document.body)}
     <footer className="premium-footer">
   <div className="footer-main">
     <div className="footer-brand-block">
