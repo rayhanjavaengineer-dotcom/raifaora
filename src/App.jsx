@@ -38,7 +38,7 @@ const resolveCategorySearch = (value,items) => {
   if(!group)return null;
   return items.find(item=>item.name!=='All products'&&categoryEntryGroup(item)===group)||null;
 };
-const photo = id => typeof id==='string' && /^https:\/\//i.test(id) ? id : '';
+const photo = (id,width=900) => { if(typeof id!=='string')return ''; const value=id.trim(); if(/^https:\/\//i.test(value))return value; if(/^photo-[A-Za-z0-9-]+$/.test(value))return 'https://images.unsplash.com/'+value+'?auto=format&fit=crop&w='+Math.max(320,Math.min(1600,Number(width)||900))+'&q=85'; return ''; };
 const money = n => '৳'+Number(n||0).toLocaleString('en-BD');
 const readCart = () => { try { return JSON.parse(localStorage.getItem('raifaora-cart')||'[]'); } catch { return []; } };
 const readWishlist = () => { try { const value=JSON.parse(localStorage.getItem('raifaora-wishlist')||'[]'); return Array.isArray(value)?value.filter(id=>typeof id==='string'):[]; } catch { return []; } };
@@ -301,7 +301,7 @@ function App() {
           if(!active)return;
           if(!Array.isArray(rows))throw new Error('Catalogue response was invalid');
           const approvedCategories=categories.filter(item=>item.name!=='All products');
-          const mapped=rows.filter(row=>approvedCategories.some(item=>categoryEntryGroup(item)===categoryGroup(row.category))&&(row.is_demo===true?false:(row.is_demo===false?true:!demoProductIds.has(row.id)))&&row.archived_at==null&&row.image&&row.name&&Number(row.price)>0&&Number(row.stock)>0).map(row=>({
+          const mapped=rows.filter(row=>(row.is_demo===true?false:(row.is_demo===false?true:!demoProductIds.has(row.id)))&&row.archived_at==null&&row.image&&row.name&&Number(row.price)>0&&Number(row.stock)>0).map(row=>({
             id:row.id,sku:row.sku||row.id,name:row.name,category:approvedCategories.find(item=>categoryEntryGroup(item)===categoryGroup(row.category))?.name||row.category,price:Number(row.price),old:row.old_price==null?null:Number(row.old_price),image:row.image,description:row.description||'',stock:Math.max(0,Number(row.stock)||0),active:row.active===true,featured:row.featured===true,sortOrder:Number(row.sort_order)||0,attributes:row.attributes||{}
           }));
           setProducts(mapped);
