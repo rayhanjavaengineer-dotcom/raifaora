@@ -20,6 +20,21 @@ const defaultHeroSlides = [
   { key:"kids", category:"Kids & Baby", title:"Little essentials. A lot of love.", bnTitle:"ছোট্টদের জন্য যত্নের আয়োজন।", description:"Kidswear, newborn essentials, toys, nursery, feeding and baby-care favourites.", bnDescription:"শিশুদের পোশাক, নবজাতকের সামগ্রী, খেলনা, নার্সারি, ফিডিং ও বেবি কেয়ার।", image:"https://images.unsplash.com/photo-1777397660834-67c6d0eabe15?auto=format&fit=max&w=2600&q=85", alt:"Neutral baby outfit flat lay with sandals and wooden toy", position:"center" }
 ];
 const demoProductIds = new Set(['RAI-BD-001','RAI-BD-002','RAI-BD-003','RAI-BD-004','RAI-BD-005','RAI-BD-006','RAI-BD-007','RAI-BD-008','RAI-BD-009','RAI-BD-010','RAI-BD-011','RAI-BD-012','RAI-BD-013','RAI-BD-014','RAI-BD-015','RAI-BD-016','RAI-BD-017','RAI-BD-018','RAI-BD-019','RAI-BD-020','RAI-BD-021','RAI-BD-022','RAI-BD-023','RAI-BD-024','RAI-BD-025','RAI-BD-026','RAI-BD-027','RAI-BD-028','RAI-BD-029','RAI-BD-030','RAI-BD-031','RAI-BD-032','RAI-BD-033','RAI-BD-034','RAI-BD-035','RAI-BD-036','RAI-BD-037','RAI-BD-038','RAI-BD-039','RAI-BD-040','RAI-BD-041','RAI-BD-042','RAI-BD-043','RAI-BD-044','RAI-BD-045','RAI-BD-046','RAI-BD-047','RAI-BD-048','RAI-BD-049','RAI-BD-050']);
+const normalizeSearchText = value => String(value??'').toLocaleLowerCase().normalize('NFKD').replace(/[’']/g,'').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim().replace(/\\s+/g,' ');
+const categoryGroup = value => {
+  const text=normalizeSearchText(value);
+  if(/\\b(kitchen|cookware|cook ware|tableware)\\b/.test(text)||text.includes('কিচেন'))return 'Kitchen';
+  if(/\\b(bedroom|bed|bedding|living|home textile|home decor)\\b/.test(text)||text.includes('বেডরুম'))return 'Bedroom';
+  if(/\\b(men|man|mens|mans|male|panjabi|panjabis|gents)\\b/.test(text)||text.includes('পুরুষ'))return 'Men';
+  if(/\\b(women|woman|womens|womans|female|ladies|abaya|hijab)\\b/.test(text)||text.includes('নারী'))return 'Women';
+  if(/\\b(kids|kid|children|child|baby|babies|newborn|toys|feeding|nursery)\\b/.test(text)||text.includes('শিশু')||text.includes('বেবি'))return 'Kids & Baby';
+  return '';
+};
+const resolveCategorySearch = (value,items) => {
+  const group=categoryGroup(value);
+  if(!group)return null;
+  return items.find(item=>item.name!=='All products'&&categoryGroup(item.name+' '+(item.label||'')+' '+(item.bn||''))===group)||null;
+};
 const photo = id => typeof id==='string' && /^https:\/\//i.test(id) ? id : '';
 const money = n => '৳'+Number(n||0).toLocaleString('en-BD');
 const readCart = () => { try { return JSON.parse(localStorage.getItem('raifaora-cart')||'[]'); } catch { return []; } };
@@ -282,9 +297,9 @@ function App() {
         .then(rows=>{
           if(!active)return;
           if(!Array.isArray(rows))throw new Error('Catalogue response was invalid');
-          const approvedCategories=new Set(categories.filter(item=>item.name!=='All products').map(item=>item.name));
-          const mapped=rows.filter(row=>approvedCategories.has(row.category)&&(row.is_demo===true?false:(row.is_demo===false?true:!demoProductIds.has(row.id)))&&row.archived_at==null&&row.image&&row.name&&Number(row.price)>0&&Number(row.stock)>0).map(row=>({
-            id:row.id,sku:row.sku||row.id,name:row.name,category:row.category,price:Number(row.price),old:row.old_price==null?null:Number(row.old_price),image:row.image,description:row.description||'',stock:Math.max(0,Number(row.stock)||0),active:row.active===true,featured:row.featured===true,sortOrder:Number(row.sort_order)||0,attributes:row.attributes||{}
+          const approvedCategories=categories.filter(item=>item.name!=='All products');
+          const mapped=rows.filter(row=>approvedCategories.some(item=>categoryGroup(item.name+' '+(item.label||'')+' '+(item.bn||''))===categoryGroup(row.category))&&(row.is_demo===true?false:(row.is_demo===false?true:!demoProductIds.has(row.id)))&&row.archived_at==null&&row.image&&row.name&&Number(row.price)>0&&Number(row.stock)>0).map(row=>({
+            id:row.id,sku:row.sku||row.id,name:row.name,category:approvedCategories.find(item=>categoryGroup(item.name+' '+(item.label||'')+' '+(item.bn||''))===categoryGroup(row.category))?.name||row.category,price:Number(row.price),old:row.old_price==null?null:Number(row.old_price),image:row.image,description:row.description||'',stock:Math.max(0,Number(row.stock)||0),active:row.active===true,featured:row.featured===true,sortOrder:Number(row.sort_order)||0,attributes:row.attributes||{}
           }));
           setProducts(mapped);
           setCatalogueStatus('ready');
@@ -336,7 +351,14 @@ function App() {
   useEffect(()=>{localStorage.setItem('raifaora-wishlist',JSON.stringify(wishlist));},[wishlist]);
   useEffect(()=>{localStorage.setItem('raifaora-wishlist-products',JSON.stringify(wishlistProducts));},[wishlistProducts]);
   const filtered=useMemo(()=>{
-    let list=products.filter(p=>(category==='All products'||p.category===category)&&(!featuredOnly||p.featured)&&(p.name+' '+p.category).toLowerCase().includes(query.toLowerCase()));
+    const selectedGroup=categoryGroup(category);
+    const search=normalizeSearchText(query);
+    let list=products.filter(p=>{
+      const productGroup=categoryGroup(p.category);
+      const categoryMatch=category==='All products'||(selectedGroup?productGroup===selectedGroup:p.category===category);
+      const searchable=normalizeSearchText([p.name,p.category,p.description,p.sku,JSON.stringify(p.attributes||{})].join(' '));
+      return categoryMatch&&(!featuredOnly||p.featured)&&(!search||searchable.includes(search));
+    });
     if(sort==='price-low') list=[...list].sort((a,b)=>a.price-b.price);
     if(sort==='price-high') list=[...list].sort((a,b)=>b.price-a.price);
     if(sort==='name') list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
@@ -485,7 +507,7 @@ function App() {
       {authSession&&<button className="admin-signout-btn" type="button" onClick={signOutAdmin}><LogOut size={15}/> Sign out</button>}
       <small className="admin-auth-foot">Protected by Supabase Auth and server-side role checks. No service-role key is used in the browser.</small>
     </section></div>}
-    {searchOpen&&<div className="searchbar" role="search" aria-label={bn?"পণ্য খুঁজুন":"Search the RAIFAORA catalogue"}><div className="searchbar-input-row"><Search size={18}/><input autoFocus placeholder={bn?"পণ্যের নাম বা ক্যাটাগরি লিখুন...":"Search products or a category..."} value={query} onChange={e=>{const value=e.target.value;const typed=value.trim().toLocaleLowerCase();const matched=categories.find(c=>c.name!=="All products"&&[c.name,c.label,c.bn].some(v=>v&&v.toLocaleLowerCase()===typed));if(matched){setCategory(matched.name);setQuery("");}else{setQuery(value);}}}/><button type="button" aria-label={bn?"সার্চ বন্ধ করুন":"Close search"} onClick={()=>{setSearchOpen(false);setQuery("");setCategory("All products");}}><X size={18}/></button></div></div>}
+    {searchOpen&&<div className="searchbar" role="search" aria-label={bn?"পণ্য খুঁজুন":"Search the RAIFAORA catalogue"}><div className="searchbar-input-row"><Search size={18}/><input autoFocus placeholder={bn?"পণ্যের নাম, ক্যাটাগরি বা পণ্যের ধরন লিখুন...":"Search any product, category or item type..."} value={query} onChange={e=>{const value=e.target.value;const matched=resolveCategorySearch(value,categories);if(matched){setCategory(matched.name);setQuery("");}else{setCategory("All products");setQuery(value);}}}/><button type="button" aria-label={bn?"সার্চ বন্ধ করুন":"Close search"} onClick={()=>{setSearchOpen(false);setQuery("");setCategory("All products");}}><X size={18}/></button></div><div className="search-results-panel">{(query.trim()||category!=="All products")&&<><div className="search-results-heading"><strong>{category!=="All products"?(bn?category+' বিভাগের পণ্য':category+' products'):(bn?'সার্চের ফলাফল':'Search results')}</strong><span>{filtered.length} {bn?'টি পণ্য':'products'}</span></div>{catalogueStatus==='loading'?<p className="search-results-state">{bn?'পণ্য লোড হচ্ছে...':'Loading products...'}</p>:catalogueStatus==='error'?<p className="search-results-state">{bn?'পণ্যের তালিকা পাওয়া যাচ্ছে না।':'The product catalogue is temporarily unavailable.'}</p>:filtered.length?<div className="search-results-grid">{filtered.map(renderProductCard)}</div>:<p className="search-results-state">{bn?'এই ক্যাটাগরি বা সার্চে কোনো যাচাইকৃত পণ্য পাওয়া যায়নি।':'No verified products match this search yet.'}</p>}</>}</div></div>}
     <main>
       <section className="hero hero-editorial hero-product-led hero-carousel" aria-label={bn?"RAIFAORA পণ্যের বিভাগসমূহ":"RAIFAORA collection highlights"} aria-roledescription="carousel">
         <div className="hero-visual" aria-hidden="true">{heroSlides.map((slide,index)=><img className={index===heroIndex?"hero-img active":"hero-img"} key={slide.key} src={slide.image} alt="" style={{objectPosition:slide.position}} loading={index===heroIndex?"eager":"lazy"} fetchPriority={index===heroIndex?"high":"low"} decoding="async" />)}</div>
