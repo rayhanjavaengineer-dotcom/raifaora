@@ -1553,3 +1553,22 @@ img{max-width:100%;height:auto}
 @media(prefers-reduced-motion:reduce){
   .site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{transition:none!important}
 }
+
+
+/* IMAGE-ONLY HERO — remove every overlay label, heading, description and CTA. */
+.site main>.hero.hero-product-led.hero-carousel .hero-shade,
+.site main>.hero.hero-product-led.hero-carousel .hero-content,
+.site main>.hero.hero-product-led.hero-carousel .hero-carousel-controls{
+  display:none!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#102b21!important;
+}
+@media(max-width:767px){
+  .site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{
+    object-fit:contain!important;
+    object-position:center!important;
+  }
+}
