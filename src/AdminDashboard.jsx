@@ -119,6 +119,44 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
     }catch(e){setError(e.message||'Category save করা যায়নি।');}
     finally{setCategorySaving(false);}
   };
+  const openNewSubcategory=category=>{
+    setEditingSubcategoryId('');
+    setSubcategoryForm({category_id:category.id,name:'',name_bn:'',description:'',description_bn:'',sort_order:subcategories.filter(item=>item.category_id===category.id).length+1,active:true});
+    setSubcategoryEditorOpen(true);setError('');setNotice('');
+  };
+  const openEditSubcategory=item=>{
+    setEditingSubcategoryId(item.id);
+    setSubcategoryForm({...item});
+    setSubcategoryEditorOpen(true);setError('');setNotice('');
+  };
+  const saveSubcategory=async event=>{
+    event.preventDefault();setSubcategorySaving(true);setError('');setNotice('');
+    try{
+      const name=subcategoryForm.name.trim();
+      const category=categories.find(item=>item.id===subcategoryForm.category_id);
+      if(!category||!name)throw new Error('Parent category এবং English subcategory name পূরণ করুন।');
+      const duplicate=subcategories.some(item=>item.id!==editingSubcategoryId&&item.category_id===category.id&&item.name.toLowerCase()===name.toLowerCase());
+      if(duplicate)throw new Error('এই Category-তে একই Subcategory আগে থেকেই আছে।');
+      const slug=editingSubcategoryId?subcategoryForm.slug:name.toLowerCase().trim().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+      const payload={category_id:category.id,slug,name,name_bn:subcategoryForm.name_bn.trim(),description:subcategoryForm.description.trim(),description_bn:subcategoryForm.description_bn.trim(),sort_order:Number(subcategoryForm.sort_order)||0,active:!!subcategoryForm.active,updated_at:new Date().toISOString()};
+      const response=await fetch(supabaseUrl+'/rest/v1/category_subcategories'+(editingSubcategoryId?'?id=eq.'+encodeURIComponent(editingSubcategoryId):''),{method:editingSubcategoryId?'PATCH':'POST',headers:{...headers,Prefer:'return=representation'},body:JSON.stringify(payload)});
+      if(!response.ok)throw new Error('Subcategory save হয়নি: '+(await response.text()).slice(0,260));
+      const rows=await response.json();
+      if(editingSubcategoryId)setSubcategories(current=>current.map(item=>item.id===editingSubcategoryId?(rows[0]||{...item,...payload}):item));
+      else setSubcategories(current=>[...(rows.length?rows:[{...payload,id:'pending-'+Date.now()}]),...current]);
+      setSubcategoryEditorOpen(false);setNotice(editingSubcategoryId?'Subcategory update হয়েছে।':'নতুন Subcategory তৈরি হয়েছে।');
+    }catch(e){setError(e.message||'Subcategory save করা যায়নি।');}
+    finally{setSubcategorySaving(false);}
+  };
+  const setSubcategoryActive=async(item,active)=>{
+    setError('');setNotice('');
+    try{
+      const response=await fetch(supabaseUrl+'/rest/v1/category_subcategories?id=eq.'+encodeURIComponent(item.id),{method:'PATCH',headers:{...headers,Prefer:'return=representation'},body:JSON.stringify({active,updated_at:new Date().toISOString()})});
+      if(!response.ok)throw new Error((await response.text()).slice(0,240));
+      const rows=await response.json();setSubcategories(current=>current.map(row=>row.id===item.id?(rows[0]||{...row,active}):row));setNotice(active?'Subcategory Active করা হয়েছে।':'Subcategory Inactive করা হয়েছে।');
+    }catch(e){setError('Subcategory status পরিবর্তন হয়নি: '+e.message);}
+  };
+
   const setCategoryActive=async(category,active)=>{
     if(!active&&!window.confirm('এই Category Inactive করলে এর সব পণ্য Storefront-এর Category filter থেকে লুকানো থাকবে। চালিয়ে যাবে?'))return;
     setError('');setNotice('');
@@ -277,6 +315,10 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
           <img src={category.image_url||''} alt={category.image_alt||category.display_name||category.name} onError={event=>{event.currentTarget.style.visibility='hidden';}}/>
           <div className="ra-admin-category-main"><b>{category.display_name||category.name}</b><small>{category.name_bn||'বাংলা নাম যোগ করা হয়নি'} · /{category.slug}</small><p>{category.description||'No description'}</p><span className={category.active?'ra-admin-pill good':'ra-admin-pill'}>{category.active?'ACTIVE':'INACTIVE'}</span></div>
           <div className="ra-admin-product-actions"><button onClick={()=>openEditCategory(category)}>Edit</button><button onClick={()=>setCategoryActive(category,!category.active)}>{category.active?'Deactivate':'Activate'}</button></div>
+          <div className="ra-admin-subcategory-panel">
+            <div className="ra-admin-subcategory-head"><b>Subcategories · {subcategories.filter(item=>item.category_id===category.id).length}</b><button type="button" onClick={()=>openNewSubcategory(category)}>＋ Add subcategory</button></div>
+            <div className="ra-admin-subcategory-list">{subcategories.filter(item=>item.category_id===category.id).map(item=><div className="ra-admin-subcategory-row" key={item.id}><span><b>{item.name}</b><small>{item.name_bn||'বাংলা নাম যোগ করা হয়নি'} · /{item.slug}</small></span><span className={item.active?'ra-admin-pill good':'ra-admin-pill'}>{item.active?'ACTIVE':'INACTIVE'}</span><button type="button" onClick={()=>openEditSubcategory(item)}>Edit</button><button type="button" onClick={()=>setSubcategoryActive(item,!item.active)}>{item.active?'Deactivate':'Activate'}</button></div>)}</div>
+          </div>
         </article>)}
         {!categories.length&&<div className="ra-admin-empty">কোনো Category পাওয়া যায়নি। Add category দিয়ে শুরু করুন।</div>}</div>
         <p className="ra-admin-category-note">নিরাপত্তার জন্য Category স্থায়ীভাবে Delete করা হয় না। Edit-এ মূল English category key ও URL slug অপরিবর্তিত থাকবে, যাতে পুরোনো পণ্য ও Homepage slide-এর সংযোগ নষ্ট না হয়। Display name, বাংলা নাম, বিবরণ, ছবি ও Sort order পরিবর্তন করা যাবে।</p>
@@ -293,6 +335,15 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       {categoryImagePreview&&<img className="ra-admin-image-preview" src={categoryImagePreview} alt="Category preview" onError={event=>{event.currentTarget.style.opacity='.35';}}/>}
       <div className="ra-admin-form-grid"><label>Image alt text<input value={categoryForm.image_alt} onChange={event=>setCategoryForm(value=>({...value,image_alt:event.target.value}))}/></label><label>Sort order<input type="number" step="1" value={categoryForm.sort_order} onChange={event=>setCategoryForm(value=>({...value,sort_order:event.target.value}))}/></label></div>
       <div className="ra-admin-editor-actions"><button type="button" onClick={()=>setCategoryEditorOpen(false)}>Cancel</button><button className="ra-admin-primary" type="submit" disabled={categorySaving}>{categorySaving?'Saving…':editingCategoryId?'Save changes':'Create category'}</button></div>
+    </form></div>}
+    {subcategoryEditorOpen&&<div className="ra-admin-editor-backdrop"><form className="ra-admin-editor" onSubmit={saveSubcategory}>
+      <div className="ra-admin-editor-head"><div><span className="ra-admin-kicker">RAIFAORA CATEGORY STRUCTURE</span><h3>{editingSubcategoryId?'Edit subcategory':'Create subcategory'}</h3></div><button type="button" onClick={()=>setSubcategoryEditorOpen(false)}>✕</button></div>
+      <label>Parent category *<select required value={subcategoryForm.category_id} disabled={!!editingSubcategoryId} onChange={e=>setSubcategoryForm(v=>({...v,category_id:e.target.value}))}>{categories.map(category=><option key={category.id} value={category.id}>{category.display_name||category.name}</option>)}</select></label>
+      <label>English subcategory name *<input required value={subcategoryForm.name} onChange={e=>setSubcategoryForm(v=>({...v,name:e.target.value}))} placeholder="e.g. Cookware"/></label>
+      <label>বাংলা নাম<input value={subcategoryForm.name_bn} onChange={e=>setSubcategoryForm(v=>({...v,name_bn:e.target.value}))} placeholder="যেমন: রান্নার হাঁড়ি-পাতিল"/></label>
+      <div className="ra-admin-form-grid"><label>English description<textarea rows="2" value={subcategoryForm.description} onChange={e=>setSubcategoryForm(v=>({...v,description:e.target.value}))}/></label><label>বাংলা বিবরণ<textarea rows="2" value={subcategoryForm.description_bn} onChange={e=>setSubcategoryForm(v=>({...v,description_bn:e.target.value}))}/></label></div>
+      <div className="ra-admin-form-grid"><label>Sort order<input type="number" step="1" value={subcategoryForm.sort_order} onChange={e=>setSubcategoryForm(v=>({...v,sort_order:e.target.value}))}/></label><label className="ra-admin-module-check"><input type="checkbox" checked={!!subcategoryForm.active} onChange={e=>setSubcategoryForm(v=>({...v,active:e.target.checked}))}/> Active</label></div>
+      <div className="ra-admin-editor-actions"><button type="button" onClick={()=>setSubcategoryEditorOpen(false)}>Cancel</button><button className="ra-admin-primary" type="submit" disabled={subcategorySaving}>{subcategorySaving?'Saving…':editingSubcategoryId?'Save changes':'Create subcategory'}</button></div>
     </form></div>}
     {editorOpen&&<div className="ra-admin-editor-backdrop"><form className="ra-admin-editor" onSubmit={saveProduct}>
       <div className="ra-admin-editor-head"><div><span className="ra-admin-kicker">PRODUCT CATALOGUE</span><h3>{editingId?'Edit product':'Add new product'}</h3></div><button type="button" onClick={()=>setEditorOpen(false)}>✕</button></div>
