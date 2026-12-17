@@ -1120,3 +1120,10 @@ body>.product-detail-overlay,body>.checkout-overlay{position:fixed;inset:0;isola
 .search-results-grid .product-desc{display:none}
 .search-results-grid .product-card-shop-now{font-size:10px}
 @media(max-width:700px){.search-results-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.search-results-grid .product-info{padding:8px}.search-results-grid .product-info h3{font-size:11px}.search-results-grid .price{font-size:12px}}
+
+
+/* Subcategory discovery filters */
+.subcategory-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:0 1px}
+.subcategory-pills button{border:1px solid #d9d2c2;border-radius:999px;background:#fffefa;color:#435b4c;padding:8px 13px;font:600 10px/1.2 'DM Sans',sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.subcategory-pills button.active{border-color:#b99b55;background:#10392b;color:#f4e7c4}
+@media(max-width:640px){.subcategory-pills{gap:6px;margin-bottom:13px}.subcategory-pills button{padding:8px 10px;font-size:9px}}
