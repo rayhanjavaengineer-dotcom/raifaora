@@ -145,3 +145,23 @@
 @media(prefers-reduced-motion:reduce){
   .detail-order-card *{transition:none!important}
 }
+
+
+/* Product image viewer must sit above every storefront dialog and panel. */
+.image-zoom-overlay{
+  position:fixed!important;
+  inset:0!important;
+  z-index:2147483000!important;
+  isolation:isolate;
+  display:grid!important;
+  place-items:center!important;
+  background:rgba(5,19,14,.97)!important;
+  pointer-events:auto!important;
+}
+.image-zoom-overlay img{
+  position:relative;
+  z-index:1;
+}
+.image-zoom-close{
+  z-index:2;
+}
