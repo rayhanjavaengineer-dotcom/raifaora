@@ -5,7 +5,7 @@ import AdminManagementModules from './AdminManagementModules.jsx';
 const money = value => '৳' + Number(value || 0).toLocaleString('en-BD');
 const date = value => value ? new Date(value).toLocaleString('en-BD', { dateStyle:'medium', timeStyle:'short' }) : '—';
 const statuses = ['pending','confirmed','processing','shipped','delivered','cancelled','returned','refunded'];
-const blankProduct = () => ({ id:'', sku:'', name:'', category:'Kitchen', price:'', old_price:'', stock:'', description:'', image:'', active:true, featured:false, sort_order:0 });
+const blankProduct = () => ({ id:'', sku:'', name:'', category:'Kitchen', subcategory_id:'', price:'', old_price:'', stock:'', description:'', image:'', active:true, featured:false, sort_order:0 });
 const safeFileName = name => name.normalize('NFKD').replace(/[^a-zA-Z0-9.-]+/g,'-').replace(/^-+|-+$/g,'').slice(-90) || 'product-image';
 
 export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSignOut }) {
@@ -13,6 +13,11 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const [orders,setOrders]=useState([]);
   const [products,setProducts]=useState([]);
   const [categories,setCategories]=useState([]);
+  const [subcategories,setSubcategories]=useState([]);
+  const [subcategoryEditorOpen,setSubcategoryEditorOpen]=useState(false);
+  const [editingSubcategoryId,setEditingSubcategoryId]=useState('');
+  const [subcategoryForm,setSubcategoryForm]=useState({category_id:'',name:'',name_bn:'',description:'',description_bn:'',sort_order:0,active:true});
+  const [subcategorySaving,setSubcategorySaving]=useState(false);
   const [categoryEditorOpen,setCategoryEditorOpen]=useState(false);
   const [editingCategoryId,setEditingCategoryId]=useState('');
   const [categoryForm,setCategoryForm]=useState({slug:'',name:'',display_name:'',name_bn:'',description:'',description_bn:'',image_url:'',image_alt:'',sort_order:0,active:true});
@@ -40,7 +45,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
     try {
       const [or,pr,rr,cr]=await Promise.all([
         fetch(supabaseUrl+'/rest/v1/orders?select=id,order_code,customer_name,phone,district,area,address,note,items,subtotal,delivery_charge,total,status,payment_method,payment_status,created_at,is_demo,archived_at&order=created_at.desc&limit=200',{headers}),
-        fetch(supabaseUrl+'/rest/v1/products?select=id,sku,name,category,price,old_price,stock,image,description,active,is_demo,archived_at,featured,sort_order&order=sort_order.asc,created_at.asc',{headers}),
+        fetch(supabaseUrl+'/rest/v1/products?select=id,sku,name,category,subcategory_id,price,old_price,stock,image,description,active,is_demo,archived_at,featured,sort_order&order=sort_order.asc,created_at.asc',{headers}),
         fetch(supabaseUrl+'/rest/v1/product_reviews?select=id,product_id,reviewer_name,rating,review_text,published,moderation_status,created_at&order=created_at.desc&limit=200',{headers}),
         fetch(supabaseUrl+'/rest/v1/categories?select=id,slug,name,display_name,name_bn,description,description_bn,image_url,image_alt,sort_order,active,created_at,updated_at&order=sort_order.asc,created_at.asc',{headers})
       ]);
@@ -49,7 +54,9 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       if(!rr.ok) throw new Error('রিভিউ লোড করা যায়নি: '+(await rr.text()).slice(0,220));
       if(!cr.ok) throw new Error('ক্যাটাগরি লোড করা যায়নি: '+(await cr.text()).slice(0,220));
       const [orderRows,productRows,reviewRows,categoryRows]=await Promise.all([or.json(),pr.json(),rr.json(),cr.json()]);
-      setOrders(orderRows);setProducts(productRows);setReviews(reviewRows);setCategories(categoryRows);
+      const subcategoryResponse=await fetch(supabaseUrl+'/rest/v1/category_subcategories?select=id,category_id,slug,name,name_bn,description,description_bn,sort_order,active,created_at,updated_at&order=sort_order.asc,created_at.asc',{headers});
+      const subcategoryRows=subcategoryResponse.ok?await subcategoryResponse.json():[];
+      setOrders(orderRows);setProducts(productRows);setReviews(reviewRows);setCategories(categoryRows);setSubcategories(Array.isArray(subcategoryRows)?subcategoryRows:[]);
     } catch(e){setError(e.message||'Dashboard data লোড করা যায়নি।');}
     finally{setLoading(false);}
   },[supabaseUrl,headers]);
@@ -205,7 +212,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       if(!image)throw new Error('পণ্যের একটি ছবি আপলোড বা ছবির URL দিন।');
       const id=editingId||('RAI-'+form.sku.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'-'));
       const payload={
-        id,sku:form.sku.trim(),name:form.name.trim(),category:form.category,
+        id,sku:form.sku.trim(),name:form.name.trim(),category:form.category,subcategory_id:form.subcategory_id||null,
         price:Number(form.price),old_price:form.old_price===''?null:Number(form.old_price),
         stock:Math.floor(Number(form.stock)),description:form.description.trim(),image,
         active:!!form.active,is_demo:false,featured:!!form.featured,
@@ -348,7 +355,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
     {editorOpen&&<div className="ra-admin-editor-backdrop"><form className="ra-admin-editor" onSubmit={saveProduct}>
       <div className="ra-admin-editor-head"><div><span className="ra-admin-kicker">PRODUCT CATALOGUE</span><h3>{editingId?'Edit product':'Add new product'}</h3></div><button type="button" onClick={()=>setEditorOpen(false)}>✕</button></div>
       <label>Product name *<input required value={form.name} onChange={e=>setForm(v=>({...v,name:e.target.value}))} placeholder="e.g. Signature Stainless Steel Cookware Set"/></label>
-      <div className="ra-admin-form-grid"><label>SKU *<input required value={form.sku} onChange={e=>setForm(v=>({...v,sku:e.target.value}))} placeholder="RAI-P-000065" disabled={!!editingId}/></label><label>Category *<select value={form.category} onChange={e=>setForm(v=>({...v,category:e.target.value}))}>{categories.filter(category=>category.active||category.name===form.category).map(category=><option key={category.id} value={category.name}>{category.display_name||category.name}</option>)}</select></label></div>
+      <div className="ra-admin-form-grid"><label>SKU *<input required value={form.sku} onChange={e=>setForm(v=>({...v,sku:e.target.value}))} placeholder="RAI-P-000065" disabled={!!editingId}/></label><label>Category *<select value={form.category} onChange={e=>setForm(v=>({...v,category:e.target.value,subcategory_id:''}))}>{categories.filter(category=>category.active||category.name===form.category).map(category=><option key={category.id} value={category.name}>{category.display_name||category.name}</option>)}</select></label><label>Subcategory<select value={form.subcategory_id||''} onChange={e=>setForm(v=>({...v,subcategory_id:e.target.value}))}><option value="">No subcategory</option>{subcategories.filter(item=>(item.active||item.id===form.subcategory_id)&&categories.find(c=>c.id===item.category_id)?.name===form.category).map(item=><option key={item.id} value={item.id}>{item.name_bn?item.name+' · '+item.name_bn:item.name}</option>)}</select><small>Optional. Only subcategories under the selected category are shown.</small></label></div>
       <div className="ra-admin-form-grid"><label>Price (৳) *<input required type="number" min="1" step="1" value={form.price} onChange={e=>setForm(v=>({...v,price:e.target.value}))}/></label><label>Old price (৳)<input type="number" min="0" step="1" value={form.old_price} onChange={e=>setForm(v=>({...v,old_price:e.target.value}))}/></label></div>
       <div className="ra-admin-form-grid"><label>Stock quantity *<input required type="number" min="0" step="1" value={form.stock} onChange={e=>setForm(v=>({...v,stock:e.target.value}))}/></label><label>Sort order<input type="number" step="1" value={form.sort_order} onChange={e=>setForm(v=>({...v,sort_order:e.target.value}))}/></label></div>
       <label>Description<textarea rows="3" value={form.description} onChange={e=>setForm(v=>({...v,description:e.target.value}))} placeholder="পণ্যের সংক্ষিপ্ত বিবরণ"/></label>
