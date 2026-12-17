@@ -49,8 +49,9 @@ function App() {
   const [mobileMenuOpen,setMobileMenuOpen]=useState(false), [mobileSearchOpen,setMobileSearchOpen]=useState(false), [accountOpen,setAccountOpen]=useState(false);
   const [wishlistOpen,setWishlistOpen]=useState(false), [wishlist,setWishlist]=useState(readWishlist);
   const [wishlistProducts,setWishlistProducts]=useState(readWishlistProducts);
-  const [lang,setLang]=useState('EN'), [category,setCategory]=useState('All products'), [sort,setSort]=useState('featured'), [featuredOnly,setFeaturedOnly]=useState(false);
+  const [lang,setLang]=useState('EN'), [category,setCategory]=useState('All products'), [selectedSubcategory,setSelectedSubcategory]=useState(''), [sort,setSort]=useState('featured'), [featuredOnly,setFeaturedOnly]=useState(false);
   const [categories,setCategories]=useState(initialCategories);
+  const [subcategories,setSubcategories]=useState([]);
   const [heroSlides,setHeroSlides]=useState(defaultHeroSlides);
   const [heroIndex,setHeroIndex]=useState(0), [heroPaused,setHeroPaused]=useState(false);
   const [cart,setCart]=useState(readCart), [cartOpen,setCartOpen]=useState(false), [checkoutOpen,setCheckoutOpen]=useState(false);
@@ -254,6 +255,8 @@ function App() {
         ]);
         if(!categoryResponse.ok||!slideResponse.ok)throw new Error('Managed store content is not available yet');
         const [categoryRows,slideRows]=await Promise.all([categoryResponse.json(),slideResponse.json()]);
+        const subcategoryResponse=await fetch(supabaseUrl+'/rest/v1/category_subcategories?select=id,category_id,slug,name,name_bn,sort_order&active=eq.true&order=sort_order.asc',{headers:supabaseHeaders});
+        const subcategoryRows=subcategoryResponse.ok?await subcategoryResponse.json():[];
         if(settingsResponse.ok){const settingsRows=await settingsResponse.json();if(settingsRows[0])setStoreSettings(settingsRows[0]);}
         if(!active)return;
         if(Array.isArray(categoryRows)){
@@ -261,11 +264,12 @@ function App() {
           // resurrect the built-in fallback departments in that case.
           const categoryPriority=new Map([['Kitchen',1],['Bedroom',2],['Women',3],['Men',4],['Kids & Baby',5]]);
           const managed=categoryRows.map(row=>({
-            name:row.name,bn:row.name_bn||row.name,label:row.display_name||row.name,
+            id:row.id,slug:row.slug,name:row.name,bn:row.name_bn||row.name,label:row.display_name||row.name,
             subline:row.description_bn||row.description||'',description:row.description||'',
             image:photo(row.image_url),imageAlt:row.image_alt||row.display_name||row.name
           }));
           setCategories([{name:'All products',bn:'সব পণ্য'},...managed]);
+          setSubcategories(Array.isArray(subcategoryRows)?subcategoryRows:[]);
         }
         if(Array.isArray(slideRows)&&slideRows.length){
           const names=new Map((categoryRows||[]).map(row=>[row.slug,row.name]));
@@ -294,7 +298,7 @@ function App() {
   useEffect(()=>{
     let active=true;
     if(!supabaseUrl||!supabaseKey){setCatalogueStatus('error');return ()=>{active=false;};}
-    const managedQuery=supabaseUrl+'/rest/v1/products?select=id,sku,name,category,price,old_price,image,description,stock,active,is_demo,archived_at,featured,sort_order,attributes&active=eq.true&is_demo=eq.false&archived_at=is.null&order=sort_order.asc,created_at.asc';
+    const managedQuery=supabaseUrl+'/rest/v1/products?select=id,sku,name,category,subcategory_id,price,old_price,image,description,stock,active,is_demo,archived_at,featured,sort_order,attributes&active=eq.true&is_demo=eq.false&archived_at=is.null&order=sort_order.asc,created_at.asc';
     const legacyQuery=supabaseUrl+'/rest/v1/products?select=id,sku,name,category,price,old_price,image,description,stock,active&active=eq.true&order=created_at.asc';
     const refreshCatalogue=()=>{
       fetch(managedQuery,{headers:supabaseHeaders})
@@ -304,7 +308,7 @@ function App() {
           if(!Array.isArray(rows))throw new Error('Catalogue response was invalid');
           const approvedCategories=categories.filter(item=>item.name!=='All products');
           const mapped=rows.filter(row=>(row.is_demo===true?false:(row.is_demo===false?true:!demoProductIds.has(row.id)))&&row.archived_at==null&&row.image&&row.name&&Number(row.price)>0&&Number(row.stock)>0).map(row=>({
-            id:row.id,sku:row.sku||row.id,name:row.name,category:approvedCategories.find(item=>categoryEntryGroup(item)===categoryGroup(row.category))?.name||row.category,price:Number(row.price),old:row.old_price==null?null:Number(row.old_price),image:row.image,description:row.description||'',stock:Math.max(0,Number(row.stock)||0),active:row.active===true,featured:row.featured===true,sortOrder:Number(row.sort_order)||0,attributes:row.attributes||{}
+            id:row.id,sku:row.sku||row.id,name:row.name,category:approvedCategories.find(item=>categoryEntryGroup(item)===categoryGroup(row.category))?.name||row.category,subcategoryId:row.subcategory_id||'',price:Number(row.price),old:row.old_price==null?null:Number(row.old_price),image:row.image,description:row.description||'',stock:Math.max(0,Number(row.stock)||0),active:row.active===true,featured:row.featured===true,sortOrder:Number(row.sort_order)||0,attributes:row.attributes||{}
           }));
           setProducts(mapped);
           setCatalogueStatus('ready');
@@ -362,15 +366,16 @@ function App() {
     let list=products.filter(p=>{
       const productGroup=categoryGroup(p.category);
       const categoryMatch=selectedGroup?productGroup===selectedGroup:(category==='All products'||p.category===category);
+      const subcategoryMatch=!selectedSubcategory||p.subcategoryId===selectedSubcategory;
       const searchable=normalizeSearchText([p.name,p.category,p.description,p.sku,JSON.stringify(p.attributes||{})].join(' '));
-      return categoryMatch&&(!featuredOnly||p.featured)&&(!search||searchable.includes(search));
+      return categoryMatch&&subcategoryMatch&&(!featuredOnly||p.featured)&&(!search||searchable.includes(search));
     });
     if(sort==='price-low') list=[...list].sort((a,b)=>a.price-b.price);
     if(sort==='price-high') list=[...list].sort((a,b)=>b.price-a.price);
     if(sort==='name') list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
     if(sort==='featured') list=[...list].sort((a,b)=>Number(b.featured)-Number(a.featured)||a.sortOrder-b.sortOrder);
     return list;
-  },[products,query,category,sort,featuredOnly]);
+  },[products,query,category,selectedSubcategory,sort,featuredOnly]);
   const count=cart.reduce((n,x)=>n+x.qty,0), subtotal=cart.reduce((n,x)=>n+x.price*x.qty,0);
   const deliverySettings=storeSettings.delivery_settings||{};
   const freeDeliveryMinimum=deliverySettings.free_delivery_minimum==null?null:Number(deliverySettings.free_delivery_minimum);
@@ -532,7 +537,7 @@ function App() {
       </section>
 
       <section className="section products" id="shop"><div className="section-head"><div><span className="eyebrow">{bn?"সম্পূর্ণ RAIFAORA সংগ্রহ":"THE COMPLETE RAIFAORA EDIT"}</span><h2>{bn?<>বাংলাদেশি <em>পণ্যের সংগ্রহ</em></>:<>Shop the <em>Collection.</em></>}</h2><p>{bn?"পাঁচটি বিভাগে RAIFAORA-র বাছাই করা সংগ্রহ ঘুরে দেখুন।":"Explore the RAIFAORA collection across five departments."}</p></div><span className="product-count">{catalogueStatus==="ready"&&products.length===0?(bn?"সংগ্রহ প্রস্তুত হচ্ছে":"COLLECTION PREPARING"):`${filtered.length} PRODUCTS`}</span></div>
-        {catalogueStatus==="ready"&&<div className="catalog-tools"><div className="category-pills">{categories.map(c=><button className={category===c.name?'active':''} key={c.name} onClick={()=>setCategory(c.name)}>{bn?c.bn:c.name}</button>)}<button className={featuredOnly?'active':''} type="button" aria-pressed={featuredOnly} onClick={()=>setFeaturedOnly(value=>!value)}>{bn?'নির্বাচিত':'Featured'}</button></div><label className="sort-control"><SlidersHorizontal size={15}/><select value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">{bn?"নির্বাচিত":"Featured"}</option><option value="price-low">{bn?"দাম: কম থেকে বেশি":"Price: low to high"}</option><option value="price-high">{bn?"দাম: বেশি থেকে কম":"Price: high to low"}</option><option value="name">{bn?"নাম":"Name"}</option></select></label></div>}
+        {catalogueStatus==="ready"&&<div className="catalog-tools"><div className="category-pills">{categories.map(c=><button className={category===c.name?'active':''} key={c.name} onClick={()=>{setCategory(c.name);setSelectedSubcategory('');}}>{bn?c.bn:c.name}</button>)}<button className={featuredOnly?'active':''} type="button" aria-pressed={featuredOnly} onClick={()=>setFeaturedOnly(value=>!value)}>{bn?'নির্বাচিত':'Featured'}</button></div>{category!=='All products'&&subcategories.some(item=>item.category_id===categories.find(c=>c.name===category)?.id)&&<div className="subcategory-pills"><button type="button" className={!selectedSubcategory?'active':''} onClick={()=>setSelectedSubcategory('')}>{bn?'সব':'All'}</button>{subcategories.filter(item=>item.category_id===categories.find(c=>c.name===category)?.id).map(item=><button type="button" key={item.id} className={selectedSubcategory===item.id?'active':''} onClick={()=>setSelectedSubcategory(item.id)}>{bn?(item.name_bn||item.name):item.name}</button>)}</div>}<label className="sort-control"><SlidersHorizontal size={15}/><select value={sort} onChange={e=>setSort(e.target.value)}><option value="featured">{bn?"নির্বাচিত":"Featured"}</option><option value="price-low">{bn?"দাম: কম থেকে বেশি":"Price: low to high"}</option><option value="price-high">{bn?"দাম: বেশি থেকে কম":"Price: high to low"}</option><option value="name">{bn?"নাম":"Name"}</option></select></label></div>}
          
          {catalogueStatus==='loading'&&<p className="catalogue-state" role="status">{bn?"পণ্যের তালিকা লোড হচ্ছে...":"Loading the product collection..."}</p>}{catalogueStatus==='error'&&<p className="catalogue-state catalogue-error" role="alert">{bn?"পণ্যের তালিকা এখন পাওয়া যাচ্ছে না। নিরাপত্তার জন্য কোনো ডেমো পণ্য দেখানো বা অর্ডার নেওয়া হচ্ছে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন।":"The product collection is temporarily unavailable. Demo products and checkout are disabled for your safety. Please try again later."}</p>}{catalogueStatus==='ready'&&(products.length===0?<div className="catalog-empty"><span className="catalog-empty-kicker">{bn?'যত্নে প্রস্তুত হচ্ছে':'THOUGHTFULLY IN THE MAKING'}</span><h3>{bn?'আমাদের সংগ্রহ আসছে শিগগিরই।':'A considered collection is on its way.'}</h3><p>{bn?'প্রকৃত পণ্যের ছবি, বিবরণ, মূল্য ও মজুত যাচাই সম্পন্ন হলেই RAIFAORA-তে যুক্ত করা হবে।':'We are preparing our first verified collection. Every product will be added only after its images, details, pricing and availability are confirmed.'}</p><a href="#categories" className="catalog-empty-link">{bn?'বিভাগগুলো ঘুরে দেখুন':'EXPLORE DEPARTMENTS'} <ArrowUpRight size={15}/></a></div>:<>{query&&<p className="results">Showing matches for “{query}”</p>}<div className="product-grid">{filtered.map(p=>renderProductCard(p))}</div>{filtered.length===0&&<p className="empty">{bn?'এই ফিল্টারে এখনো কোনো যাচাইকৃত পণ্য পাওয়া যায়নি। অন্য বিভাগ বা ফিল্টার বেছে দেখুন।':'No verified products match these filters yet. Try another department or clear the Featured filter.'}</p>}</>)}</section>
 
