@@ -115,3 +115,68 @@
     background:linear-gradient(0deg,rgba(4,24,18,.98),rgba(4,24,18,.88) 39%,rgba(4,24,18,.16) 70%,rgba(4,24,18,.04))!important;
   }
 }
+
+
+/* HOMEPAGE AUDIT 04 — image-only, full-frame hero.
+   Keep all five slides and the existing 2-second autoplay in App.jsx.
+   Text and manual controls remain in the markup but are visually suppressed,
+   matching the approved uncluttered slideshow direction. */
+.site .hero-product-led.hero-carousel{
+  position:relative!important;
+  width:100%!important;
+  height:clamp(250px,31vw,420px)!important;
+  min-height:250px!important;
+  max-height:420px!important;
+  margin:0!important;
+  overflow:hidden!important;
+  background:#092b21!important;
+}
+.site .hero-product-led.hero-carousel .hero-visual{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  background:#092b21!important;
+}
+.site .hero-product-led.hero-carousel .hero-visual .hero-img{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  padding:0!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#092b21!important;
+  transform:none!important;
+  filter:none!important;
+}
+.site .hero-product-led.hero-carousel .hero-shade,
+.site .hero-product-led.hero-carousel .hero-content,
+.site .hero-product-led.hero-carousel .hero-carousel-controls{
+  display:none!important;
+}
+@media(max-width:767px){
+  .site .hero-product-led.hero-carousel{
+    width:100%!important;
+    height:clamp(210px,62vw,330px)!important;
+    min-height:210px!important;
+    max-height:330px!important;
+    aspect-ratio:auto!important;
+    margin:0!important;
+    border-radius:0!important;
+  }
+  .site .hero-product-led.hero-carousel .hero-visual{
+    inset:0!important;
+    height:100%!important;
+  }
+  .site .hero-product-led.hero-carousel .hero-visual .hero-img{
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    object-position:center!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .site .hero-product-led.hero-carousel .hero-visual .hero-img{transition:none!important}
+}
