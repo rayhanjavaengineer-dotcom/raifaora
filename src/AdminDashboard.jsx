@@ -5,7 +5,7 @@ import AdminManagementModules from './AdminManagementModules.jsx';
 const money = value => '৳' + Number(value || 0).toLocaleString('en-BD');
 const date = value => value ? new Date(value).toLocaleString('en-BD', { dateStyle:'medium', timeStyle:'short' }) : '—';
 const statuses = ['pending','confirmed','processing','shipped','delivered','cancelled','returned','refunded'];
-const blankProduct = () => ({ id:'', sku:'', name:'', category:'Kitchen', subcategory_id:'', price:'', old_price:'', stock:'', description:'', image:'', active:true, featured:false, sort_order:0 });
+const blankProduct = () => ({ id:'', sku:'', name:'', category:'Kitchen', subcategory_id:'', price:'', old_price:'', stock:'', description:'', image:'', attributes_json:'{}', active:true, featured:false, sort_order:0 });
 const safeFileName = name => name.normalize('NFKD').replace(/[^a-zA-Z0-9.-]+/g,'-').replace(/^-+|-+$/g,'').slice(-90) || 'product-image';
 
 export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSignOut }) {
@@ -191,7 +191,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   };
 
   const openNew = ()=>{setEditingId('');setForm(blankProduct());setImageFile(null);setImagePreview('');setEditorOpen(true);setError('');setNotice('');};
-  const openEdit = p=>{setEditingId(p.id);setForm({...blankProduct(),...p,price:String(p.price??''),old_price:p.old_price==null?'':String(p.old_price),stock:String(p.stock??''),image:p.image||''});setImageFile(null);setImagePreview(p.image||'');setEditorOpen(true);setError('');setNotice('');};
+  const openEdit = p=>{setEditingId(p.id);setForm({...blankProduct(),...p,price:String(p.price??''),old_price:p.old_price==null?'':String(p.old_price),stock:String(p.stock??''),image:p.image||'',attributes_json:JSON.stringify(p.attributes&&typeof p.attributes==='object'&&!Array.isArray(p.attributes)?p.attributes:{},null,2)});setImageFile(null);setImagePreview(p.image||'');setEditorOpen(true);setError('');setNotice('');};
   const uploadImage = async()=>{
     if(!imageFile)return form.image;
     const ext=(imageFile.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
@@ -208,13 +208,17 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
     event.preventDefault();setSaving(true);setError('');setNotice('');
     try{
       if(!form.name.trim()||!form.sku.trim()||!form.category||Number(form.price)<=0||!Number.isFinite(Number(form.stock))||Number(form.stock)<0)throw new Error('নাম, SKU, ক্যাটাগরি, সঠিক দাম ও স্টক পূরণ করুন।');
+      let attributes={};
+      try{attributes=JSON.parse(form.attributes_json||'{}');}catch{throw new Error('Specifications JSON সঠিক নয়।');}
+      if(!attributes||typeof attributes!=='object'||Array.isArray(attributes))throw new Error('Specifications অবশ্যই JSON object হতে হবে।');
+      if(Object.keys(attributes).length>50)throw new Error('সর্বোচ্চ ৫০টি specification যোগ করা যাবে।');
       const image=await uploadImage();
       if(!image)throw new Error('পণ্যের একটি ছবি আপলোড বা ছবির URL দিন।');
       const id=editingId||('RAI-'+form.sku.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'-'));
       const payload={
         id,sku:form.sku.trim(),name:form.name.trim(),category:form.category,subcategory_id:form.subcategory_id||null,
         price:Number(form.price),old_price:form.old_price===''?null:Number(form.old_price),
-        stock:Math.floor(Number(form.stock)),description:form.description.trim(),image,
+        stock:Math.floor(Number(form.stock)),description:form.description.trim(),image,attributes,
         active:!!form.active,is_demo:false,featured:!!form.featured,
         sort_order:Number(form.sort_order)||0,updated_at:new Date().toISOString()
       };
@@ -359,6 +363,8 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       <div className="ra-admin-form-grid"><label>Price (৳) *<input required type="number" min="1" step="1" value={form.price} onChange={e=>setForm(v=>({...v,price:e.target.value}))}/></label><label>Old price (৳)<input type="number" min="0" step="1" value={form.old_price} onChange={e=>setForm(v=>({...v,old_price:e.target.value}))}/></label></div>
       <div className="ra-admin-form-grid"><label>Stock quantity *<input required type="number" min="0" step="1" value={form.stock} onChange={e=>setForm(v=>({...v,stock:e.target.value}))}/></label><label>Sort order<input type="number" step="1" value={form.sort_order} onChange={e=>setForm(v=>({...v,sort_order:e.target.value}))}/></label></div>
       <label>Description<textarea rows="3" value={form.description} onChange={e=>setForm(v=>({...v,description:e.target.value}))} placeholder="পণ্যের সংক্ষিপ্ত বিবরণ"/></label>
+      <label>Product specifications (JSON)<textarea rows="5" value={form.attributes_json||"{}"} onChange={e=>setForm(v=>({...v,attributes_json:e.target.value}))} placeholder="Material, Colour, Size, Capacity"/></label>
+      <small className="ra-admin-spec-help">ঐচ্ছিক। JSON object হিসেবে লিখুন। উদাহরণ: {"Material":"Cotton","Size":"XL"}</small>
       <label>Product image *<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{const file=e.target.files?.[0];if(file){if(file.size>8*1024*1024){setError('ছবির সাইজ ৮ MB-এর কম হতে হবে।');e.target.value='';return;}setImageFile(file);setImagePreview(URL.createObjectURL(file));}}}/><small>JPG, PNG অথবা WebP · সর্বোচ্চ 8 MB</small></label>
       {imagePreview&&<img className="ra-admin-image-preview" src={imagePreview} alt="Product preview"/>}
       <div className="ra-admin-form-checks"><label><input type="checkbox" checked={!!form.active} onChange={e=>setForm(v=>({...v,active:e.target.checked}))}/> Active / Storefront-এ দেখাবে</label><label><input type="checkbox" checked={!!form.featured} onChange={e=>setForm(v=>({...v,featured:e.target.checked}))}/> Featured product</label></div>
