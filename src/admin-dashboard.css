@@ -274,3 +274,14 @@
 .ra-admin-modules .ra-admin-editor label{min-width:0}
 .ra-admin-modules .ra-admin-editor input,.ra-admin-modules .ra-admin-editor select,.ra-admin-modules .ra-admin-editor textarea{box-sizing:border-box}
 @media(max-width:700px){.ra-admin-module-card{grid-template-columns:minmax(0,1fr) auto;padding:11px}.ra-admin-slide-card{grid-template-columns:58px minmax(0,1fr)}.ra-admin-slide-card>img{width:58px;height:58px}.ra-admin-module-card>.ra-admin-product-actions{justify-content:stretch}.ra-admin-module-card>.ra-admin-product-actions button{flex:1}.ra-admin-modules>.ra-admin-editor{top:12px;transform:translateX(-50%);max-height:calc(100dvh - 24px)}}
+
+
+/* Hierarchical category and subcategory management */
+.ra-admin-subcategory-panel{grid-column:1/-1;margin:14px 0 2px;padding:14px 16px;border:1px solid #e8e2d5;border-radius:10px;background:#fbfaf6}
+.ra-admin-subcategory-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;color:#234534;font-size:12px}
+.ra-admin-subcategory-head button,.ra-admin-subcategory-row button{border:1px solid #d8cba9;border-radius:6px;background:#fff;color:#244a38;padding:7px 10px;font-size:11px;font-weight:650}
+.ra-admin-subcategory-list{display:grid;gap:7px}
+.ra-admin-subcategory-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:9px;padding:9px 10px;background:#fff;border:1px solid #eee9df;border-radius:7px}
+.ra-admin-subcategory-row>span:first-child{display:grid;gap:3px;min-width:0}
+.ra-admin-subcategory-row small{font-size:10px;color:#85877f}
+@media(max-width:620px){.ra-admin-subcategory-panel{padding:11px}.ra-admin-subcategory-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}.ra-admin-subcategory-row button{justify-self:start}.ra-admin-subcategory-head{align-items:flex-start}.ra-admin-subcategory-head button{white-space:nowrap}}
