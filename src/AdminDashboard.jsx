@@ -37,6 +37,8 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const [form,setForm]=useState(blankProduct);
   const [imageFile,setImageFile]=useState(null);
   const [imagePreview,setImagePreview]=useState('');
+  const [galleryFiles,setGalleryFiles]=useState([]);
+  const [galleryPreviews,setGalleryPreviews]=useState([]);
   const [search,setSearch]=useState('');
   const headers = useMemo(()=>({ apikey:supabaseKey, Authorization:'Bearer '+session.access_token, 'Content-Type':'application/json' }),[supabaseKey,session.access_token]);
 
@@ -45,7 +47,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
     try {
       const [or,pr,rr,cr]=await Promise.all([
         fetch(supabaseUrl+'/rest/v1/orders?select=id,order_code,customer_name,phone,district,area,address,note,items,subtotal,delivery_charge,total,status,payment_method,payment_status,created_at,is_demo,archived_at&order=created_at.desc&limit=200',{headers}),
-        fetch(supabaseUrl+'/rest/v1/products?select=id,sku,name,category,subcategory_id,price,old_price,stock,image,description,active,is_demo,archived_at,featured,sort_order&order=sort_order.asc,created_at.asc',{headers}),
+        fetch(supabaseUrl+'/rest/v1/products?select=id,sku,name,category,subcategory_id,price,old_price,stock,image,gallery_images,description,active,is_demo,archived_at,featured,sort_order&order=sort_order.asc,created_at.asc',{headers}),
         fetch(supabaseUrl+'/rest/v1/product_reviews?select=id,product_id,reviewer_name,rating,review_text,published,moderation_status,created_at&order=created_at.desc&limit=200',{headers}),
         fetch(supabaseUrl+'/rest/v1/categories?select=id,slug,name,display_name,name_bn,description,description_bn,image_url,image_alt,sort_order,active,created_at,updated_at&order=sort_order.asc,created_at.asc',{headers})
       ]);
@@ -190,8 +192,8 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
     finally{setBusyReview('');}
   };
 
-  const openNew = ()=>{setEditingId('');setForm(blankProduct());setImageFile(null);setImagePreview('');setEditorOpen(true);setError('');setNotice('');};
-  const openEdit = p=>{setEditingId(p.id);setForm({...blankProduct(),...p,price:String(p.price??''),old_price:p.old_price==null?'':String(p.old_price),stock:String(p.stock??''),image:p.image||'',attributes_json:JSON.stringify(p.attributes&&typeof p.attributes==='object'&&!Array.isArray(p.attributes)?p.attributes:{},null,2)});setImageFile(null);setImagePreview(p.image||'');setEditorOpen(true);setError('');setNotice('');};
+  const openNew = ()=>{setEditingId('');setForm(blankProduct());setImageFile(null);setImagePreview('');setGalleryFiles([]);setGalleryPreviews([]);setEditorOpen(true);setError('');setNotice('');};
+  const openEdit = p=>{setEditingId(p.id);setForm({...blankProduct(),...p,price:String(p.price??''),old_price:p.old_price==null?'':String(p.old_price),stock:String(p.stock??''),image:p.image||'',attributes_json:JSON.stringify(p.attributes&&typeof p.attributes==='object'&&!Array.isArray(p.attributes)?p.attributes:{},null,2)});setImageFile(null);setImagePreview(p.image||'');setGalleryFiles([]);setGalleryPreviews(Array.isArray(p.gallery_images)?p.gallery_images.filter(url=>typeof url==='string'&&url.trim()):[]);setEditorOpen(true);setError('');setNotice('');};
   const uploadImage = async()=>{
     if(!imageFile)return form.image;
     const ext=(imageFile.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
@@ -204,6 +206,17 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
     if(!response.ok)throw new Error('ছবি আপলোড হয়নি: '+(await response.text()).slice(0,220));
     return supabaseUrl+'/storage/v1/object/public/raifaora-products/'+path;
   };
+  const uploadGalleryImages = async()=>{
+    const uploaded=[];
+    for(const file of galleryFiles){
+      const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+      const path='products/gallery-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'-'+safeFileName(file.name);
+      const response=await fetch(supabaseUrl+'/storage/v1/object/raifaora-products/'+path,{method:'POST',headers:{apikey:supabaseKey,Authorization:'Bearer '+session.access_token,'Content-Type':file.type||('image/'+ext),'x-upsert':'false'},body:file});
+      if(!response.ok)throw new Error('Gallery ছবি আপলোড হয়নি: '+(await response.text()).slice(0,220));
+      uploaded.push(supabaseUrl+'/storage/v1/object/public/raifaora-products/'+path);
+    }
+    return uploaded;
+  };
   const saveProduct = async event=>{
     event.preventDefault();setSaving(true);setError('');setNotice('');
     try{
@@ -213,12 +226,14 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       if(!attributes||typeof attributes!=='object'||Array.isArray(attributes))throw new Error('Specifications অবশ্যই JSON object হতে হবে।');
       if(Object.keys(attributes).length>50)throw new Error('সর্বোচ্চ ৫০টি specification যোগ করা যাবে।');
       const image=await uploadImage();
+      const gallery_images=[...(Array.isArray(form.gallery_images)?form.gallery_images:[]),...await uploadGalleryImages()];
+      if(gallery_images.length>12)throw new Error('মূল ছবিসহ সর্বোচ্চ ১৩টি ছবি রাখা যাবে।');
       if(!image)throw new Error('পণ্যের একটি ছবি আপলোড বা ছবির URL দিন।');
       const id=editingId||('RAI-'+form.sku.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'-'));
       const payload={
         id,sku:form.sku.trim(),name:form.name.trim(),category:form.category,subcategory_id:form.subcategory_id||null,
         price:Number(form.price),old_price:form.old_price===''?null:Number(form.old_price),
-        stock:Math.floor(Number(form.stock)),description:form.description.trim(),image,attributes,
+        stock:Math.floor(Number(form.stock)),description:form.description.trim(),image,gallery_images,attributes,
         active:!!form.active,is_demo:false,featured:!!form.featured,
         sort_order:Number(form.sort_order)||0,updated_at:new Date().toISOString()
       };
@@ -366,6 +381,8 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       <label>Product specifications (JSON)<textarea rows="5" value={form.attributes_json||"{}"} onChange={e=>setForm(v=>({...v,attributes_json:e.target.value}))} placeholder="Material, Colour, Size, Capacity"/></label>
       <small className="ra-admin-spec-help">ঐচ্ছিক। JSON object হিসেবে লিখুন। উদাহরণ: &#123;&quot;Material&quot;:&quot;Cotton&quot;,&quot;Size&quot;:&quot;XL&quot;&#125;</small>
       <label>Product image *<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{const file=e.target.files?.[0];if(file){if(file.size>8*1024*1024){setError('ছবির সাইজ ৮ MB-এর কম হতে হবে।');e.target.value='';return;}setImageFile(file);setImagePreview(URL.createObjectURL(file));}}}/><small>JPG, PNG অথবা WebP · সর্বোচ্চ 8 MB</small></label>
+      <label>Additional product images<input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e=>{const files=Array.from(e.target.files||[]);if(files.some(file=>file.size>8*1024*1024)){setError('প্রতিটি Gallery ছবির সাইজ ৮ MB-এর কম হতে হবে।');e.target.value='';return;}setGalleryFiles(current=>[...current,...files].slice(0,12));setGalleryPreviews(current=>[...current,...files.map(file=>URL.createObjectURL(file))].slice(0,12));e.target.value='';}}/><small>ঐচ্ছিক · একাধিক JPG, PNG অথবা WebP · প্রতিটি সর্বোচ্চ 8 MB · পুরোনো ছবি অক্ষত থাকবে</small></label>
+      {galleryPreviews.length>0&&<div className="ra-admin-gallery-preview">{galleryPreviews.map((src,index)=><img key={src+index} src={src} alt={"Gallery preview "+(index+1)}/>)}</div>}
       {imagePreview&&<img className="ra-admin-image-preview" src={imagePreview} alt="Product preview"/>}
       <div className="ra-admin-form-checks"><label><input type="checkbox" checked={!!form.active} onChange={e=>setForm(v=>({...v,active:e.target.checked}))}/> Active / Storefront-এ দেখাবে</label><label><input type="checkbox" checked={!!form.featured} onChange={e=>setForm(v=>({...v,featured:e.target.checked}))}/> Featured product</label></div>
       <div className="ra-admin-editor-actions"><button type="button" onClick={()=>setEditorOpen(false)}>Cancel</button><button className="ra-admin-primary" type="submit" disabled={saving}>{saving?'Saving…':editingId?'Save changes':'Create product'}</button></div>
