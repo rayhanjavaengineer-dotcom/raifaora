@@ -256,7 +256,9 @@ function App() {
         const [categoryRows,slideRows]=await Promise.all([categoryResponse.json(),slideResponse.json()]);
         if(settingsResponse.ok){const settingsRows=await settingsResponse.json();if(settingsRows[0])setStoreSettings(settingsRows[0]);}
         if(!active)return;
-        if(Array.isArray(categoryRows)&&categoryRows.length){
+        if(Array.isArray(categoryRows)){
+          // An empty successful response means every category is inactive; do not
+          // resurrect the built-in fallback departments in that case.
           const categoryPriority=new Map([['Kitchen',1],['Bedroom',2],['Women',3],['Men',4],['Kids & Baby',5]]);
           const managed=categoryRows.map(row=>({
             name:row.name,bn:row.name_bn||row.name,label:row.display_name||row.name,
