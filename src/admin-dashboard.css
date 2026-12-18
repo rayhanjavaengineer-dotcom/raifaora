@@ -285,3 +285,22 @@
 .ra-admin-subcategory-row>span:first-child{display:grid;gap:3px;min-width:0}
 .ra-admin-subcategory-row small{font-size:10px;color:#85877f}
 @media(max-width:620px){.ra-admin-subcategory-panel{padding:11px}.ra-admin-subcategory-row{grid-template-columns:minmax(0,1fr) auto;gap:7px}.ra-admin-subcategory-row button{justify-self:start}.ra-admin-subcategory-head{align-items:flex-start}.ra-admin-subcategory-head button{white-space:nowrap}}
+
+
+/* Order operations: courier details and customer-visible tracking */
+.ra-admin-shipping-editor{display:grid;gap:11px;margin-top:14px;padding:14px;border:1px solid #e5dfd1;border-radius:11px;background:#fbfaf6}
+.ra-admin-shipping-editor>div:first-child{display:grid;gap:4px}
+.ra-admin-shipping-editor>div:first-child span{font-size:9px;font-weight:800;letter-spacing:.16em;color:#9a7a3f}
+.ra-admin-shipping-editor>div:first-child b{font:600 17px Georgia,serif;color:#214332}
+.ra-admin-shipping-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ra-admin-shipping-fields label{display:grid;gap:6px;min-width:0;color:#6e7169;font-size:10px;font-weight:700}
+.ra-admin-shipping-fields input{box-sizing:border-box;width:100%;min-width:0;border:1px solid #d9d3c7;border-radius:8px;padding:10px 11px;background:#fff;color:#242923;font:500 12px/1.4 inherit}
+.ra-admin-shipping-save{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ra-admin-shipping-save small{color:#777c73;font-size:10px;line-height:1.5}
+.ra-admin-shipping-save button{flex:none;border:1px solid #1c503b;border-radius:8px;padding:10px 13px;background:#1c503b;color:#fff;font-size:10px;font-weight:750;cursor:pointer}
+.ra-admin-shipping-save button:disabled{opacity:.45;cursor:not-allowed}
+.tracking-courier{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0;padding:12px;border:1px solid rgba(215,191,125,.28);border-radius:10px;background:rgba(255,255,255,.035)}
+.tracking-courier>div{display:grid;gap:5px;min-width:0}
+.tracking-courier small{color:#d7bf7d;font-size:8px;letter-spacing:1px}
+.tracking-courier strong{color:#f6f0df;font-size:12px;overflow-wrap:anywhere}
+@media(max-width:700px){.ra-admin-shipping-fields{grid-template-columns:minmax(0,1fr)}.ra-admin-shipping-save{align-items:stretch;flex-direction:column}.ra-admin-shipping-save button{width:100%}.tracking-courier{grid-template-columns:minmax(0,1fr)}}
