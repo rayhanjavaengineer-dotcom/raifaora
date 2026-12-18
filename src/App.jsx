@@ -412,7 +412,7 @@ function App() {
     if(!supabaseUrl||!supabaseKey){setTrackingMessage('Tracking service এখন সংযুক্ত নয়।');return;}
     setTrackingBusy(true);setTrackingMessage('');setTrackingResult(null);
     try{
-      const response=await fetch(supabaseUrl.replace(/\\/$/,'')+'/rest/v1/rpc/get_raifaora_order_tracking',{method:'POST',headers:{'Content-Type':'application/json','apikey':supabaseKey,'Authorization':'Bearer '+supabaseKey},body:JSON.stringify({p_tracking_token:token})});
+      const response=await fetch(supabaseUrl.replace(/\/+$/,'')+'/rest/v1/rpc/get_raifaora_order_tracking',{method:'POST',headers:{'Content-Type':'application/json','apikey':supabaseKey,'Authorization':'Bearer '+supabaseKey},body:JSON.stringify({p_tracking_token:token})});
       if(!response.ok)throw new Error('Tracking lookup failed');
       const result=await response.json();
       if(!result?.found){setTrackingMessage('এই Tracking Key-এর জন্য কোনো অর্ডার পাওয়া যায়নি।');return;}
