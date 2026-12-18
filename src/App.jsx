@@ -79,8 +79,10 @@ function App() {
   const [reviewForm,setReviewForm]=useState({orderCode:'',phone:'',text:''});
   const overlayHistoryRef=useRef(false);
   useEffect(()=>{
-    const hasOverlay=Boolean(checkoutOpen||orderResult||selectedProduct||cartOpen||wishlistOpen||searchOpen||menuOpen||mobileMenuOpen||mobileSearchOpen||accountOpen);
-    if(!hasOverlay)return;
+    // Search is a pinned discovery panel, not a modal: keep the page scrollable
+    // so customers can continue browsing while search is open.
+    const hasBlockingOverlay=Boolean(checkoutOpen||orderResult||selectedProduct||cartOpen||wishlistOpen||menuOpen||mobileMenuOpen||accountOpen);
+    if(!hasBlockingOverlay)return;
     const previousOverflow=document.body.style.overflow;
     const previousOverscroll=document.body.style.overscrollBehavior;
     document.body.style.overflow='hidden';
@@ -89,7 +91,7 @@ function App() {
       document.body.style.overflow=previousOverflow;
       document.body.style.overscrollBehavior=previousOverscroll;
     };
-  },[checkoutOpen,orderResult,selectedProduct,cartOpen,wishlistOpen,searchOpen,menuOpen,mobileMenuOpen,mobileSearchOpen,accountOpen]);
+  },[checkoutOpen,orderResult,selectedProduct,cartOpen,wishlistOpen,menuOpen,mobileMenuOpen,accountOpen]);
   useEffect(()=>{
     const hasOverlay=Boolean(checkoutOpen||orderResult||selectedProduct||cartOpen||wishlistOpen||searchOpen||menuOpen||mobileMenuOpen||mobileSearchOpen||accountOpen);
     const closeTopOverlay=()=>{
@@ -370,7 +372,9 @@ function App() {
       const searchable=normalizeSearchText([p.name,p.category,p.description,p.sku,JSON.stringify(p.attributes||{})].join(' '));
       // Search is global: a previous category, subcategory or Featured filter must not hide matches.
       const categoryMatch=hasQuery
-        ? (typedCategoryGroup?productGroup===typedCategoryGroup:searchable.includes(normalizedQuery))
+        ? (typedCategoryGroup
+            ? productGroup===typedCategoryGroup||searchable.includes(normalizedQuery)||searchable.includes(normalizeSearchText(typedCategoryGroup))
+            : searchable.includes(normalizedQuery))
         : (selectedGroup?productGroup===selectedGroup:(category==='All products'||p.category===category));
       const subcategoryMatch=hasQuery||!selectedSubcategory||p.subcategoryId===selectedSubcategory;
       const featuredMatch=hasQuery||!featuredOnly||p.featured;
