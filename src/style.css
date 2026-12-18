@@ -132,7 +132,7 @@ button:disabled{cursor:not-allowed;opacity:1}
 .empty-cart p{font-size:12px;margin:0 0 20px}
 .checkout-overlay{justify-content:center;align-items:flex-start;overflow:auto;padding:24px 12px}
 .checkout-panel{width:min(720px,100%);background:#fbfaf5;padding:28px 34px;margin:auto;box-shadow:0 20px 60px #0003}
-.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:22px 0}
+.checkout-address-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:22px 0 0;padding-top:18px;border-top:1px solid #e5e0d5}.checkout-address-heading h3{font:500 20px 'Playfair Display',serif;color:#153c2e;margin:4px 0 0}.checkout-address-heading p{font-size:10px;color:#81877b;margin:0 0 3px;text-align:right}.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:16px 0 22px}
 .checkout-grid label,.payment-notice label{display:flex;flex-direction:column;gap:7px;font-size:10px;font-weight:700;color:#435448;letter-spacing:.3px}
 .checkout-grid input,.checkout-grid textarea,.payment-notice input{width:100%;border:1px solid #dedacd;background:#fff;padding:12px;color:#263b31;outline:none;font:12px 'DM Sans',sans-serif;resize:vertical}
 .checkout-grid input:focus,.checkout-grid textarea:focus,.payment-notice input:focus{border-color:#a88a42}
@@ -167,6 +167,8 @@ button:disabled{cursor:not-allowed;opacity:1}
  .cart-panel{padding:22px 18px}
  .checkout-panel{padding:22px 17px}
  .checkout-grid{grid-template-columns:1fr;gap:12px}
+ .checkout-address-heading{align-items:flex-start;flex-direction:column;gap:5px}
+ .checkout-address-heading p{text-align:left}
  .full-field{grid-column:auto}
  .checkout-total{gap:12px}
  .checkout-total span{max-width:60%}
