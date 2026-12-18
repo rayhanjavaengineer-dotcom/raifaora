@@ -1,0 +1,27 @@
+{
+  "id": "/raifaora-control",
+  "name": "RAIFAORA Admin Control Center",
+  "short_name": "RAIFAORA Admin",
+  "description": "Private RAIFAORA administration workspace.",
+  "start_url": "/raifaora-control",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#071f19",
+  "theme_color": "#0B3D2E",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/raifaora-admin-192.svg?v=admin-pwa-v4",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/raifaora-admin-512.svg?v=admin-pwa-v4",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

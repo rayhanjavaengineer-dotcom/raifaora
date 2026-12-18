@@ -1,0 +1,182 @@
+/* RAIFAORA Royal Editorial Hero — responsive visual layer */
+.hero-product-led.hero-carousel{
+  min-height:clamp(520px,45vw,690px)!important;height:clamp(520px,45vw,690px)!important;max-height:760px!important;
+  background:#092b21!important;isolation:isolate;
+}
+.hero-product-led.hero-carousel:after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 78% 46%,rgba(218,185,112,.12),transparent 36%),linear-gradient(115deg,rgba(5,27,20,.3),transparent 55%,rgba(5,27,20,.12));
+}
+.hero-product-led.hero-carousel .hero-visual{z-index:0!important}
+.hero-product-led.hero-carousel .hero-visual .hero-img{
+  object-fit:cover!important;object-position:center!important;transform:scale(1.045)!important;
+  filter:saturate(.9) contrast(1.04);transition:opacity 1.1s ease,transform 7s cubic-bezier(.2,.65,.25,1),filter 1s ease!important;
+}
+.hero-product-led.hero-carousel .hero-visual .hero-img.active{transform:scale(1)!important;filter:saturate(1) contrast(1.02)}
+.hero-product-led.hero-carousel .hero-shade{
+  display:block!important;z-index:1!important;
+  background:linear-gradient(90deg,rgba(4,25,19,.88),rgba(5,30,23,.72) 34%,rgba(5,30,23,.24) 72%,rgba(5,30,23,.08)),linear-gradient(0deg,rgba(4,24,18,.52),transparent 42%)!important;
+}
+.hero-product-led.hero-carousel .hero-content{
+  z-index:2!important;left:clamp(28px,8.5vw,132px)!important;right:auto!important;top:48%!important;
+  transform:translateY(-48%)!important;width:min(610px,48%)!important;max-width:610px!important;padding:0!important;
+}
+.hero-product-led.hero-carousel .hero-kicker{font-size:9px!important;letter-spacing:2.4px!important;color:#ead6a1!important}
+.hero-product-led.hero-carousel .hero-content h1{
+  font-size:clamp(48px,5.4vw,76px)!important;line-height:1.04!important;letter-spacing:-1.8px!important;
+  margin:22px 0 18px!important;text-shadow:0 5px 28px rgba(0,0,0,.22);max-width:650px!important;
+}
+.hero-product-led.hero-carousel .hero-content p{max-width:455px!important;font-size:14px!important;line-height:1.85!important;color:rgba(255,255,255,.9)!important}
+.hero-product-led.hero-carousel .hero-buttons{margin-top:30px!important;gap:25px!important}
+.hero-product-led.hero-carousel .hero-buttons .btn.gold{min-height:52px!important;padding:0 23px!important;border-radius:2px;box-shadow:0 10px 30px rgba(0,0,0,.16);font-size:9px!important;letter-spacing:1.4px!important}
+.hero-product-led.hero-carousel .hero-carousel-controls{
+  position:absolute!important;z-index:4!important;left:clamp(28px,5vw,76px)!important;right:clamp(28px,5vw,76px)!important;
+  bottom:27px!important;display:grid!important;grid-template-columns:auto minmax(140px,1fr) auto!important;align-items:center!important;gap:24px!important;
+}
+.hero-product-led.hero-carousel .hero-count{font-size:9px!important;letter-spacing:2px!important}
+.hero-product-led.hero-carousel .hero-progress{gap:9px!important}
+.hero-product-led.hero-carousel .hero-progress button{height:26px!important;padding:10px 0!important}
+.hero-product-led.hero-carousel .hero-progress button i{border-radius:9px;background:rgba(255,255,255,.42)!important}
+.hero-product-led.hero-carousel .hero-progress button.active i{background:#d8b96f!important}
+.hero-product-led.hero-carousel .hero-arrows{position:static!important;gap:8px!important}
+.hero-product-led.hero-carousel .hero-arrows button{
+  width:42px!important;height:42px!important;min-width:42px!important;border:1px solid rgba(238,222,183,.7)!important;
+  border-radius:50%!important;background:rgba(7,34,26,.42)!important;backdrop-filter:blur(9px);transition:transform .25s ease,background .25s ease!important;
+}
+.hero-product-led.hero-carousel .hero-arrows button:hover{transform:translateY(-2px);background:#d4af37!important;color:#0b3025!important}
+.hero-product-led.hero-carousel .hero-arrows .hero-pause{width:36px!important;height:36px!important;min-width:36px!important}
+@media(max-width:767px){
+ .hero-product-led.hero-carousel{height:auto!important;min-height:490px!important;max-height:610px!important;aspect-ratio:4/5!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important}
+ .hero-product-led.hero-carousel .hero-visual{position:absolute!important;inset:0!important}
+ .hero-product-led.hero-carousel .hero-visual .hero-img{object-fit:cover!important;object-position:center 38%!important;transform:none!important}
+ .hero-product-led.hero-carousel .hero-shade{background:linear-gradient(0deg,rgba(4,24,18,.94),rgba(4,24,18,.77) 34%,rgba(4,24,18,.12))!important}
+ .hero-product-led.hero-carousel .hero-content{position:relative!important;top:auto!important;left:auto!important;right:auto!important;transform:none!important;width:100%!important;max-width:none!important;padding:30px 6% 78px!important;margin-top:auto!important}
+ .hero-product-led.hero-carousel .hero-kicker{font-size:7px!important;letter-spacing:1.45px!important}
+ .hero-product-led.hero-carousel .hero-content h1{font-size:clamp(30px,8.6vw,43px)!important;line-height:1.08!important;letter-spacing:-.7px!important;margin:13px 0 11px!important;max-width:100%!important}
+ .hero-product-led.hero-carousel .hero-content p{font-size:clamp(11px,3.1vw,13px)!important;line-height:1.6!important;max-width:100%!important}
+ .hero-product-led.hero-carousel .hero-buttons{margin-top:17px!important;gap:12px!important;flex-wrap:wrap!important}
+ .hero-product-led.hero-carousel .hero-buttons .btn.gold{min-height:43px!important;padding:0 15px!important;font-size:7.5px!important}
+ .hero-product-led.hero-carousel .hero-buttons .light-link{display:inline-flex!important;font-size:8px!important}
+ .hero-product-led.hero-carousel .hero-carousel-controls{left:5%!important;right:5%!important;bottom:12px!important;grid-template-columns:auto minmax(40px,1fr) auto!important;gap:8px!important}
+ .hero-product-led.hero-carousel .hero-count{font-size:7px!important;letter-spacing:1px!important}
+ .hero-product-led.hero-carousel .hero-progress{gap:4px!important}
+ .hero-product-led.hero-carousel .hero-progress button{height:22px!important;padding:8px 0!important}
+ .hero-product-led.hero-carousel .hero-arrows{gap:4px!important}
+ .hero-product-led.hero-carousel .hero-arrows button{width:32px!important;height:32px!important;min-width:32px!important}
+ .hero-product-led.hero-carousel .hero-arrows .hero-pause{width:29px!important;height:29px!important;min-width:29px!important}
+}
+@media(max-width:380px){
+ .hero-product-led.hero-carousel{min-height:470px!important}
+ .hero-product-led.hero-carousel .hero-content{padding-left:5%!important;padding-right:5%!important}
+ .hero-product-led.hero-carousel .hero-content h1{font-size:29px!important}
+ .hero-product-led.hero-carousel .hero-carousel-controls{left:4%!important;right:4%!important;gap:5px!important}
+ .hero-product-led.hero-carousel .hero-arrows button{width:28px!important;height:28px!important;min-width:28px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-product-led.hero-carousel .hero-visual .hero-img,.hero-product-led.hero-carousel .hero-arrows button{transition:none!important}
+}
+
+
+/* Full-frame photography: show every image edge without cropping */
+.hero-product-led.hero-carousel .hero-visual{
+  background:#092b21!important;
+}
+.hero-product-led.hero-carousel .hero-visual .hero-img{
+  left:auto!important;
+  right:0!important;
+  width:64%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:none!important;
+  padding:0!important;
+  background:#092b21!important;
+}
+.hero-product-led.hero-carousel .hero-visual .hero-img.active{
+  transform:none!important;
+}
+@media(max-width:767px){
+  .hero-product-led.hero-carousel .hero-visual{
+    inset:0 0 auto!important;
+    height:45%!important;
+    background:#092b21!important;
+  }
+  .hero-product-led.hero-carousel .hero-visual .hero-img{
+    left:0!important;
+    right:0!important;
+    top:0!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    background:#092b21!important;
+  }
+  .hero-product-led.hero-carousel .hero-shade{
+    background:linear-gradient(0deg,rgba(4,24,18,.98),rgba(4,24,18,.88) 39%,rgba(4,24,18,.16) 70%,rgba(4,24,18,.04))!important;
+  }
+}
+
+
+/* HOMEPAGE AUDIT 04 — image-only, full-frame hero.
+   Keep all five slides and the existing 2-second autoplay in App.jsx.
+   Text and manual controls remain in the markup but are visually suppressed,
+   matching the approved uncluttered slideshow direction. */
+.site .hero-product-led.hero-carousel{
+  position:relative!important;
+  width:100%!important;
+  height:clamp(250px,31vw,420px)!important;
+  min-height:250px!important;
+  max-height:420px!important;
+  margin:0!important;
+  overflow:hidden!important;
+  background:#092b21!important;
+}
+.site .hero-product-led.hero-carousel .hero-visual{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  background:#092b21!important;
+}
+.site .hero-product-led.hero-carousel .hero-visual .hero-img{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  padding:0!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:#092b21!important;
+  transform:none!important;
+  filter:none!important;
+}
+.site .hero-product-led.hero-carousel .hero-shade,
+.site .hero-product-led.hero-carousel .hero-content,
+.site .hero-product-led.hero-carousel .hero-carousel-controls{
+  display:none!important;
+}
+@media(max-width:767px){
+  .site .hero-product-led.hero-carousel{
+    width:100%!important;
+    height:clamp(210px,62vw,330px)!important;
+    min-height:210px!important;
+    max-height:330px!important;
+    aspect-ratio:auto!important;
+    margin:0!important;
+    border-radius:0!important;
+  }
+  .site .hero-product-led.hero-carousel .hero-visual{
+    inset:0!important;
+    height:100%!important;
+  }
+  .site .hero-product-led.hero-carousel .hero-visual .hero-img{
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    object-position:center!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .site .hero-product-led.hero-carousel .hero-visual .hero-img{transition:none!important}
+}

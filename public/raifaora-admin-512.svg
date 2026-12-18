@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 320 320">
+<defs>
+<linearGradient id="gold" x1="58" y1="30" x2="264" y2="292" gradientUnits="userSpaceOnUse"><stop stop-color="#fff0c4"/><stop offset=".28" stop-color="#d8b86d"/><stop offset=".62" stop-color="#a77a32"/><stop offset="1" stop-color="#f3dfa2"/></linearGradient>
+<linearGradient id="green" x1="75" y1="34" x2="246" y2="286" gradientUnits="userSpaceOnUse"><stop stop-color="#17634a"/><stop offset=".5" stop-color="#0b3c2e"/><stop offset="1" stop-color="#06271e"/></linearGradient>
+<linearGradient id="ivory" x1="90" y1="80" x2="235" y2="240" gradientUnits="userSpaceOnUse"><stop stop-color="#fff9e9"/><stop offset="1" stop-color="#e8d8ad"/></linearGradient>
+<pattern id="weave" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M9 1 16 9 9 17 2 9Z" fill="none" stroke="#d8bd78" stroke-width=".8" opacity=".62"/><circle cx="9" cy="9" r="1.25" fill="#e8d49a"/></pattern>
+</defs>
+<circle cx="160" cy="154" r="155" fill="#0b3c2e"/>
+<circle cx="160" cy="154" r="137" fill="url(#green)" stroke="url(#gold)" stroke-width="3"/>
+<circle cx="160" cy="154" r="125" fill="none" stroke="#d9bd78" stroke-width="1.2"/>
+<circle cx="160" cy="154" r="116" fill="none" stroke="#d9bd78" stroke-width=".7" stroke-dasharray="1.5 5"/>
+<path d="M160 35 169 48 160 61 151 48Z M160 247 169 260 160 273 151 260Z M41 154 54 145 67 154 54 163Z M253 154 266 145 279 154 266 163Z" fill="url(#gold)"/>
+<path d="M70 64h180v180H70z" fill="url(#weave)" opacity=".24"/>
+<path d="M103 224V91h64c39 0 62 20 62 54 0 25-13 43-37 50l44 58h-39l-39-53h-21v53h-34Zm34-82h29c19 0 29-8 29-24s-10-24-29-24h-29v48Z" fill="url(#ivory)"/>
+<path d="m124 222 58-126 58 126h-37l-21-49-22 49h-36Z" fill="url(#green)" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round"/>
+<path d="m182 96 58 126" fill="none" stroke="url(#gold)" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M151 173h55" stroke="#d9bd78" stroke-width="2" opacity=".9"/>
+<g transform="translate(160 42)"><path d="M0 0c-12 11-13 21 0 29 13-8 12-18 0-29Z" fill="url(#gold)"/><path d="M-2 12c-18-4-25 2-23 14 12 4 20-1 23-14Z" fill="#4c9478"/><path d="M2 12c18-4 25 2 23 14-12 4-20-1-23-14Z" fill="#4c9478"/><path d="M-13 28h26" stroke="url(#gold)" stroke-width="1.5" stroke-linecap="round"/></g>
+<path d="M115 253h90" stroke="url(#gold)" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>
+<circle cx="105" cy="253" r="2.2" fill="#d8b86d"/><circle cx="215" cy="253" r="2.2" fill="#d8b86d"/>
+</svg>
