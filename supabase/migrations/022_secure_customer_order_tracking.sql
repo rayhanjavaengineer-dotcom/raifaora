@@ -163,7 +163,7 @@ BEGIN
     p_order->'items',
     p_idempotency_key,
     request_hash,
-    pg_catalog.encode(public.digest(pg_catalog.convert_to(tracking_token, 'UTF8'), 'sha256'), 'hex')
+    pg_catalog.encode(extensions.digest(pg_catalog.convert_to(tracking_token, 'UTF8'), 'sha256'), 'hex')
   )
   RETURNING * INTO created_order;
 
@@ -203,7 +203,7 @@ BEGIN
     RETURN pg_catalog.jsonb_build_object('found', false);
   END IF;
   token_hash := pg_catalog.encode(
-    public.digest(pg_catalog.convert_to(p_tracking_token, 'UTF8'), 'sha256'),
+    extensions.digest(pg_catalog.convert_to(p_tracking_token, 'UTF8'), 'sha256'),
     'hex'
   );
   SELECT * INTO tracked_order
