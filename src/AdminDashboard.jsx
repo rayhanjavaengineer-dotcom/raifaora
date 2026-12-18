@@ -5,6 +5,7 @@ import AdminManagementModules from './AdminManagementModules.jsx';
 const money = value => '৳' + Number(value || 0).toLocaleString('en-BD');
 const date = value => value ? new Date(value).toLocaleString('en-BD', { dateStyle:'medium', timeStyle:'short' }) : '—';
 const statuses = ['pending','confirmed','processing','shipped','delivered','cancelled','returned','refunded'];
+const allowedOrderTransitions = { pending:['confirmed','cancelled'], confirmed:['processing','cancelled'], processing:['shipped','cancelled'], shipped:['delivered','returned'], delivered:['returned'], cancelled:[], returned:['refunded'], refunded:[] };
 const blankProduct = () => ({ id:'', sku:'', name:'', category:'Kitchen', subcategory_id:'', price:'', old_price:'', stock:'', description:'', image:'', attributes_json:'{}', active:true, featured:false, sort_order:0 });
 const safeFileName = name => name.normalize('NFKD').replace(/[^a-zA-Z0-9.-]+/g,'-').replace(/^-+|-+$/g,'').slice(-90) || 'product-image';
 
@@ -46,7 +47,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
     setLoading(true);setError('');
     try {
       const [or,pr,rr,cr]=await Promise.all([
-        fetch(supabaseUrl+'/rest/v1/orders?select=id,order_code,customer_name,phone,district,area,address,note,items,subtotal,delivery_charge,total,status,payment_method,payment_status,created_at,is_demo,archived_at&order=created_at.desc&limit=200',{headers}),
+        fetch(supabaseUrl+'/rest/v1/orders?select=id,order_code,customer_name,phone,district,area,address,note,items,subtotal,delivery_charge,total,status,payment_method,payment_status,tracking_number,shipping_provider,created_at,is_demo,archived_at&order=created_at.desc&limit=200',{headers}),
         fetch(supabaseUrl+'/rest/v1/products?select=id,sku,name,category,subcategory_id,price,old_price,stock,image,gallery_images,description,attributes,active,is_demo,archived_at,featured,sort_order&order=sort_order.asc,created_at.asc',{headers}),
         fetch(supabaseUrl+'/rest/v1/product_reviews?select=id,product_id,reviewer_name,rating,review_text,published,moderation_status,created_at&order=created_at.desc&limit=200',{headers}),
         fetch(supabaseUrl+'/rest/v1/categories?select=id,slug,name,display_name,name_bn,description,description_bn,image_url,image_alt,sort_order,active,created_at,updated_at&order=sort_order.asc,created_at.asc',{headers})
@@ -68,6 +69,11 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const updateOrder = async(order, patch)=>{
     setBusyOrder(order.id);setNotice('');setError('');
     try{
+      if(patch.status){
+        const allowed=allowedOrderTransitions[order.status]||[];
+        if(!allowed.includes(patch.status))throw new Error('এই Order Status থেকে '+patch.status.toUpperCase()+' করা অনুমোদিত নয়।');
+        if(patch.status==='shipped'&&(!String(order.shipping_provider||'').trim()||!String(order.tracking_number||'').trim()))throw new Error('Shipped করার আগে Courier Provider ও Tracking Number সংরক্ষণ করুন।');
+      }
       const response=await fetch(supabaseUrl+'/rest/v1/orders?id=eq.'+encodeURIComponent(order.id),{
         method:'PATCH',headers:{...headers,Prefer:'return=representation'},body:JSON.stringify({...patch,updated_at:new Date().toISOString()})
       });
@@ -305,9 +311,9 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
           <article><span>ORDER VALUE</span><strong>{money(revenue)}</strong><small>Confirmed to delivered</small></article>
         </div>
         <div className="ra-admin-section-title"><div><span>ORDER OPERATIONS</span><h3>Recent orders</h3></div><button onClick={()=>setTab('orders')}>View all orders →</button></div>
-        {activeOrders.length?visibleOrders.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})} onArchive={()=>archiveOrder(order,false)}/>):<div className="ra-admin-empty">এখনো কোনো অর্ডার নেই। Staging storefront থেকে একটি test order করলে এখানে দেখা যাবে।</div>}
+        {activeOrders.length?visibleOrders.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})} onShipping={(shipping_provider,tracking_number)=>updateOrder(order,{shipping_provider,tracking_number})} onArchive={()=>archiveOrder(order,false)}/>):<div className="ra-admin-empty">এখনো কোনো অর্ডার নেই। Staging storefront থেকে একটি test order করলে এখানে দেখা যাবে।</div>}
       </div>}
-      {tab==='orders'&&<div className="ra-admin-overview"><div className="ra-admin-section-title"><div><span>ORDER QUEUE</span><h3>{orderQueueView==='archived'?'Archived orders':orderQueueView==='completed'?'Completed orders':'Active orders'}</h3></div><small>{orderQueue.length} records</small></div><div className="ra-admin-order-archive-tools"><button className={orderQueueView==='active'?'active':''} onClick={()=>setOrderQueueView('active')}>Active ({activeOrders.length})</button><button className={orderQueueView==='completed'?'active':''} onClick={()=>setOrderQueueView('completed')}>Completed ({completedOrders.length})</button><button className={orderQueueView==='archived'?'active':''} onClick={()=>setOrderQueueView('archived')}>Archived ({archivedOrders.length})</button></div>{orderQueue.length?orderQueue.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} completed={orderQueueView==='completed'} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})} onArchive={()=>archiveOrder(order,false)} onRestore={()=>archiveOrder(order,true)}/>):<div className="ra-admin-empty">{orderQueueView==='archived'?'কোনো Archived Order নেই।':orderQueueView==='completed'?'এখনো কোনো Completed Order নেই।':'কোনো Active Order পাওয়া যায়নি।'}</div>}</div>}
+      {tab==='orders'&&<div className="ra-admin-overview"><div className="ra-admin-section-title"><div><span>ORDER QUEUE</span><h3>{orderQueueView==='archived'?'Archived orders':orderQueueView==='completed'?'Completed orders':'Active orders'}</h3></div><small>{orderQueue.length} records</small></div><div className="ra-admin-order-archive-tools"><button className={orderQueueView==='active'?'active':''} onClick={()=>setOrderQueueView('active')}>Active ({activeOrders.length})</button><button className={orderQueueView==='completed'?'active':''} onClick={()=>setOrderQueueView('completed')}>Completed ({completedOrders.length})</button><button className={orderQueueView==='archived'?'active':''} onClick={()=>setOrderQueueView('archived')}>Archived ({archivedOrders.length})</button></div>{orderQueue.length?orderQueue.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} completed={orderQueueView==='completed'} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})} onShipping={(shipping_provider,tracking_number)=>updateOrder(order,{shipping_provider,tracking_number})} onArchive={()=>archiveOrder(order,false)} onRestore={()=>archiveOrder(order,true)}/>):<div className="ra-admin-empty">{orderQueueView==='archived'?'কোনো Archived Order নেই।':orderQueueView==='completed'?'এখনো কোনো Completed Order নেই।':'কোনো Active Order পাওয়া যায়নি।'}</div>}</div>}
       {tab==='reviews'&&<div className="ra-admin-overview">
         <div className="ra-admin-section-title"><div><span>CUSTOMER TRUST</span><h3>Review moderation</h3></div><small>{reviews.length} reviews · {reviews.filter(r=>r.moderation_status==='pending').length} pending</small></div>
         <div className="ra-admin-review-list">
@@ -391,17 +397,30 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   </section>;
 }
 
-function OrderCard({order,busy,completed=false,onStatus,onPayment,onArchive,onRestore}){
+function OrderCard({order,busy,completed=false,onStatus,onPayment,onShipping,onArchive,onRestore}){
   const lines=Array.isArray(order.items)?order.items:[];
   const paymentIsPaid=order.payment_status==='paid';
+  const [shippingProvider,setShippingProvider]=useState(order.shipping_provider||'');
+  const [trackingNumber,setTrackingNumber]=useState(order.tracking_number||'');
+  useEffect(()=>{setShippingProvider(order.shipping_provider||'');setTrackingNumber(order.tracking_number||'');},[order.shipping_provider,order.tracking_number]);
+  const allowedStatuses=[order.status,...(allowedOrderTransitions[order.status]||[])];
+  const shippingDirty=shippingProvider.trim()!==(order.shipping_provider||'')||trackingNumber.trim()!==(order.tracking_number||'');
   return <article className="ra-admin-order">
     <div className="ra-admin-order-top"><div><span className="ra-admin-order-code">{order.order_code||order.id}</span><small>{date(order.created_at)} {order.is_demo?'· DEMO':''}</small></div><strong>{money(order.total)}</strong></div>
     <div className="ra-admin-order-customer"><b>{order.customer_name}</b><span>{order.phone}</span><span>{[order.area,order.district].filter(Boolean).join(', ')}</span><p>{order.address}</p></div>
     <div className="ra-admin-order-items">{lines.map((line,index)=><span key={index}>{line.name} × {line.quantity} · {money(line.unit_price*line.quantity)}</span>)}</div>
     <div className="ra-admin-order-controls">
-      {completed?<div className="ra-admin-order-locked"><span>Order status</span><b className="ra-admin-status-badge">DELIVERED</b></div>:<label>Order status<select disabled={busy} value={order.status} onChange={e=>onStatus(e.target.value)}>{statuses.map(s=><option key={s} value={s}>{s.toUpperCase()}</option>)}</select></label>}
+      {completed?<div className="ra-admin-order-locked"><span>Order status</span><b className="ra-admin-status-badge">DELIVERED</b></div>:<label>Order status<select disabled={busy||allowedStatuses.length===1} value={order.status} onChange={e=>onStatus(e.target.value)}>{allowedStatuses.map(s=><option key={s} value={s}>{s.toUpperCase()}</option>)}</select></label>}
       {paymentIsPaid?<div className="ra-admin-order-locked"><span>Payment</span><b className="ra-admin-paid-badge">PAID · LOCKED</b></div>:<label>Payment<select disabled={busy} value={order.payment_status||'pending'} onChange={e=>onPayment(e.target.value)}>{['pending','paid','failed','partially_refunded','refunded'].map(s=><option key={s} value={s}>{s.replaceAll('_',' ').toUpperCase()}</option>)}</select></label>}
       <span>{order.payment_method?.toUpperCase()||'—'} · Subtotal {money(order.subtotal)}</span>
+    </div>
+    <div className="ra-admin-shipping-editor">
+      <div><span>DELIVERY & COURIER</span><b>Customer tracking details</b></div>
+      <div className="ra-admin-shipping-fields">
+        <label>Courier / Shipping Provider<input value={shippingProvider} maxLength={80} onChange={event=>setShippingProvider(event.target.value)} placeholder="e.g. Pathao, Steadfast, Sundarban"/></label>
+        <label>Tracking Number<input value={trackingNumber} maxLength={120} onChange={event=>setTrackingNumber(event.target.value)} placeholder="Enter courier tracking / consignment ID"/></label>
+      </div>
+      <div className="ra-admin-shipping-save"><small>{order.shipping_provider||order.tracking_number? 'Saved tracking details are visible to the customer with their Secure Tracking Key.':'Add both details before marking this order as Shipped.'}</small><button type="button" disabled={busy||!shippingDirty||!shippingProvider.trim()||!trackingNumber.trim()} onClick={()=>onShipping(shippingProvider.trim(),trackingNumber.trim())}>{busy?'Saving…':'Save courier details'}</button></div>
     </div>
     <div className="ra-admin-order-archive-action">{order.archived_at?<button disabled={busy} onClick={onRestore}>↶ Restore Order</button>:<button className="danger" disabled={busy} onClick={onArchive}>Archive Order</button>}</div>
   </article>;
