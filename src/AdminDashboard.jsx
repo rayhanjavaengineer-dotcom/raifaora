@@ -14,8 +14,6 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const [tab,setTab]=useState('overview');
   const [storeSection,setStoreSection]=useState('setup');
   const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
-  const [storeSection,setStoreSection]=useState('setup');
-  const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
   const [adminTheme,setAdminTheme]=useState(()=>{
     try { return window.localStorage.getItem('raifaora-admin-theme')==='dark'?'dark':'light'; }
     catch { return 'light'; }
