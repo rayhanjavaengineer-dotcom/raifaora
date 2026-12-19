@@ -12,6 +12,10 @@ const safeFileName = name => name.normalize('NFKD').replace(/[^a-zA-Z0-9.-]+/g,'
 
 export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSignOut }) {
   const [tab,setTab]=useState('overview');
+  const [storeSection,setStoreSection]=useState('setup');
+  const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
+  const [storeSection,setStoreSection]=useState('setup');
+  const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
   const [adminTheme,setAdminTheme]=useState(()=>{
     try { return window.localStorage.getItem('raifaora-admin-theme')==='dark'?'dark':'light'; }
     catch { return 'light'; }
@@ -306,9 +310,23 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       <div className="ra-admin-head-actions"><button onClick={load} disabled={loading}>↻ Refresh</button><button className="ra-admin-theme-toggle" type="button" onClick={()=>setAdminTheme(theme=>theme==='dark'?'light':'dark')} aria-label={adminTheme==='dark'?'Switch to light theme':'Switch to dark theme'} aria-pressed={adminTheme==='dark'} title={adminTheme==='dark'?'Switch to light theme':'Switch to dark theme'}><span aria-hidden="true">{adminTheme==='dark'?'☼':'☾'}</span><span>{adminTheme==='dark'?'Light':'Dark'} theme</span></button><button className="ra-admin-signout" onClick={onSignOut}>Sign out</button></div>
     </header>
     <div className="ra-admin-workspace">
-      <nav className="ra-admin-tabs">
-      {['overview','orders','products','categories','reviews','store'].map(item=><button key={item} className={tab===item?'active':''} onClick={()=>setTab(item)}>{item==='overview'?'Overview':item==='orders'?'Orders':item==='products'?'Products':item==='categories'?'Categories':item==='store'?'Store Setup':`Reviews (${reviews.filter(r=>r.moderation_status==='pending').length})`}</button>)}
-    </nav>
+      <button className="ra-admin-mobile-menu" type="button" aria-expanded={mobileMenuOpen} aria-controls="ra-admin-navigation" onClick={()=>setMobileMenuOpen(open=>!open)}><span aria-hidden="true">{mobileMenuOpen?'✕':'☰'}</span> {mobileMenuOpen?'Close menu':'Admin menu'}</button>
+      <nav id="ra-admin-navigation" className={`ra-admin-tabs ${mobileMenuOpen?'is-open':''}`} aria-label="Admin navigation">
+        <div className="ra-admin-nav-brand"><span className="ra-admin-nav-mark">R</span><span><b>RAIFAORA</b><small>CONTROL CENTRE</small></span></div>
+        <section className="ra-admin-nav-group"><h3>Dashboard</h3><button className={tab==='overview'?'active':''} onClick={()=>{setTab('overview');setMobileMenuOpen(false);}}>◈ <span>Overview</span></button></section>
+        <section className="ra-admin-nav-group"><h3>Sales</h3><button className={tab==='orders'?'active':''} onClick={()=>{setTab('orders');setMobileMenuOpen(false);}}>▤ <span>Orders</span></button></section>
+        <section className="ra-admin-nav-group"><h3>Catalogue</h3>
+          <button className={tab==='products'?'active':''} onClick={()=>{setTab('products');setMobileMenuOpen(false);}}>◇ <span>Products</span></button>
+          <button className={tab==='categories'?'active':''} onClick={()=>{setTab('categories');setMobileMenuOpen(false);}}>▦ <span>Categories</span></button>
+          <button className={tab==='reviews'?'active':''} onClick={()=>{setTab('reviews');setMobileMenuOpen(false);}}>☆ <span>Reviews</span><small>{reviews.filter(r=>r.moderation_status==='pending').length}</small></button>
+        </section>
+        <section className="ra-admin-nav-group"><h3>Store Management</h3>
+          {[
+            ['setup','Store Setup'],['coupons','Coupons'],['slides','Homepage Slides'],['pages','Site Pages'],['settings','Store Settings']
+          ].map(([section,label])=><button key={section} className={tab==='store'&&storeSection===section?'active':''} onClick={()=>{setTab('store');setStoreSection(section);setMobileMenuOpen(false);}}><span className="ra-admin-nav-icon">✧</span><span>{label}</span></button>)}
+        </section>
+        <div className="ra-admin-nav-foot"><span>SECURE WORKSPACE</span><b>STAGING PREVIEW</b></div>
+      </nav>
       <main className="ra-admin-main">
     {error&&<div className="ra-admin-error" role="alert">{error}</div>}
     {notice&&<div className="ra-admin-notice" role="status">{notice}</div>}
@@ -365,7 +383,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
         {!categories.length&&<div className="ra-admin-empty">কোনো Category পাওয়া যায়নি। Add category দিয়ে শুরু করুন।</div>}</div>
         <p className="ra-admin-category-note">নিরাপত্তার জন্য Category স্থায়ীভাবে Delete করা হয় না। Edit-এ মূল English category key ও URL slug অপরিবর্তিত থাকবে, যাতে পুরোনো পণ্য ও Homepage slide-এর সংযোগ নষ্ট না হয়। Display name, বাংলা নাম, বিবরণ, ছবি ও Sort order পরিবর্তন করা যাবে।</p>
       </div>}
-      {tab==='store'&&<AdminManagementModules supabaseUrl={supabaseUrl} supabaseKey={supabaseKey} session={session} categories={categories}/>}
+      {tab==='store'&&<AdminManagementModules supabaseUrl={supabaseUrl} supabaseKey={supabaseKey} session={session} categories={categories} activeSection={storeSection} onSectionChange={setStoreSection}/>}
     </>}
     {categoryEditorOpen&&<div className="ra-admin-editor-backdrop"><form className="ra-admin-editor" onSubmit={saveCategory}>
       <div className="ra-admin-editor-head"><div><span className="ra-admin-kicker">RAIFAORA DEPARTMENTS</span><h3>{editingCategoryId?'Edit category':'Create category'}</h3></div><button type="button" onClick={()=>setCategoryEditorOpen(false)}>✕</button></div>
