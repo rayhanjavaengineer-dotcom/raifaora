@@ -7,8 +7,10 @@ const emptyPage=()=>({slug:'',title:'',title_bn:'',content:'',content_bn:'',publ
 const toLocal=value=>value?new Date(value).toISOString().slice(0,16):'';
 const fromLocal=value=>value?new Date(value).toISOString():null;
 
-export default function AdminManagementModules({supabaseUrl,supabaseKey,session,categories=[]}){
-  const [section,setSection]=useState('coupons');
+export default function AdminManagementModules({supabaseUrl,supabaseKey,session,categories=[],activeSection,onSectionChange}){
+  const [localSection,setLocalSection]=useState('setup');
+  const section=activeSection||localSection;
+  const setSection=onSectionChange||setLocalSection;
   const [coupons,setCoupons]=useState([]);
   const [slides,setSlides]=useState([]);
   const [pages,setPages]=useState([]);
@@ -116,14 +118,20 @@ export default function AdminManagementModules({supabaseUrl,supabaseKey,session,
 
   const counts={coupons:coupons.length,slides:slides.length,pages:pages.length};
   return <section className="ra-admin-modules">
-    <nav className="ra-admin-module-nav" aria-label="Store management modules">
-      <button className={section==='coupons'?'active':''} onClick={()=>setSection('coupons')}>Coupons <b>{counts.coupons}</b></button>
-      <button className={section==='slides'?'active':''} onClick={()=>setSection('slides')}>Homepage Slides <b>{counts.slides}</b></button>
-      <button className={section==='pages'?'active':''} onClick={()=>setSection('pages')}>Site Pages <b>{counts.pages}</b></button>
-      <button className={section==='settings'?'active':''} onClick={()=>setSection('settings')}>Store Settings</button>
-    </nav>
+
     {error&&<div className="ra-admin-error" role="alert">{error}</div>}{notice&&<div className="ra-admin-notice" role="status">{notice}</div>}
     {loading?<div className="ra-admin-loading">Loading store management data…</div>:<>
+      {section==='setup'&&<div className="ra-admin-module-panel ra-admin-store-setup">
+        <div className="ra-admin-section-title"><div><span>RAIFAORA STORE OPERATIONS</span><h3>Store Setup</h3></div><span className="ra-admin-pill good">STAGING</span></div>
+        <p>Manage your store configuration and supporting tools from one secure workspace.</p>
+        <div className="ra-admin-setup-grid">
+          <button onClick={()=>setSection('coupons')}><span>✧</span><b>Coupons</b><small>{counts.coupons} discount codes</small></button>
+          <button onClick={()=>setSection('slides')}><span>▧</span><b>Homepage Slides</b><small>{counts.slides} slides</small></button>
+          <button onClick={()=>setSection('pages')}><span>▤</span><b>Site Pages</b><small>{counts.pages} content pages</small></button>
+          <button onClick={()=>setSection('settings')}><span>⚙</span><b>Store Settings</b><small>Delivery & contact configuration</small></button>
+        </div>
+      </div>}
+
       {section==='coupons'&&<div className="ra-admin-module-panel">
         <div className="ra-admin-section-title"><div><span>DISCOUNT ENGINE</span><h3>Coupon management</h3></div><button className="ra-admin-primary" onClick={()=>openCoupon(null)}>＋ Create coupon</button></div>
         <div className="ra-admin-module-list">{coupons.map(row=><article className="ra-admin-module-card" key={row.id}><div><b>{row.code}</b><small>{row.discount_type==='percentage'?row.discount_value+'% off':money(row.discount_value)+' off'} · Min {money(row.minimum_order)} · Used {row.usage_count||0}{row.usage_limit?' / '+row.usage_limit:''}</small><small>{row.starts_at?new Date(row.starts_at).toLocaleString():'No start'} — {row.ends_at?new Date(row.ends_at).toLocaleString():'No expiry'}</small></div><span className={row.active?'ra-admin-pill good':'ra-admin-pill'}>{row.active?'ACTIVE':'INACTIVE'}</span><div className="ra-admin-product-actions"><button onClick={()=>openCoupon(row)}>Edit</button><button onClick={()=>toggleActive('coupons',row,!row.active,setCoupons)}>{row.active?'Deactivate':'Activate'}</button></div></article>)}{!coupons.length&&<div className="ra-admin-empty">এখনো কোনো Coupon তৈরি হয়নি।</div>}</div>
