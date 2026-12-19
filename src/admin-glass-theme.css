@@ -403,3 +403,25 @@
  .ra-admin-dashboard[data-admin-theme] .ra-admin-stats{grid-template-columns:1fr}
  .ra-admin-dashboard[data-admin-theme] .ra-admin-order-customer{grid-template-columns:1fr}
 }
+
+/* Mobile drawer opacity: keep dashboard content from showing through the menu */
+@media(max-width:700px){
+ .ra-admin-dashboard[data-admin-theme] .ra-admin-tabs.is-open{
+   background:#fbfcf9!important;
+   background-image:linear-gradient(155deg,#ffffff 0%,#f4f7f2 100%)!important;
+   border:1px solid rgba(49,77,59,.20)!important;
+   box-shadow:0 0 0 100vmax rgba(5,14,10,.58),0 24px 70px rgba(0,0,0,.32)!important;
+   backdrop-filter:none!important;
+   -webkit-backdrop-filter:none!important;
+   opacity:1!important;
+ }
+ .ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-tabs.is-open{
+   background:#101f19!important;
+   background-image:linear-gradient(155deg,#172b22 0%,#0d1914 100%)!important;
+   border:1px solid rgba(219,239,226,.20)!important;
+   box-shadow:0 0 0 100vmax rgba(0,0,0,.68),0 24px 70px rgba(0,0,0,.48)!important;
+   backdrop-filter:none!important;
+   -webkit-backdrop-filter:none!important;
+   opacity:1!important;
+ }
+}
