@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import './admin-dashboard.css';
+import './admin-glass-theme.css';
 import AdminManagementModules from './AdminManagementModules.jsx';
 
 const money = value => '৳' + Number(value || 0).toLocaleString('en-BD');
@@ -11,6 +12,10 @@ const safeFileName = name => name.normalize('NFKD').replace(/[^a-zA-Z0-9.-]+/g,'
 
 export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSignOut }) {
   const [tab,setTab]=useState('overview');
+  const [adminTheme,setAdminTheme]=useState(()=>{
+    try { return window.localStorage.getItem('raifaora-admin-theme')==='dark'?'dark':'light'; }
+    catch { return 'light'; }
+  });
   const [orders,setOrders]=useState([]);
   const [products,setProducts]=useState([]);
   const [categories,setCategories]=useState([]);
@@ -65,6 +70,9 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   },[supabaseUrl,headers]);
 
   useEffect(()=>{load();},[load]);
+  useEffect(()=>{
+    try { window.localStorage.setItem('raifaora-admin-theme',adminTheme); } catch {}
+  },[adminTheme]);
 
   const updateOrder = async(order, patch)=>{
     setBusyOrder(order.id);setNotice('');setError('');
@@ -292,14 +300,16 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const orderQueue=orderQueueView==='archived'?archivedOrders:orderQueueView==='completed'?completedOrders:activeOrders;
   const visibleOrders=activeOrders.slice(0,6);
 
-  return <section className="ra-admin-dashboard">
+  return <section className="ra-admin-dashboard" data-admin-theme={adminTheme}>
     <header className="ra-admin-head">
       <div><span className="ra-admin-kicker">RAIFAORA · CONTROL CENTRE</span><h2>Admin Dashboard</h2><p>Signed in as {session.user?.email||'Approved administrator'} · {session.role==='super_admin'?'Super Admin':'Admin'}</p></div>
-      <div className="ra-admin-head-actions"><button onClick={load} disabled={loading}>↻ Refresh</button><button className="ra-admin-signout" onClick={onSignOut}>Sign out</button></div>
+      <div className="ra-admin-head-actions"><button onClick={load} disabled={loading}>↻ Refresh</button><button className="ra-admin-theme-toggle" type="button" onClick={()=>setAdminTheme(theme=>theme==='dark'?'light':'dark')} aria-label={adminTheme==='dark'?'Switch to light theme':'Switch to dark theme'} aria-pressed={adminTheme==='dark'} title={adminTheme==='dark'?'Switch to light theme':'Switch to dark theme'}><span aria-hidden="true">{adminTheme==='dark'?'☼':'☾'}</span><span>{adminTheme==='dark'?'Light':'Dark'} theme</span></button><button className="ra-admin-signout" onClick={onSignOut}>Sign out</button></div>
     </header>
-    <nav className="ra-admin-tabs">
+    <div className="ra-admin-workspace">
+      <nav className="ra-admin-tabs">
       {['overview','orders','products','categories','reviews','store'].map(item=><button key={item} className={tab===item?'active':''} onClick={()=>setTab(item)}>{item==='overview'?'Overview':item==='orders'?'Orders':item==='products'?'Products':item==='categories'?'Categories':item==='store'?'Store Setup':`Reviews (${reviews.filter(r=>r.moderation_status==='pending').length})`}</button>)}
     </nav>
+      <main className="ra-admin-main">
     {error&&<div className="ra-admin-error" role="alert">{error}</div>}
     {notice&&<div className="ra-admin-notice" role="status">{notice}</div>}
     {loading?<div className="ra-admin-loading">Loading secure admin data…</div>:<>
@@ -393,6 +403,8 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       <div className="ra-admin-form-checks"><label><input type="checkbox" checked={!!form.active} onChange={e=>setForm(v=>({...v,active:e.target.checked}))}/> Active / Storefront-এ দেখাবে</label><label><input type="checkbox" checked={!!form.featured} onChange={e=>setForm(v=>({...v,featured:e.target.checked}))}/> Featured product</label></div>
       <div className="ra-admin-editor-actions"><button type="button" onClick={()=>setEditorOpen(false)}>Cancel</button><button className="ra-admin-primary" type="submit" disabled={saving}>{saving?'Saving…':editingId?'Save changes':'Create product'}</button></div>
     </form></div>}
+      </main>
+    </div>
     <footer className="ra-admin-footer"><span>Protected by Supabase Auth · Admin allowlist enforced by database RLS</span><span>STAGING ENVIRONMENT</span></footer>
   </section>;
 }
