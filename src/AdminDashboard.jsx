@@ -363,8 +363,8 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
               <svg viewBox="0 0 700 210" role="img" aria-label="Daily order value for the last seven days" preserveAspectRatio="none">
                 <defs><linearGradient id="raSalesLine" x1="0" x2="1"><stop offset="0%" stopColor="#25d9f4"/><stop offset="100%" stopColor="#a855f7"/></linearGradient><linearGradient id="raSalesFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#397cff" stopOpacity=".38"/><stop offset="100%" stopColor="#397cff" stopOpacity="0"/></linearGradient></defs>
                 {[35,90,145,200].map(y=><line key={y} x1="10" x2="690" y1={y} y2={y} stroke="rgba(155,190,255,.16)" strokeDasharray="4 6"/>)}
-                <path d={salesChartPath} fill="none" stroke="url(#raSalesLine)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
                 <path d={salesChartArea} fill="url(#raSalesFill)"/>
+                <path d={salesChartPath} fill="none" stroke="url(#raSalesLine)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
                 {salesChartPoints.map((p,i)=><circle key={i} cx={p.x} cy={p.y} r="5" fill="#e8f8ff" stroke="#7a8dff" strokeWidth="3"><title>{p.label}: {money(p.value)}</title></circle>)}
               </svg>
             </div>
