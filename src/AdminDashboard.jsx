@@ -14,10 +14,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const [tab,setTab]=useState('overview');
   const [storeSection,setStoreSection]=useState('setup');
   const [mobileMenuOpen,setMobileMenuOpen]=useState(false);
-  const [adminTheme,setAdminTheme]=useState(()=>{
-    try { return window.localStorage.getItem('raifaora-admin-theme')==='dark'?'dark':'light'; }
-    catch { return 'light'; }
-  });
+  const adminTheme='dark';
   const [orders,setOrders]=useState([]);
   const [products,setProducts]=useState([]);
   const [categories,setCategories]=useState([]);
@@ -72,10 +69,6 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   },[supabaseUrl,headers]);
 
   useEffect(()=>{load();},[load]);
-  useEffect(()=>{
-    try { window.localStorage.setItem('raifaora-admin-theme',adminTheme); } catch {}
-  },[adminTheme]);
-
   // Keep the mobile drawer in browser history so Android/browser Back closes
   // the drawer first instead of leaving the admin dashboard.
   const mobileMenuHistoryRef = useRef(false);
@@ -322,11 +315,16 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const activeOrders=orders.filter(o=>!o.archived_at&&!(o.status==='delivered'&&o.payment_status==='paid'));
   const orderQueue=orderQueueView==='archived'?archivedOrders:orderQueueView==='completed'?completedOrders:activeOrders;
   const visibleOrders=activeOrders.slice(0,6);
+  const salesDays=Array.from({length:7},(_,i)=>{const day=new Date();day.setHours(0,0,0,0);day.setDate(day.getDate()-(6-i));const next=new Date(day);next.setDate(next.getDate()+1);const value=orders.filter(o=>!o.is_demo&&new Date(o.created_at)>=day&&new Date(o.created_at)<next&&['confirmed','processing','shipped','delivered'].includes(o.status)).reduce((sum,o)=>sum+Number(o.total||0),0);return {label:day.toLocaleDateString('en-BD',{day:'numeric',month:'short'}),value};});
+  const salesMax=Math.max(1,...salesDays.map(d=>d.value));
+  const salesChartPoints=salesDays.map((d,i)=>({x:12+i*112.5,y:188-(d.value/salesMax)*158,label:d.label,value:d.value}));
+  const salesChartPath=salesChartPoints.map((p,i)=>(i?'L':'M')+' '+p.x+' '+p.y).join(' ');
+  const salesChartArea=salesChartPath+' L 687 200 L 12 200 Z';
 
   return <section className="ra-admin-dashboard" data-admin-theme={adminTheme}>
     <header className="ra-admin-head">
       <div><span className="ra-admin-kicker">RAIFAORA · CONTROL CENTRE</span><h2>Admin Dashboard</h2><p>Signed in as {session.user?.email||'Approved administrator'} · {session.role==='super_admin'?'Super Admin':'Admin'}</p></div>
-      <div className="ra-admin-head-actions"><button onClick={load} disabled={loading}>↻ Refresh</button><button className="ra-admin-theme-toggle" type="button" onClick={()=>setAdminTheme(theme=>theme==='dark'?'light':'dark')} aria-label={adminTheme==='dark'?'Switch to light theme':'Switch to dark theme'} aria-pressed={adminTheme==='dark'} title={adminTheme==='dark'?'Switch to light theme':'Switch to dark theme'}><span aria-hidden="true">{adminTheme==='dark'?'☼':'☾'}</span><span>{adminTheme==='dark'?'Light':'Dark'} theme</span></button><button className="ra-admin-signout" onClick={onSignOut}>Sign out</button></div>
+      <div className="ra-admin-head-actions"><span className="ra-admin-environment"><i/> STAGING</span><button onClick={load} disabled={loading}>↻ Refresh</button><button className="ra-admin-signout" onClick={onSignOut}>Sign out</button></div>
     </header>
     <div className="ra-admin-workspace">
       <button className="ra-admin-mobile-menu" type="button" aria-expanded={mobileMenuOpen} aria-controls="ra-admin-navigation" onClick={()=>setMobileMenuOpen(open=>!open)}><span aria-hidden="true">{mobileMenuOpen?'✕':'☰'}</span> {mobileMenuOpen?'Close menu':'Admin menu'}</button>
@@ -350,15 +348,44 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
     {error&&<div className="ra-admin-error" role="alert">{error}</div>}
     {notice&&<div className="ra-admin-notice" role="status">{notice}</div>}
     {loading?<div className="ra-admin-loading">Loading secure admin data…</div>:<>
-      {tab==='overview'&&<div className="ra-admin-overview">
+      {tab==='overview'&&<div className="ra-admin-overview ra-admin-premium-overview">
         <div className="ra-admin-stats">
-          <article><span>ACTIVE PRODUCTS</span><strong>{activeProducts.length}</strong><small>Verified storefront rows</small></article>
-          <article><span>ACTIVE ORDERS</span><strong>{activeOrders.length}</strong><small>{completedOrders.length} completed · {archivedOrders.length} archived</small></article>
-          <article><span>PENDING ORDERS</span><strong>{pending}</strong><small>Awaiting confirmation</small></article>
-          <article><span>ORDER VALUE</span><strong>{money(revenue)}</strong><small>Confirmed to delivered</small></article>
+          <article className="stat-products"><span>ACTIVE PRODUCTS</span><strong>{activeProducts.length}</strong><small>Verified storefront rows</small><i>◇</i></article>
+          <article className="stat-orders"><span>ACTIVE ORDERS</span><strong>{activeOrders.length}</strong><small>{completedOrders.length} completed · {archivedOrders.length} archived</small><i>🛒</i></article>
+          <article className="stat-pending"><span>PENDING ORDERS</span><strong>{pending}</strong><small>Awaiting confirmation</small><i>⌛</i></article>
+          <article className="stat-value"><span>ORDER VALUE</span><strong>{money(revenue)}</strong><small>Confirmed to delivered</small><i>▤</i></article>
         </div>
-        <div className="ra-admin-section-title"><div><span>ORDER OPERATIONS</span><h3>Recent orders</h3></div><button onClick={()=>setTab('orders')}>View all orders →</button></div>
-        {activeOrders.length?visibleOrders.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})} onShipping={(shipping_provider,tracking_number)=>updateOrder(order,{shipping_provider,tracking_number})} onArchive={()=>archiveOrder(order,false)}/>):<div className="ra-admin-empty">এখনো কোনো অর্ডার নেই। Staging storefront থেকে একটি test order করলে এখানে দেখা যাবে।</div>}
+        <div className="ra-admin-premium-grid">
+          <section className="ra-admin-glass-panel ra-admin-sales-panel">
+            <div className="ra-admin-panel-heading"><div><span>PERFORMANCE ANALYTICS</span><h3>Sales Overview</h3><small>Daily order value · last 7 days</small></div><span className="ra-admin-period-chip">7 DAYS</span></div>
+            <div className="ra-admin-sales-chart">
+              <div className="ra-admin-chart-y"><span>৳ max</span><span>৳ mid</span><span>৳ 0</span></div>
+              <svg viewBox="0 0 700 210" role="img" aria-label="Daily order value for the last seven days" preserveAspectRatio="none">
+                <defs><linearGradient id="raSalesLine" x1="0" x2="1"><stop offset="0%" stopColor="#25d9f4"/><stop offset="100%" stopColor="#a855f7"/></linearGradient><linearGradient id="raSalesFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#397cff" stopOpacity=".38"/><stop offset="100%" stopColor="#397cff" stopOpacity="0"/></linearGradient></defs>
+                {[35,90,145,200].map(y=><line key={y} x1="10" x2="690" y1={y} y2={y} stroke="rgba(155,190,255,.16)" strokeDasharray="4 6"/>)}
+                <path d={salesChartPath} fill="none" stroke="url(#raSalesLine)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d={salesChartArea} fill="url(#raSalesFill)"/>
+                {salesChartPoints.map((p,i)=><circle key={i} cx={p.x} cy={p.y} r="5" fill="#e8f8ff" stroke="#7a8dff" strokeWidth="3"><title>{p.label}: {money(p.value)}</title></circle>)}
+              </svg>
+            </div>
+            <div className="ra-admin-chart-labels">{salesChartPoints.map(p=><span key={p.label}>{p.label}</span>)}</div>
+          </section>
+          <section className="ra-admin-glass-panel ra-admin-recent-panel">
+            <div className="ra-admin-panel-heading"><div><span>LIVE ORDER ACTIVITY</span><h3>Recent Orders</h3><small>{activeOrders.length} active records</small></div><button onClick={()=>setTab('orders')}>View all →</button></div>
+            <div className="ra-admin-recent-list">{visibleOrders.slice(0,5).map(order=><button type="button" className="ra-admin-recent-row" key={order.id} onClick={()=>setTab('orders')}><span className="ra-admin-recent-icon">▣</span><span className="ra-admin-recent-copy"><b>{order.order_code||order.id}</b><small>{order.customer_name||'Customer'} · {date(order.created_at)}</small></span><span className="ra-admin-recent-total">{money(order.total)}</span><em className={'status-'+String(order.status||'pending').toLowerCase()}>{String(order.status||'pending').toUpperCase()}</em></button>)}
+              {!visibleOrders.length&&<div className="ra-admin-empty">এখনো কোনো অর্ডার নেই।</div>}
+            </div>
+          </section>
+        </div>
+        <div className="ra-admin-premium-bottom">
+          <section className="ra-admin-glass-panel ra-admin-quick-panel"><div className="ra-admin-panel-heading"><div><span>WORKSPACE SHORTCUTS</span><h3>Quick Actions</h3></div></div><div className="ra-admin-quick-actions">
+            <button className="quick-add" onClick={openNew}><i>＋</i><b>Add Product</b><small>Create catalogue item</small></button>
+            <button className="quick-orders" onClick={()=>setTab('orders')}><i>▤</i><b>Manage Orders</b><small>Review order queue</small></button>
+            <button className="quick-slides" onClick={()=>{setTab('store');setStoreSection('slides');}}><i>▧</i><b>Update Slides</b><small>Homepage content</small></button>
+            <button className="quick-settings" onClick={()=>{setTab('store');setStoreSection('settings');}}><i>⚙</i><b>Store Settings</b><small>Store configuration</small></button>
+          </div></section>
+          <section className="ra-admin-glass-panel ra-admin-performance-panel"><div className="ra-admin-panel-heading"><div><span>STORE HEALTH</span><h3>Store Performance</h3></div><span className="ra-admin-performance-mark">↗</span></div><div className="ra-admin-performance-total">{money(revenue)}</div><p>Confirmed order value</p><div className="ra-admin-performance-metrics"><span><b>{activeProducts.length}</b>Active products</span><span><b>{completedOrders.length}</b>Delivered & paid</span><span><b>{pending}</b>Awaiting confirmation</span></div></section>
+        </div>
       </div>}
       {tab==='orders'&&<div className="ra-admin-overview"><div className="ra-admin-section-title"><div><span>ORDER QUEUE</span><h3>{orderQueueView==='archived'?'Archived orders':orderQueueView==='completed'?'Completed orders':'Active orders'}</h3></div><small>{orderQueue.length} records</small></div><div className="ra-admin-order-archive-tools"><button className={orderQueueView==='active'?'active':''} onClick={()=>setOrderQueueView('active')}>Active ({activeOrders.length})</button><button className={orderQueueView==='completed'?'active':''} onClick={()=>setOrderQueueView('completed')}>Completed ({completedOrders.length})</button><button className={orderQueueView==='archived'?'active':''} onClick={()=>setOrderQueueView('archived')}>Archived ({archivedOrders.length})</button></div>{orderQueue.length?orderQueue.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} completed={orderQueueView==='completed'} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})} onShipping={(shipping_provider,tracking_number)=>updateOrder(order,{shipping_provider,tracking_number})} onArchive={()=>archiveOrder(order,false)} onRestore={()=>archiveOrder(order,true)}/>):<div className="ra-admin-empty">{orderQueueView==='archived'?'কোনো Archived Order নেই।':orderQueueView==='completed'?'এখনো কোনো Completed Order নেই।':'কোনো Active Order পাওয়া যায়নি।'}</div>}</div>}
       {tab==='reviews'&&<div className="ra-admin-overview">
