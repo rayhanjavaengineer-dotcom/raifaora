@@ -276,3 +276,25 @@
   .ra-admin-dashboard[data-admin-theme] .ra-admin-overview,
   .ra-admin-dashboard[data-admin-theme] .ra-admin-module-panel{background:var(--ag-panel-strong)}
 }
+
+/* Contrast refinements for content that had legacy fixed-color declarations. */
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-order-customer p,
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-category-main>p,
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-category-note,
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-review p,
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-order-controls>span,
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-shipping-save small,
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-product-tools span,
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-category-summary,
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-review-top b,
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-order-locked span{color:var(--ag-muted)}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-category-note{background:var(--ag-panel-soft);border:1px solid var(--ag-border-soft)}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-order-locked .ra-admin-status-badge,
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-order-locked .ra-admin-paid-badge{color:#173326}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-review-rating{color:#e3c98f}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-category-summary span,
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-product-tools span{color:var(--ag-muted)}
+.ra-admin-dashboard[data-admin-theme="light"] .ra-admin-category-note{background:rgba(245,247,241,.72);border:1px solid var(--ag-border-soft);color:var(--ag-muted)}
+.ra-admin-dashboard[data-admin-theme="light"] .ra-admin-order-customer p,
+.ra-admin-dashboard[data-admin-theme="light"] .ra-admin-category-main>p,
+.ra-admin-dashboard[data-admin-theme="light"] .ra-admin-review p{color:var(--ag-muted)}
