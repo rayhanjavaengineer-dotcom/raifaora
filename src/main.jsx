@@ -6,6 +6,7 @@ import './product-experience.css';
 import './brand-system.css';
 import './hero-luxury.css';
 import './aurora-theme.css';
+import './storefront-pearl-theme.css';
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
