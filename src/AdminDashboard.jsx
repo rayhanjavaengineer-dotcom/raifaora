@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import './admin-dashboard.css';
 import './admin-glass-theme.css';
 import AdminManagementModules from './AdminManagementModules.jsx';
@@ -75,6 +75,27 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   useEffect(()=>{
     try { window.localStorage.setItem('raifaora-admin-theme',adminTheme); } catch {}
   },[adminTheme]);
+
+  // Keep the mobile drawer in browser history so Android/browser Back closes
+  // the drawer first instead of leaving the admin dashboard.
+  const mobileMenuHistoryRef = useRef(false);
+  useEffect(()=>{
+    if(!mobileMenuOpen)return;
+    window.history.pushState({ ...(window.history.state||{}), raifaoraAdminMenu:true },'',window.location.href);
+    mobileMenuHistoryRef.current=true;
+    const handleMenuBack=()=>{
+      mobileMenuHistoryRef.current=false;
+      setMobileMenuOpen(false);
+    };
+    window.addEventListener('popstate',handleMenuBack);
+    return ()=>{
+      window.removeEventListener('popstate',handleMenuBack);
+      if(mobileMenuHistoryRef.current){
+        mobileMenuHistoryRef.current=false;
+        window.history.back();
+      }
+    };
+  },[mobileMenuOpen]);
 
   const updateOrder = async(order, patch)=>{
     setBusyOrder(order.id);setNotice('');setError('');
