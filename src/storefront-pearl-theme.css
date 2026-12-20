@@ -796,3 +796,12 @@
   .site .story.story-product-led .story-copy p{font-size:13px!important;line-height:1.85!important}
   .site .story.story-product-led .story-copy p.bangla{font-size:14px!important;line-height:1.9!important}
 }
+
+
+/* MOBILE FOOTER — trim excess tail space without changing footer content */
+@media(max-width:760px){
+  .site .footer-bottom{
+    padding:16px 18px 24px!important;
+    gap:8px!important;
+  }
+}
