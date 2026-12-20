@@ -59,6 +59,12 @@ export default function CustomerAccount({ supabaseUrl, supabaseKey, onSessionCha
       const hash=new URLSearchParams(window.location.hash.replace(/^#/,''));
       const tokenHash=params.get('token_hash')||hash.get('token_hash');
       const verifyType=params.get('type')||hash.get('type');
+      const hashAccess=hash.get('access_token');
+      const hashRefresh=hash.get('refresh_token');
+      if(hashAccess&&hashRefresh&&active){
+        saveSession({access_token:hashAccess,refresh_token:hashRefresh,expires_in:Number(hash.get('expires_in'))||3600,token_type:hash.get('token_type')||'bearer'});
+        window.history.replaceState({},'',window.location.pathname+window.location.search);
+      }
       if(tokenHash&&verifyType){
         try{
           const verify=await fetch(supabaseUrl+'/auth/v1/verify',{method:'POST',headers:{apikey:supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({token_hash:tokenHash,type:verifyType})});
@@ -90,6 +96,13 @@ export default function CustomerAccount({ supabaseUrl, supabaseKey, onSessionCha
     restore();
     return()=>{active=false;};
   },[]);
+
+  useEffect(()=>{
+    if(!session?.access_token)return;
+    const refresh=()=>loadHistory(session.access_token);
+    const timer=window.setInterval(refresh,30000);
+    return()=>window.clearInterval(timer);
+  },[session?.access_token]);
 
   const submitAuth = async event => {
     event.preventDefault();setMessage('');
@@ -157,7 +170,7 @@ export default function CustomerAccount({ supabaseUrl, supabaseKey, onSessionCha
           <div className="ra-customer-order-total"><span>Subtotal + Delivery</span><b>{money(order.total)}</b></div>
           <div className="ra-customer-order-meta"><span>{order.payment_method?.toUpperCase()} · {order.payment_status}</span><span>{order.district}, {order.area}</span></div>
           <div className="ra-customer-timeline">{(order.events||[]).length===0?<p>Shipment updates এখনো পাওয়া যায়নি।</p>:(order.events||[]).map(event=><div key={event.id} className="ra-customer-timeline-item"><i className={'ra-customer-timeline-light '+(event.stage==='delivered'?'delivered':event.stage==='delayed'||event.stage==='delivery_failed'?'warning':'active')}/><span><b>{stageLabel[event.stage]||event.stage}</b><small>{new Date(event.event_at).toLocaleString('en-BD',{dateStyle:'medium',timeStyle:'short'})}{event.location_label?' · '+event.location_label:''}</small>{event.customer_note&&<small>{event.customer_note}</small>}</span></div>)}</div>
-          <div className="ra-customer-live-state"><span className={'ra-customer-live-light '+(closed?'closed':order.status==='shipped'?'moving':'active')}/>{closed?(order.status==='delivered'?'Tracking completed · History retained':'Order closed · History retained'):'Tracking active · Updates refresh when you reopen My Orders'}</div>
+          <div className="ra-customer-live-state"><span className={'ra-customer-live-light '+(closed?'closed':order.status==='shipped'?'moving':'active')}/>{closed?(order.status==='delivered'?'Tracking completed · History retained':'Order closed · History retained'):'Tracking active · Auto-refreshes every 30 seconds'}</div>
         </article>;
       })}</div>}
       <form className="ra-customer-claim-form" onSubmit={claimOrder}><b>আগের Guest Order যুক্ত করুন</b><p>অর্ডার কনফার্মেশনে পাওয়া Secure Tracking Key দিলে পুরোনো অর্ডারটি এই অ্যাকাউন্টে যুক্ত হবে।</p><input value={claimToken} onChange={e=>setClaimToken(e.target.value.trim())} maxLength={43} placeholder="43-character Secure Tracking Key"/><button type="submit" disabled={claimBusy||claimToken.length!==43}>{claimBusy?'CLAIMING…':'CLAIM MY ORDER'} <ArrowRight size={14}/></button></form>
