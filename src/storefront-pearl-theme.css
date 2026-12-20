@@ -805,3 +805,18 @@
     gap:8px!important;
   }
 }
+
+
+/* MOBILE END-OF-PAGE OVERSCROLL — prevent white canvas beyond the footer */
+@media(max-width:760px){
+  html,body,#root{
+    background-color:#0c291f!important;
+    overscroll-behavior-y:none!important;
+  }
+  html,body{
+    min-height:100%!important;
+  }
+  .site{
+    background-color:#0c291f!important;
+  }
+}
