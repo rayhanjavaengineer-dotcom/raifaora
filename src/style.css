@@ -1154,3 +1154,20 @@ body>.product-detail-overlay,body>.checkout-overlay{position:fixed;inset:0;isola
 .tracking-items>div{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#dce5de}
 .tracking-items b{white-space:nowrap;color:#f3dfaa}
 @media(max-width:420px){.customer-tracking-form{padding:12px}.tracking-result{padding:13px}.tracking-result-grid{gap:11px}}
+
+
+/* Customer-facing hybrid shipment timeline */
+.customer-tracking-timeline{margin:18px 0 20px;padding:18px 18px 14px;border:1px solid rgba(148,163,184,.22);border-radius:18px;background:linear-gradient(145deg,rgba(15,23,42,.055),rgba(148,163,184,.07));}
+.customer-tracking-timeline-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;}
+.customer-tracking-timeline-head b{font-size:12px;letter-spacing:.12em;color:var(--ink,#172033);}
+.customer-tracking-timeline-head span{font-size:10px;letter-spacing:.08em;color:var(--muted,#687386);}
+.customer-tracking-event-list{list-style:none;margin:0;padding:0 0 0 4px;}
+.customer-tracking-event{position:relative;display:flex;gap:13px;padding:0 0 18px;min-height:54px;}
+.customer-tracking-event:not(:last-child)::before{content:"";position:absolute;left:5px;top:13px;bottom:-1px;width:1px;background:rgba(100,116,139,.3);}
+.customer-tracking-event-dot{position:relative;z-index:1;flex:0 0 11px;width:11px;height:11px;margin-top:3px;border-radius:50%;background:#0f766e;box-shadow:0 0 0 4px rgba(13,148,136,.12);}
+.customer-tracking-event-copy{display:grid;gap:4px;min-width:0;flex:1;}
+.customer-tracking-event-copy b{font-size:13px;font-weight:650;color:var(--ink,#172033);}
+.customer-tracking-event-copy time,.customer-tracking-event-location{font-size:11px;color:var(--muted,#687386);}
+.customer-tracking-event-copy p{margin:3px 0 0;font-size:12px;line-height:1.55;color:var(--ink,#334155);overflow-wrap:anywhere;}
+.customer-tracking-no-events{margin:0;font-size:12px;line-height:1.65;color:var(--muted,#687386);}
+@media(max-width:520px){.customer-tracking-timeline{padding:15px 13px;border-radius:15px}.customer-tracking-event-copy b{font-size:12px}.customer-tracking-event-copy p{font-size:11px}}
