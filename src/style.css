@@ -1154,3 +1154,13 @@ body>.product-detail-overlay,body>.checkout-overlay{position:fixed;inset:0;isola
 .tracking-items>div{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#dce5de}
 .tracking-items b{white-space:nowrap;color:#f3dfaa}
 @media(max-width:420px){.customer-tracking-form{padding:12px}.tracking-result{padding:13px}.tracking-result-grid{gap:11px}}
+
+
+/* Give the secure tracking result a dedicated, scrollable premium viewport. */
+.mobile-action-sheet.tracking-sheet-expanded{max-height:min(92dvh,900px);background:linear-gradient(155deg,#10253d 0%,#071526 72%,#081c2d 100%);border-color:rgba(104,190,211,.36);box-shadow:0 28px 90px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.06)}
+.mobile-action-sheet.tracking-sheet-expanded .mobile-sheet-head small{color:#83c9df}
+.mobile-action-sheet.tracking-sheet-expanded .mobile-sheet-head h2{color:#f2f7ff}
+.mobile-action-sheet.tracking-sheet-expanded .mobile-sheet-head>button{border-color:rgba(131,201,223,.32);color:#d9f1f7}
+.mobile-action-sheet.tracking-sheet-expanded>a{border-top-color:rgba(151,190,218,.18);color:#e6f0fa}
+.mobile-action-sheet.tracking-sheet-expanded>a svg{color:#83c9df}
+@media(min-width:700px){.mobile-action-sheet.tracking-sheet-expanded{max-height:min(88vh,900px)}}
