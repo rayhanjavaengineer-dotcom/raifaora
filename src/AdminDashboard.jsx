@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import './admin-dashboard.css';
 import AdminManagementModules from './AdminManagementModules.jsx';
+import AdminTrackingModule from './AdminTrackingModule.jsx';
 
 const money = value => '৳' + Number(value || 0).toLocaleString('en-BD');
 const date = value => value ? new Date(value).toLocaleString('en-BD', { dateStyle:'medium', timeStyle:'short' }) : '—';
@@ -298,7 +299,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       <div className="ra-admin-head-actions"><button onClick={load} disabled={loading}>↻ Refresh</button><button className="ra-admin-signout" onClick={onSignOut}>Sign out</button></div>
     </header>
     <nav className="ra-admin-tabs">
-      {['overview','orders','products','categories','reviews','store'].map(item=><button key={item} className={tab===item?'active':''} onClick={()=>setTab(item)}>{item==='overview'?'Overview':item==='orders'?'Orders':item==='products'?'Products':item==='categories'?'Categories':item==='store'?'Store Setup':`Reviews (${reviews.filter(r=>r.moderation_status==='pending').length})`}</button>)}
+      {['overview','orders','tracking','products','categories','reviews','store'].map(item=><button key={item} className={tab===item?'active':''} onClick={()=>setTab(item)}>{item==='overview'?'Overview':item==='orders'?'Orders':item==='tracking'?'Tracking':item==='products'?'Products':item==='categories'?'Categories':item==='store'?'Store Setup':`Reviews (${reviews.filter(r=>r.moderation_status==='pending').length})`}</button>)}
     </nav>
     {error&&<div className="ra-admin-error" role="alert">{error}</div>}
     {notice&&<div className="ra-admin-notice" role="status">{notice}</div>}
@@ -355,6 +356,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
         {!categories.length&&<div className="ra-admin-empty">কোনো Category পাওয়া যায়নি। Add category দিয়ে শুরু করুন।</div>}</div>
         <p className="ra-admin-category-note">নিরাপত্তার জন্য Category স্থায়ীভাবে Delete করা হয় না। Edit-এ মূল English category key ও URL slug অপরিবর্তিত থাকবে, যাতে পুরোনো পণ্য ও Homepage slide-এর সংযোগ নষ্ট না হয়। Display name, বাংলা নাম, বিবরণ, ছবি ও Sort order পরিবর্তন করা যাবে।</p>
       </div>}
+      {tab==='tracking'&&<AdminTrackingModule supabaseUrl={supabaseUrl} supabaseKey={supabaseKey} session={session} orders={orders} onGoOrders={()=>setTab('orders')} onRefresh={load}/>}
       {tab==='store'&&<AdminManagementModules supabaseUrl={supabaseUrl} supabaseKey={supabaseKey} session={session} categories={categories}/>}
     </>}
     {categoryEditorOpen&&<div className="ra-admin-editor-backdrop"><form className="ra-admin-editor" onSubmit={saveCategory}>
