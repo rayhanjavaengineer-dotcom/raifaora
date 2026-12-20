@@ -33,3 +33,33 @@
 .tracking-account-section-head>span{color:#7ed5d0;font-size:9px;font-weight:800;letter-spacing:.18em}
 .tracking-account-section-head h3{margin:0;color:#f2f7ff;font-size:16px;line-height:1.35}
 .tracking-account-section-head p{margin:0;color:#aebed3;font-size:11px;line-height:1.6}
+
+/* Passwordless customer vault — premium dark glass, responsive and readable. */
+.ra-customer-vault{display:grid;gap:13px;color:#edf4ff}
+.ra-vault-intro{display:flex;gap:11px;align-items:flex-start;padding:13px;border:1px solid rgba(125,167,220,.2);border-radius:15px;background:rgba(27,49,78,.38)}
+.ra-vault-intro>svg{flex:0 0 auto;color:#72d5d0}.ra-vault-intro b{display:block;font-size:13px}.ra-vault-intro p{margin:5px 0 0;color:#aebed3;font-size:11px;line-height:1.6}
+.ra-vault-recovery{display:grid;gap:9px;padding:13px;border:1px solid rgba(112,191,196,.25);border-radius:15px;background:linear-gradient(145deg,rgba(24,57,75,.52),rgba(8,19,34,.76))}
+.ra-vault-recovery-head,.ra-vault-recovery-head>span,.ra-vault-recovery-head>button{display:flex;align-items:center;gap:7px}.ra-vault-recovery-head{justify-content:space-between}.ra-vault-recovery-head>span{color:#9de5df;font-size:9px;font-weight:800;letter-spacing:.13em}.ra-vault-recovery-head>button{border:0;background:transparent;color:#c8d9ec;font:inherit;font-size:9px;cursor:pointer}
+.ra-vault-key-row,.ra-vault-tracking-key>div{display:flex;gap:7px;min-width:0}.ra-vault-key-row input,.ra-vault-tracking-key input,.ra-vault-restore input{width:100%;min-width:0;border:1px solid rgba(139,170,208,.25);border-radius:9px;padding:10px;background:rgba(5,14,27,.72);color:#dce8f8;font:inherit;font-size:11px}
+.ra-vault-key-row button,.ra-vault-tracking-key button,.ra-vault-restore button,.ra-vault-orders-head>button{display:flex;flex:0 0 auto;align-items:center;justify-content:center;gap:6px;border:1px solid rgba(112,191,196,.3);border-radius:9px;padding:9px 11px;background:rgba(46,128,139,.2);color:#c8f7f2;font:inherit;font-size:9px;font-weight:800;cursor:pointer}
+.ra-vault-recovery>small{color:#9aafc8;font-size:10px;line-height:1.55}
+.ra-vault-restore{display:flex;gap:7px}.ra-vault-restore button{white-space:nowrap}
+.ra-vault-orders-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.ra-vault-orders-head>div{display:flex;align-items:center;gap:9px}.ra-vault-orders-head>div>svg{color:#72d5d0}.ra-vault-orders-head span{display:grid;gap:3px}.ra-vault-orders-head b{font-size:13px}.ra-vault-orders-head small{font-size:10px;color:#93a8c3}.ra-vault-orders-head>button{background:rgba(7,18,32,.5);border-color:rgba(139,170,208,.25);color:#dce8f8}
+.ra-vault-empty{margin:0;padding:16px;border:1px dashed rgba(139,170,208,.25);border-radius:13px;color:#aebed3;font-size:11px;line-height:1.6;text-align:center}
+.ra-vault-order-list{display:grid;gap:11px}.ra-vault-order{display:grid;gap:10px;padding:13px;border:1px solid rgba(125,167,220,.2);border-radius:15px;background:linear-gradient(145deg,rgba(28,50,78,.64),rgba(8,19,34,.76))}
+.ra-vault-order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.ra-vault-order-head>div{display:grid;gap:4px;min-width:0}.ra-vault-order-head small{font-size:9px;letter-spacing:.13em;color:#88a3c3}.ra-vault-order-head b{font-size:12px;overflow-wrap:anywhere}.ra-vault-order-head time{font-size:10px;color:#91a5bf}
+.ra-vault-status{padding:5px 8px;border-radius:20px;background:rgba(91,145,202,.13);color:#b9d9ff;font-size:9px;text-transform:uppercase;white-space:nowrap}.ra-vault-status.delivered{background:rgba(34,197,94,.12);color:#75e6a0}
+.ra-vault-order-items{display:grid;gap:6px;padding:9px 0;border-top:1px solid rgba(139,170,208,.14);border-bottom:1px solid rgba(139,170,208,.14)}.ra-vault-order-items>div,.ra-vault-order-total{display:flex;justify-content:space-between;gap:10px;font-size:10px}.ra-vault-order-items span{color:#aebed3}.ra-vault-order-items b,.ra-vault-order-total b{color:#fff}
+.ra-vault-tracking-key{display:grid;gap:6px;padding:10px;border:1px solid rgba(112,191,196,.22);border-radius:11px;background:rgba(6,20,31,.58)}.ra-vault-tracking-key>label{display:flex;justify-content:space-between;gap:7px;color:#a9c2dc;font-size:9px;font-weight:800;letter-spacing:.08em}.ra-vault-tracking-key>label span{color:#83d9c9;font-size:8px}.ra-vault-tracking-key button{padding:8px}
+.ra-vault-delivered-note{display:flex;align-items:center;gap:7px;padding:9px;border-radius:9px;background:rgba(34,197,94,.09);color:#91e3ad;font-size:10px}
+.ra-vault-expiry{display:flex;align-items:center;gap:5px;color:#8fa4bf;font-size:9px}
+.ra-vault-message{margin:0;padding:9px 11px;border:1px solid rgba(120,174,224,.22);border-radius:10px;background:rgba(20,42,67,.5);color:#d6e7f9;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.ra-vault-privacy-note{display:flex;gap:7px;align-items:flex-start;margin:0;color:#91a5bf;font-size:9px;line-height:1.55}.ra-vault-privacy-note svg{flex:0 0 auto;color:#72d5d0}
+.tracking-key-panel{display:grid;gap:7px;margin:12px 0;padding:12px;border:1px solid rgba(112,191,196,.25);border-radius:12px;background:rgba(7,24,36,.7)}
+.tracking-key-panel>label{display:flex;justify-content:space-between;gap:8px;color:#dce8f8;font-size:9px;font-weight:800;letter-spacing:.1em}.tracking-key-panel>label span{color:#83d9c9;font-size:8px}
+.tracking-key-panel>div{display:flex;gap:7px;min-width:0}.tracking-key-panel input{width:100%;min-width:0;padding:10px;border:1px solid rgba(139,170,208,.25);border-radius:9px;background:rgba(5,14,27,.72);color:#e7f3ff;font-size:11px}
+.tracking-key-panel button,.success-tracking-key button{display:flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;border:1px solid rgba(112,191,196,.3);border-radius:9px;padding:9px 11px;background:rgba(46,128,139,.2);color:#c8f7f2;font:inherit;font-size:9px;font-weight:800;cursor:pointer}
+.tracking-key-panel>small{color:#9aafc8;font-size:10px;line-height:1.5}
+.success-tracking-key{display:grid;gap:8px;margin:14px 0;padding:14px;border:1px solid rgba(112,191,196,.3);border-radius:14px;background:linear-gradient(145deg,rgba(24,57,75,.55),rgba(8,19,34,.8))}
+.success-tracking-key>span{color:#9de5df;font-size:9px;font-weight:800;letter-spacing:.14em}.success-tracking-key>b{padding:10px;border-radius:9px;background:rgba(5,14,27,.72);color:#fff;font-size:12px;overflow-wrap:anywhere;word-break:break-all}.success-tracking-key button{justify-self:start}.success-tracking-key small{color:#aebed3;font-size:10px;line-height:1.55}
+@media(max-width:520px){.ra-vault-order-head{flex-wrap:wrap}.ra-vault-tracking-key>label{flex-wrap:wrap}.ra-vault-key-row button,.ra-vault-tracking-key button{padding:8px}.ra-vault-restore{flex-wrap:wrap}.ra-vault-restore button{width:100%}}
