@@ -25,3 +25,11 @@
 .ra-customer-claim-form{display:grid;gap:8px;padding:13px;border:1px solid rgba(125,167,220,.2);border-radius:14px;background:rgba(12,28,48,.55)}.ra-customer-claim-form>b{font-size:12px}.ra-customer-claim-form p{margin:0;color:#91a5bf;font-size:10px;line-height:1.5}.ra-customer-claim-form button{justify-self:start;display:flex;align-items:center;gap:7px;border:1px solid rgba(112,191,196,.3);border-radius:9px;padding:9px 12px;background:rgba(46,128,139,.2);color:#c8f7f2;font:inherit;font-size:10px;font-weight:750;cursor:pointer}.ra-customer-claim-form button:disabled,.ra-customer-history-heading button:disabled{opacity:.5;cursor:not-allowed}
 .ra-customer-account-message{margin:0;padding:10px 12px;border:1px solid rgba(120,174,224,.22);border-radius:10px;background:rgba(20,42,67,.5);color:#d6e7f9;font-size:11px;line-height:1.5;overflow-wrap:anywhere}
 @media(max-width:520px){.ra-customer-order{padding:12px}.ra-customer-order-head{flex-wrap:wrap}.ra-customer-history-heading{align-items:flex-start}.ra-customer-account-welcome{align-items:flex-start}.ra-customer-order-meta{display:grid;gap:4px}}
+
+
+/* Customer sign-in and private order history now live inside the Tracking sheet. */
+.tracking-account-section{display:grid;gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(139,170,208,.22)}
+.tracking-account-section-head{display:grid;gap:5px}
+.tracking-account-section-head>span{color:#7ed5d0;font-size:9px;font-weight:800;letter-spacing:.18em}
+.tracking-account-section-head h3{margin:0;color:#f2f7ff;font-size:16px;line-height:1.35}
+.tracking-account-section-head p{margin:0;color:#aebed3;font-size:11px;line-height:1.6}
