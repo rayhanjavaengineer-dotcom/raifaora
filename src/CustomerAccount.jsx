@@ -117,7 +117,7 @@ export default function CustomerAccount({ supabaseUrl, supabaseKey, onSessionCha
     try{
       const endpoint=mode==='signup'?'/auth/v1/signup':'/auth/v1/token?grant_type=password';
       const identity=isEmail?{email:value}:{phone};
-      const response=await fetch(supabaseUrl.replace(/\/+$/,'')+endpoint,{method:'POST',headers:{apikey:supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({...identity,password,...(mode==='signup'?{data:{account_type:'customer'},options:{emailRedirectTo:window.location.origin+'/'} }:{})})});
+      const response=await fetch(supabaseUrl.replace(/\/+$/,'')+endpoint,{method:'POST',headers:{apikey:supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({...identity,password,...(mode==='signup'?{data:{account_type:'customer'},email_redirect_to:window.location.origin+'/'}:{})})});
       const data=await response.json();
       if(!response.ok)throw new Error(data.msg||data.message||data.error_description||'Sign in / registration failed');
       if(data.access_token){
