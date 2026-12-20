@@ -743,3 +743,56 @@
   .site .products .section-head p{font-size:12px!important;line-height:1.75!important}
   .site .products .section-head .eyebrow{font-size:9px!important;letter-spacing:1.4px!important}
 }
+
+
+/* READABILITY-ONLY PATCH — preserve existing glass panels, spacing and layout */
+.site .products .section-head .eyebrow{
+  color:#80652d!important;
+  text-shadow:none!important;
+}
+.site .products .section-head h2{
+  color:#173d2d!important;
+  text-shadow:none!important;
+}
+.site .products .section-head h2 em{
+  color:#9a7434!important;
+}
+.site .products .section-head p{
+  color:#344b3c!important;
+  text-shadow:none!important;
+  font-weight:600!important;
+}
+.site .products .section-head .product-count{
+  color:#284532!important;
+  text-shadow:none!important;
+}
+.site .story.story-product-led .story-copy .eyebrow{
+  color:#80652d!important;
+  text-shadow:none!important;
+}
+.site .story.story-product-led .story-copy h2{
+  color:#173d2d!important;
+  text-shadow:none!important;
+}
+.site .story.story-product-led .story-copy h2 em{
+  color:#9a7434!important;
+}
+.site .story.story-product-led .story-copy p{
+  color:#344b3c!important;
+  text-shadow:none!important;
+  font-weight:550!important;
+}
+.site .story.story-product-led .story-copy p.bangla{
+  color:#244b37!important;
+  text-shadow:none!important;
+  font-weight:650!important;
+}
+@media(max-width:760px){
+  .site .products .section-head .eyebrow{font-size:10px!important;line-height:1.6!important}
+  .site .products .section-head h2{font-size:clamp(30px,8.2vw,42px)!important;line-height:1.18!important}
+  .site .products .section-head p{font-size:13px!important;line-height:1.8!important}
+  .site .story.story-product-led .story-copy .eyebrow{font-size:10px!important;line-height:1.7!important}
+  .site .story.story-product-led .story-copy h2{font-size:clamp(38px,10vw,48px)!important;line-height:1.12!important}
+  .site .story.story-product-led .story-copy p{font-size:13px!important;line-height:1.85!important}
+  .site .story.story-product-led .story-copy p.bangla{font-size:14px!important;line-height:1.9!important}
+}
