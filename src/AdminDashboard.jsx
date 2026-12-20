@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './admin-dashboard.css';
 import './admin-glass-theme.css';
 import AdminManagementModules from './AdminManagementModules.jsx';
+import AdminTrackingModule from './AdminTrackingModule.jsx';
 
 const money = value => '৳' + Number(value || 0).toLocaleString('en-BD');
 const date = value => value ? new Date(value).toLocaleString('en-BD', { dateStyle:'medium', timeStyle:'short' }) : '—';
@@ -331,7 +332,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       <nav id="ra-admin-navigation" className={`ra-admin-tabs ${mobileMenuOpen?'is-open':''}`} aria-label="Admin navigation">
         <div className="ra-admin-nav-brand"><span className="ra-admin-nav-mark">R</span><span><b>RAIFAORA</b><small>CONTROL CENTRE</small></span></div>
         <section className="ra-admin-nav-group"><h3>Dashboard</h3><button className={tab==='overview'?'active':''} onClick={()=>{setTab('overview');setMobileMenuOpen(false);}}>◈ <span>Overview</span></button></section>
-        <section className="ra-admin-nav-group"><h3>Sales</h3><button className={tab==='orders'?'active':''} onClick={()=>{setTab('orders');setMobileMenuOpen(false);}}>▤ <span>Orders</span></button></section>
+        <section className="ra-admin-nav-group"><h3>Sales</h3><button className={tab==='orders'?'active':''} onClick={()=>{setTab('orders');setMobileMenuOpen(false);}}>▤ <span>Orders</span></button><button className={tab==='tracking'?'active':''} onClick={()=>{setTab('tracking');setMobileMenuOpen(false);}}>↗ <span>Shipment Tracking</span></button></section>
         <section className="ra-admin-nav-group"><h3>Catalogue</h3>
           <button className={tab==='products'?'active':''} onClick={()=>{setTab('products');setMobileMenuOpen(false);}}>◇ <span>Products</span></button>
           <button className={tab==='categories'?'active':''} onClick={()=>{setTab('categories');setMobileMenuOpen(false);}}>▦ <span>Categories</span></button>
@@ -388,6 +389,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
         </div>
       </div>}
       {tab==='orders'&&<div className="ra-admin-overview"><div className="ra-admin-section-title"><div><span>ORDER QUEUE</span><h3>{orderQueueView==='archived'?'Archived orders':orderQueueView==='completed'?'Completed orders':'Active orders'}</h3></div><small>{orderQueue.length} records</small></div><div className="ra-admin-order-archive-tools"><button className={orderQueueView==='active'?'active':''} onClick={()=>setOrderQueueView('active')}>Active ({activeOrders.length})</button><button className={orderQueueView==='completed'?'active':''} onClick={()=>setOrderQueueView('completed')}>Completed ({completedOrders.length})</button><button className={orderQueueView==='archived'?'active':''} onClick={()=>setOrderQueueView('archived')}>Archived ({archivedOrders.length})</button></div>{orderQueue.length?orderQueue.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} completed={orderQueueView==='completed'} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})} onShipping={(shipping_provider,tracking_number)=>updateOrder(order,{shipping_provider,tracking_number})} onArchive={()=>archiveOrder(order,false)} onRestore={()=>archiveOrder(order,true)}/>):<div className="ra-admin-empty">{orderQueueView==='archived'?'কোনো Archived Order নেই।':orderQueueView==='completed'?'এখনো কোনো Completed Order নেই।':'কোনো Active Order পাওয়া যায়নি।'}</div>}</div>}
+      {tab==='tracking'&&<AdminTrackingModule supabaseUrl={supabaseUrl} supabaseKey={supabaseKey} session={session} orders={orders} onGoOrders={()=>setTab('orders')} onRefresh={load}/>}
       {tab==='reviews'&&<div className="ra-admin-overview">
         <div className="ra-admin-section-title"><div><span>CUSTOMER TRUST</span><h3>Review moderation</h3></div><small>{reviews.length} reviews · {reviews.filter(r=>r.moderation_status==='pending').length} pending</small></div>
         <div className="ra-admin-review-list">
