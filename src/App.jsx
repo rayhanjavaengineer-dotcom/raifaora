@@ -69,6 +69,13 @@ const saveCustomerTrackingKey = (orderCode, token) => {
     localStorage.setItem('raifaora-tracking-keys-v1', JSON.stringify(saved));
   } catch { /* Encrypted server-side vault recovery remains available. */ }
 };
+const forgetCustomerTrackingKey = orderCode => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('raifaora-tracking-keys-v1') || '{}');
+    delete saved[orderCode];
+    localStorage.setItem('raifaora-tracking-keys-v1', JSON.stringify(saved));
+  } catch { /* Ignore unavailable local storage. */ }
+};
 const copyCustomerSecret = async value => {
   try { await navigator.clipboard.writeText(value); return true; }
   catch {
@@ -454,7 +461,12 @@ function App() {
       const result=await response.json();
       if(!result?.found){setTrackingMessage('এই Tracking Key-এর জন্য কোনো অর্ডার পাওয়া যায়নি।');return;}
       setTrackingResult(result);
-      saveCustomerTrackingKey(result.order_code,token);
+      if(String(result.status).toLowerCase()==='delivered'){
+        forgetCustomerTrackingKey(result.order_code);
+        setTrackingToken('');
+      }else{
+        saveCustomerTrackingKey(result.order_code,token);
+      }
       if(vaultToken){
         try{
           const linked=await fetch(supabaseUrl.replace(/\/+$/,'')+'/rest/v1/rpc/link_raifaora_order_to_vault',{method:'POST',headers:{'Content-Type':'application/json','apikey':supabaseKey,'Authorization':'Bearer '+supabaseKey},body:JSON.stringify({p_order_code:result.order_code,p_tracking_token:token,p_vault_token:vaultToken})});
@@ -468,6 +480,7 @@ function App() {
   const submitOrder=async(e)=>{
     e.preventDefault();setNotice('');
     if(submitLockRef.current||!checkoutCart.length)return;
+    if(!vaultToken){setNotice('এই Browser-এ নিরাপদ Private Vault তৈরি করা যাচ্ছে না। Browser-এর Private/Incognito mode বন্ধ করে আবার চেষ্টা করুন।');return;}
     if(catalogueStatus!=='ready'){setNotice('পণ্যের তালিকা যাচাই করা যাচ্ছে না। নিরাপত্তার জন্য অর্ডার সাময়িকভাবে বন্ধ আছে; কিছুক্ষণ পর আবার চেষ্টা করুন।');return;}
     const customerName=form.name.trim();
     const phone=form.phone.replace(/\s/g,'');
