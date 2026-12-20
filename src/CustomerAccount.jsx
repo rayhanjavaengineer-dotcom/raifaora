@@ -111,6 +111,7 @@ export default function CustomerAccount({ supabaseUrl, supabaseKey, onSessionCha
     const phone=value.replace(/[\s-]/g,'');
     if(!isEmail&&!/^01[3-9]\d{8}$/.test(phone)){setMessage('সঠিক Email অথবা ১১ সংখ্যার বাংলাদেশি Mobile Number দিন।');return;}
     if(password.length<8){setMessage('Password কমপক্ষে ৮ অক্ষরের হতে হবে।');return;}
+    if(mode==='signup'&&!isEmail){setMessage('নতুন Mobile Number account চালু করতে ফোন Verification প্রয়োজন। RAIFAORA-তে SMS Verification provider এখনো সংযুক্ত হয়নি। আপাতত Email দিয়ে account তৈরি করুন; আগে থেকে verified Mobile account থাকলে Mobile + Password দিয়ে Sign in করতে পারবেন।');return;}
     if(!supabaseUrl||!supabaseKey){setMessage('Account service সংযুক্ত নয়।');return;}
     setBusy(true);
     try{
