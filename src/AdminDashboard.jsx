@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import './admin-dashboard.css';
 import './admin-glass-theme.css';
 import AdminManagementModules from './AdminManagementModules.jsx';
@@ -523,7 +524,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
 
     {inventoryLedgerProduct&&<div className="ra-admin-editor-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setInventoryLedgerProduct(null);}}>
       <section className="ra-admin-editor ra-admin-inventory-ledger-modal" role="dialog" aria-modal="true" aria-label="Inventory stock history">
-        <div className="ra-admin-editor-head"><div><span className="ra-admin-kicker">INVENTORY LEDGER</span><h3>{inventoryLedgerProduct.name}</h3><small>{inventoryLedgerProduct.sku||inventoryLedgerProduct.id} · Current stock: {inventoryLedgerProduct.stock}</small></div><button type="button" onClick={()=>{setInventoryLedgerProduct(null);setInventoryAdjustmentOpen(false);}}>✕</button></div>
+        <div className="ra-admin-editor-head"><div><span className="ra-admin-kicker">INVENTORY LEDGER</span><h3>{inventoryLedgerProduct.name}</h3><small>{inventoryLedgerProduct.sku||inventoryLedgerProduct.id} · Current stock: {inventoryLedgerProduct.stock}</small></div><button type="button" onClick={()=>setInventoryLedgerProduct(null)}>✕</button></div>
         <div className="ra-admin-inventory-ledger-actions"><span>Latest 100 stock movements</span><button className="ra-admin-primary" type="button" onClick={()=>{setInventoryAdjustmentDelta('');setInventoryAdjustmentReason('');setInventoryAdjustmentOpen(true);}}>＋ Adjust stock</button></div>
         {inventoryLedgerLoading?<div className="ra-admin-empty">Loading stock history…</div>:inventoryMovements.length?<div className="ra-admin-inventory-ledger-list">
           {inventoryMovements.map(movement=><article className="ra-admin-inventory-movement" key={movement.id}>
@@ -536,15 +537,15 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
         </div>:<div className="ra-admin-empty">এই পণ্যের জন্য এখনো কোনো Stock Movement পাওয়া যায়নি। Migration 027 চালু হওয়ার পর নতুন movement রেকর্ড হবে।</div>}
       </section>
     </div>}
-    {inventoryAdjustmentOpen&&inventoryLedgerProduct&&<div className="ra-admin-editor-backdrop ra-admin-inventory-adjust-backdrop">
-      <form className="ra-admin-editor ra-admin-inventory-adjust-modal" onSubmit={submitInventoryAdjustment}>
+    {inventoryAdjustmentOpen&&inventoryLedgerProduct&&createPortal(<div className="ra-admin-editor-backdrop ra-admin-inventory-adjust-backdrop" role="presentation">
+      <form className="ra-admin-editor ra-admin-inventory-adjust-modal" role="dialog" aria-modal="true" aria-label="Manual stock adjustment" onSubmit={submitInventoryAdjustment}>
         <div className="ra-admin-editor-head"><div><span className="ra-admin-kicker">MANUAL STOCK ADJUSTMENT</span><h3>Adjust stock</h3><small>{inventoryLedgerProduct.name} · Current: {inventoryLedgerProduct.stock}</small></div><button type="button" onClick={()=>setInventoryAdjustmentOpen(false)}>✕</button></div>
         <label>Stock change (+ to add, − to reduce) *<input required type="number" step="1" value={inventoryAdjustmentDelta} onChange={event=>setInventoryAdjustmentDelta(event.target.value)} placeholder="e.g. 10 or -2"/></label>
         <label>Reason for adjustment *<textarea required rows="3" maxLength="240" value={inventoryAdjustmentReason} onChange={event=>setInventoryAdjustmentReason(event.target.value)} placeholder="e.g. Physical stock count correction"/></label>
         <small>Stock কখনো শূন্যের নিচে নামবে না। প্রতিটি adjustment-এর সময়, আগের ও পরের quantity এবং কারণ Ledger-এ সংরক্ষিত হবে।</small>
         <div className="ra-admin-editor-actions"><button type="button" onClick={()=>setInventoryAdjustmentOpen(false)}>Cancel</button><button className="ra-admin-primary" type="submit" disabled={inventoryAdjustmentBusy}>{inventoryAdjustmentBusy?'Saving…':'Save adjustment'}</button></div>
       </form>
-    </div>}
+    </div>,document.body)}
     {categoryEditorOpen&&<div className="ra-admin-editor-backdrop"><form className="ra-admin-editor" onSubmit={saveCategory}>
       <div className="ra-admin-editor-head"><div><span className="ra-admin-kicker">RAIFAORA DEPARTMENTS</span><h3>{editingCategoryId?'Edit category':'Create category'}</h3></div><button type="button" onClick={()=>setCategoryEditorOpen(false)}>✕</button></div>
       <div className="ra-admin-form-grid"><label>Category key *<input required value={categoryForm.name} disabled={!!editingCategoryId} onChange={event=>setCategoryForm(value=>({...value,name:event.target.value}))} placeholder="e.g. Home & Living"/><small>{editingCategoryId?'Existing products link to this key; it stays fixed.':'Use a short English name. This becomes the product category key.'}</small></label><label>Display name *<input required value={categoryForm.display_name} onChange={event=>setCategoryForm(value=>({...value,display_name:event.target.value}))} placeholder="e.g. Home & Living"/></label></div>
