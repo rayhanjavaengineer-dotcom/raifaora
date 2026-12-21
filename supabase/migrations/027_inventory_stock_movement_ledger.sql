@@ -187,7 +187,7 @@ SET search_path = ''
 AS $function$
 DECLARE
   current_stock integer;
-  next_stock integer;
+  next_stock bigint;
   clean_reason text;
 BEGIN
   IF NOT public.is_raifaora_admin() THEN
@@ -210,14 +210,14 @@ BEGIN
   END IF;
 
   next_stock := current_stock + p_delta;
-  IF next_stock < 0 THEN
-    RAISE EXCEPTION 'Stock cannot be reduced below zero';
+  IF next_stock < 0 OR next_stock > 2147483647 THEN
+    RAISE EXCEPTION 'Adjusted stock must remain between zero and the supported maximum';
   END IF;
 
   PERFORM pg_catalog.set_config('raifaora.inventory_event_type', 'admin_adjustment', true);
   PERFORM pg_catalog.set_config('raifaora.inventory_adjustment_reason', clean_reason, true);
   UPDATE public.products
-  SET stock = next_stock, updated_at = pg_catalog.now()
+  SET stock = next_stock::integer, updated_at = pg_catalog.now()
   WHERE id = p_product_id;
 
   RETURN next_stock;
