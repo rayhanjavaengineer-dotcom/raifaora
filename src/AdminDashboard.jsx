@@ -51,6 +51,8 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const [galleryFiles,setGalleryFiles]=useState([]);
   const [galleryPreviews,setGalleryPreviews]=useState([]);
   const [search,setSearch]=useState('');
+  const [inventoryCategoryFilter,setInventoryCategoryFilter]=useState('all');
+  const [inventoryStockFilter,setInventoryStockFilter]=useState('all');
   const headers = useMemo(()=>({ apikey:supabaseKey, Authorization:'Bearer '+session.access_token, 'Content-Type':'application/json' }),[supabaseKey,session.access_token]);
 
   const load = useCallback(async()=>{
@@ -316,7 +318,13 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const paidRevenue=businessOrders.filter(o=>!o.archived_at&&o.payment_status==='paid'&&['confirmed','processing','shipped','delivered'].includes(o.status)).reduce((sum,o)=>sum+Number(o.total||0),0);
   const activeProducts=products.filter(p=>p.active&&!p.archived_at&&!p.is_demo);
   const managedProducts=products.filter(p=>!p.is_demo);
-  const filteredProducts=managedProducts.filter(p=>[p.name,p.sku,p.category].some(v=>String(v||'').toLowerCase().includes(search.toLowerCase())));
+  const filteredProducts=managedProducts.filter(p=>{
+    const matchesSearch=[p.name,p.sku,p.category].some(v=>String(v||'').toLowerCase().includes(search.trim().toLowerCase()));
+    const matchesCategory=inventoryCategoryFilter==='all'||p.category===inventoryCategoryFilter;
+    const quantity=Number(p.stock??0);
+    const matchesStock=inventoryStockFilter==='all'||(inventoryStockFilter==='out'&&quantity<=0)||(inventoryStockFilter==='low'&&quantity>0&&quantity<=5)||(inventoryStockFilter==='healthy'&&quantity>5);
+    return matchesSearch&&matchesCategory&&matchesStock;
+  });
   const archivedOrders=businessOrders.filter(o=>!!o.archived_at);
   const completedOrders=businessOrders.filter(o=>!o.archived_at&&o.status==='delivered'&&o.payment_status==='paid');
   const activeOrders=businessOrders.filter(o=>!o.archived_at&&!(o.status==='delivered'&&o.payment_status==='paid'));
@@ -446,7 +454,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       </div>}
       {tab==='products'&&<div className="ra-admin-overview">
         <div className="ra-admin-section-title"><div><span>CATALOGUE</span><h3>Product inventory</h3></div><button className="ra-admin-primary" onClick={openNew}>＋ Add new product</button></div>
-        <div className="ra-admin-product-tools"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="নাম, SKU বা ক্যাটাগরি দিয়ে খুঁজুন"/><span>{managedProducts.length} products · {activeProducts.length} active</span></div>
+        <div className="ra-admin-inventory-controls"><label className="ra-admin-inventory-search"><span>Search inventory</span><input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="পণ্যের নাম বা SKU খুঁজুন"/></label><label><span>Category</span><select value={inventoryCategoryFilter} onChange={e=>setInventoryCategoryFilter(e.target.value)}><option value="all">All categories</option>{categories.map(category=><option key={category.id} value={category.name}>{category.display_name||category.name}</option>)}</select></label><label><span>Stock health</span><select value={inventoryStockFilter} onChange={e=>setInventoryStockFilter(e.target.value)}><option value="all">All stock levels</option><option value="out">Out of stock (0)</option><option value="low">Low stock (1–5)</option><option value="healthy">Healthy stock (6+)</option></select></label><button type="button" onClick={()=>{setSearch("");setInventoryCategoryFilter("all");setInventoryStockFilter("all");}}>Clear filters</button><span className="ra-admin-inventory-count">{filteredProducts.length} of {managedProducts.length} products · {activeProducts.length} active</span></div>
         <div className="ra-admin-product-list">{filteredProducts.map(p=><article className="ra-admin-product" key={p.id}>
           <img src={p.image||''} alt={p.name} onError={e=>{e.currentTarget.style.visibility='hidden';}}/>
           <div className="ra-admin-product-main"><b>{p.name}</b><small>{p.sku||p.id} · {p.category}</small><strong>{money(p.price)} <small>· Stock {p.stock}</small></strong><span className={p.archived_at?'ra-admin-pill':'ra-admin-pill good'}>{p.archived_at?'Archived':p.active?'Active':'Inactive'}</span></div>
