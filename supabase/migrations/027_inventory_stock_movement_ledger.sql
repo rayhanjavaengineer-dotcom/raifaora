@@ -19,6 +19,7 @@ CREATE TABLE IF NOT EXISTS public.inventory_stock_movements (
   order_id uuid REFERENCES public.orders(id) ON DELETE SET NULL
     DEFERRABLE INITIALLY DEFERRED,
   actor_user_id uuid,
+  reason text,
   created_at timestamptz NOT NULL DEFAULT now(),
   CONSTRAINT inventory_stock_movements_stock_math
     CHECK (
@@ -52,11 +53,11 @@ CREATE POLICY "Admins read inventory stock movements"
 -- This is a one-time snapshot at activation, not a reconstructed historical balance.
 INSERT INTO public.inventory_stock_movements (
   product_id, product_name, product_sku, event_type,
-  quantity_delta, previous_stock, new_stock, actor_user_id
+  quantity_delta, previous_stock, new_stock, actor_user_id, reason
 )
 SELECT
   p.id, p.name, p.sku, 'opening_balance',
-  p.stock, NULL, p.stock, NULL
+  p.stock, NULL, p.stock, NULL, 'Stock snapshot when inventory ledger was enabled'
 FROM public.products AS p
 WHERE NOT EXISTS (
   SELECT 1
@@ -111,10 +112,10 @@ BEGIN
   IF TG_OP = 'INSERT' THEN
     INSERT INTO public.inventory_stock_movements (
       product_id, product_name, product_sku, event_type,
-      quantity_delta, previous_stock, new_stock, actor_user_id
+      quantity_delta, previous_stock, new_stock, actor_user_id, reason
     ) VALUES (
       NEW.id, NEW.name, NEW.sku, 'opening_balance',
-      NEW.stock, NULL, NEW.stock, actor_id
+      NEW.stock, NULL, NEW.stock, actor_id, 'Initial stock at product creation'
     )
     ON CONFLICT (product_id) WHERE event_type = 'opening_balance'
     DO NOTHING;
@@ -147,10 +148,11 @@ BEGIN
 
   INSERT INTO public.inventory_stock_movements (
     product_id, product_name, product_sku, event_type,
-    quantity_delta, previous_stock, new_stock, order_id, actor_user_id
+    quantity_delta, previous_stock, new_stock, order_id, actor_user_id, reason
   ) VALUES (
     NEW.id, NEW.name, NEW.sku, movement_type,
-    NEW.stock - OLD.stock, OLD.stock, NEW.stock, linked_order_id, actor_id
+    NEW.stock - OLD.stock, OLD.stock, NEW.stock, linked_order_id, actor_id,
+    NULLIF(pg_catalog.current_setting('raifaora.inventory_adjustment_reason', true), '')
   );
 
   RETURN NEW;
@@ -171,6 +173,61 @@ CREATE TRIGGER products_inventory_stock_update
 AFTER UPDATE OF stock ON public.products
 FOR EACH ROW
 EXECUTE FUNCTION public.record_raifaora_inventory_stock_movement();
+
+
+CREATE OR REPLACE FUNCTION public.admin_adjust_raifaora_product_stock(
+  p_product_id text,
+  p_delta integer,
+  p_reason text
+)
+RETURNS integer
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $function$
+DECLARE
+  current_stock integer;
+  next_stock integer;
+  clean_reason text;
+BEGIN
+  IF NOT public.is_raifaora_admin() THEN
+    RAISE EXCEPTION 'Admin access required';
+  END IF;
+  IF p_delta IS NULL OR p_delta = 0 OR abs(p_delta::bigint) > 100000 THEN
+    RAISE EXCEPTION 'Enter a non-zero stock adjustment within the allowed range';
+  END IF;
+  clean_reason := pg_catalog.btrim(COALESCE(p_reason, ''));
+  IF clean_reason = '' OR pg_catalog.char_length(clean_reason) > 240 THEN
+    RAISE EXCEPTION 'Adjustment reason is required (maximum 240 characters)';
+  END IF;
+
+  SELECT p.stock INTO current_stock
+  FROM public.products AS p
+  WHERE p.id = p_product_id
+  FOR UPDATE;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Product not found';
+  END IF;
+
+  next_stock := current_stock + p_delta;
+  IF next_stock < 0 THEN
+    RAISE EXCEPTION 'Stock cannot be reduced below zero';
+  END IF;
+
+  PERFORM pg_catalog.set_config('raifaora.inventory_event_type', 'admin_adjustment', true);
+  PERFORM pg_catalog.set_config('raifaora.inventory_adjustment_reason', clean_reason, true);
+  UPDATE public.products
+  SET stock = next_stock, updated_at = pg_catalog.now()
+  WHERE id = p_product_id;
+
+  RETURN next_stock;
+END;
+$function$;
+
+REVOKE ALL ON FUNCTION public.admin_adjust_raifaora_product_stock(text, integer, text)
+  FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.admin_adjust_raifaora_product_stock(text, integer, text)
+  TO authenticated;
 
 COMMENT ON TABLE public.inventory_stock_movements IS
   'Append-only admin-visible inventory ledger. Opening balance is the activation-time snapshot.';
