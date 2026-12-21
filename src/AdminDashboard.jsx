@@ -306,17 +306,20 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
     }catch(e){setError('Restore করা যায়নি: '+e.message);}
   };
 
-  const pending=orders.filter(o=>o.status==='pending').length;
-  const revenue=orders.filter(o=>['confirmed','processing','shipped','delivered'].includes(o.status)).reduce((sum,o)=>sum+Number(o.total||0),0);
+  const businessOrders=orders.filter(o=>!o.is_demo);
+  const pending=businessOrders.filter(o=>!o.archived_at&&o.status==='pending').length;
+  const paidRevenue=businessOrders.filter(o=>!o.archived_at&&o.payment_status==='paid'&&['confirmed','processing','shipped','delivered'].includes(o.status)).reduce((sum,o)=>sum+Number(o.total||0),0);
   const activeProducts=products.filter(p=>p.active&&!p.archived_at&&!p.is_demo);
   const managedProducts=products.filter(p=>!p.is_demo);
   const filteredProducts=managedProducts.filter(p=>[p.name,p.sku,p.category].some(v=>String(v||'').toLowerCase().includes(search.toLowerCase())));
-  const archivedOrders=orders.filter(o=>!!o.archived_at);
-  const completedOrders=orders.filter(o=>!o.archived_at&&o.status==='delivered'&&o.payment_status==='paid');
-  const activeOrders=orders.filter(o=>!o.archived_at&&!(o.status==='delivered'&&o.payment_status==='paid'));
+  const archivedOrders=businessOrders.filter(o=>!!o.archived_at);
+  const completedOrders=businessOrders.filter(o=>!o.archived_at&&o.status==='delivered'&&o.payment_status==='paid');
+  const activeOrders=businessOrders.filter(o=>!o.archived_at&&!(o.status==='delivered'&&o.payment_status==='paid'));
   const orderQueue=orderQueueView==='archived'?archivedOrders:orderQueueView==='completed'?completedOrders:activeOrders;
   const visibleOrders=activeOrders.slice(0,6);
-  const salesDays=Array.from({length:7},(_,i)=>{const day=new Date();day.setHours(0,0,0,0);day.setDate(day.getDate()-(6-i));const next=new Date(day);next.setDate(next.getDate()+1);const value=orders.filter(o=>!o.is_demo&&new Date(o.created_at)>=day&&new Date(o.created_at)<next&&['confirmed','processing','shipped','delivered'].includes(o.status)).reduce((sum,o)=>sum+Number(o.total||0),0);return {label:day.toLocaleDateString('en-BD',{day:'numeric',month:'short'}),value};});
+  const outOfStockProducts=activeProducts.filter(p=>Number(p.stock??0)<=0);
+  const lowStockProducts=activeProducts.filter(p=>Number(p.stock??0)>0&&Number(p.stock??0)<=5).sort((a,b)=>Number(a.stock)-Number(b.stock));
+  const salesDays=Array.from({length:7},(_,i)=>{const day=new Date();day.setHours(0,0,0,0);day.setDate(day.getDate()-(6-i));const next=new Date(day);next.setDate(next.getDate()+1);const value=businessOrders.filter(o=>!o.archived_at&&new Date(o.created_at)>=day&&new Date(o.created_at)<next&&['confirmed','processing','shipped','delivered'].includes(o.status)).reduce((sum,o)=>sum+Number(o.total||0),0);return {label:day.toLocaleDateString('en-BD',{day:'numeric',month:'short'}),value};});
   const salesMax=Math.max(1,...salesDays.map(d=>d.value));
   const salesChartPoints=salesDays.map((d,i)=>({x:12+i*112.5,y:188-(d.value/salesMax)*158,label:d.label,value:d.value}));
   const salesChartPath=salesChartPoints.map((p,i)=>(i?'L':'M')+' '+p.x+' '+p.y).join(' ');
@@ -354,7 +357,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
           <article className="stat-products"><span>ACTIVE PRODUCTS</span><strong>{activeProducts.length}</strong><small>Verified storefront rows</small><i>◇</i></article>
           <article className="stat-orders"><span>ACTIVE ORDERS</span><strong>{activeOrders.length}</strong><small>{completedOrders.length} completed · {archivedOrders.length} archived</small><i>🛒</i></article>
           <article className="stat-pending"><span>PENDING ORDERS</span><strong>{pending}</strong><small>Awaiting confirmation</small><i>⌛</i></article>
-          <article className="stat-value"><span>ORDER VALUE</span><strong>{money(revenue)}</strong><small>Confirmed to delivered</small><i>▤</i></article>
+          <article className="stat-value"><span>PAID REVENUE</span><strong>{money(paidRevenue)}</strong><small>Paid, non-archived orders</small><i>▤</i></article>
         </div>
         <div className="ra-admin-premium-grid">
           <section className="ra-admin-glass-panel ra-admin-sales-panel">
@@ -385,8 +388,26 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
             <button className="quick-slides" onClick={()=>{setTab('store');setStoreSection('slides');}}><i>▧</i><b>Update Slides</b><small>Homepage content</small></button>
             <button className="quick-settings" onClick={()=>{setTab('store');setStoreSection('settings');}}><i>⚙</i><b>Store Settings</b><small>Store configuration</small></button>
           </div></section>
-          <section className="ra-admin-glass-panel ra-admin-performance-panel"><div className="ra-admin-panel-heading"><div><span>STORE HEALTH</span><h3>Store Performance</h3></div><span className="ra-admin-performance-mark">↗</span></div><div className="ra-admin-performance-total">{money(revenue)}</div><p>Confirmed order value</p><div className="ra-admin-performance-metrics"><span><b>{activeProducts.length}</b>Active products</span><span><b>{completedOrders.length}</b>Delivered & paid</span><span><b>{pending}</b>Awaiting confirmation</span></div></section>
+          <section className="ra-admin-glass-panel ra-admin-performance-panel"><div className="ra-admin-panel-heading"><div><span>STORE HEALTH</span><h3>Store Performance</h3></div><span className="ra-admin-performance-mark">↗</span></div><div className="ra-admin-performance-total">{money(paidRevenue)}</div><p>Collected payments · paid orders only</p><div className="ra-admin-performance-metrics"><span><b>{activeProducts.length}</b>Active products</span><span><b>{completedOrders.length}</b>Delivered & paid</span><span><b>{pending}</b>Awaiting confirmation</span></div></section>
         </div>
+        <section className="ra-admin-glass-panel ra-admin-inventory-watch">
+          <div className="ra-admin-panel-heading">
+            <div><span>INVENTORY HEALTH</span><h3>Stock watch</h3><small>Active products · low stock threshold: 5 units</small></div>
+            <button type="button" onClick={()=>setTab('products')}>Manage inventory →</button>
+          </div>
+          <div className="ra-admin-inventory-summary">
+            <div><b>{outOfStockProducts.length}</b><span>Out of stock</span></div>
+            <div><b>{lowStockProducts.length}</b><span>Low stock (1–5)</span></div>
+          </div>
+          {[...outOfStockProducts,...lowStockProducts].slice(0,6).length?
+            <div className="ra-admin-inventory-list">
+              {[...outOfStockProducts,...lowStockProducts].slice(0,6).map(product=><div className="ra-admin-inventory-row" key={product.id}>
+                <span><b>{product.name}</b><small>{product.sku||product.id}</small></span>
+                <strong className={Number(product.stock??0)<=0?'is-out':'is-low'}>{Number(product.stock??0)<=0?'Out of stock':String(Number(product.stock))+' left'}</strong>
+              </div>)}
+            </div>
+            :<div className="ra-admin-inventory-clear">No active products are currently at or below the low-stock threshold.</div>}
+        </section>
       </div>}
       {tab==='orders'&&<div className="ra-admin-overview"><div className="ra-admin-section-title"><div><span>ORDER QUEUE</span><h3>{orderQueueView==='archived'?'Archived orders':orderQueueView==='completed'?'Completed orders':'Active orders'}</h3></div><small>{orderQueue.length} records</small></div><div className="ra-admin-order-archive-tools"><button className={orderQueueView==='active'?'active':''} onClick={()=>setOrderQueueView('active')}>Active ({activeOrders.length})</button><button className={orderQueueView==='completed'?'active':''} onClick={()=>setOrderQueueView('completed')}>Completed ({completedOrders.length})</button><button className={orderQueueView==='archived'?'active':''} onClick={()=>setOrderQueueView('archived')}>Archived ({archivedOrders.length})</button></div>{orderQueue.length?orderQueue.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} completed={orderQueueView==='completed'} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})} onShipping={(shipping_provider,tracking_number)=>updateOrder(order,{shipping_provider,tracking_number})} onArchive={()=>archiveOrder(order,false)} onRestore={()=>archiveOrder(order,true)}/>):<div className="ra-admin-empty">{orderQueueView==='archived'?'কোনো Archived Order নেই।':orderQueueView==='completed'?'এখনো কোনো Completed Order নেই।':'কোনো Active Order পাওয়া যায়নি।'}</div>}</div>}
       {tab==='tracking'&&<AdminTrackingModule supabaseUrl={supabaseUrl} supabaseKey={supabaseKey} session={session} orders={orders} onGoOrders={()=>setTab('orders')} onRefresh={load}/>}
