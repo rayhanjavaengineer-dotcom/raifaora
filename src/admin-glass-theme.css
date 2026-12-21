@@ -763,7 +763,8 @@
 .ra-admin-dashboard[data-admin-theme] .ra-admin-inventory-movement>span,.ra-admin-dashboard[data-admin-theme] .ra-admin-inventory-movement>p,.ra-admin-dashboard[data-admin-theme] .ra-admin-inventory-movement>small{grid-column:1/-1;margin:0;color:var(--ag-muted);font-size:11px;overflow-wrap:anywhere}
 .ra-admin-dashboard[data-admin-theme] .ra-admin-inventory-adjust-modal{width:min(520px,calc(100vw - 28px))}
 .ra-admin-dashboard[data-admin-theme] .ra-admin-inventory-adjust-modal>small{display:block;margin-top:8px;color:var(--ag-muted);line-height:1.55}
-.ra-admin-dashboard[data-admin-theme] .ra-admin-inventory-adjust-backdrop{z-index:10001}
+.ra-admin-inventory-adjust-backdrop{z-index:10060!important;background:rgba(3,8,20,.78)!important;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.ra-admin-inventory-adjust-backdrop .ra-admin-inventory-adjust-modal{position:relative;z-index:10061;max-height:min(86dvh,760px);overflow:auto;overscroll-behavior:contain}
 @media(max-width:600px){
  .ra-admin-dashboard[data-admin-theme] .ra-admin-inventory-ledger-modal{padding:17px}
  .ra-admin-dashboard[data-admin-theme] .ra-admin-inventory-ledger-actions{align-items:stretch;flex-direction:column}
