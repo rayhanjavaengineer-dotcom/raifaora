@@ -634,3 +634,34 @@
  .ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-stats{grid-template-columns:1fr}
  .ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-chart-labels{font-size:8px}
 }
+
+
+/* Admin inventory watch — scoped to the Admin Dashboard */
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-watch{margin-top:14px}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-watch .ra-admin-panel-heading>button{
+  padding:8px 11px;border-radius:10px;color:#eef6ff;background:rgba(40,104,190,.24);
+  border:1px solid rgba(117,177,255,.28);font-size:10px;font-weight:750
+}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-summary>div{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;
+  border:1px solid rgba(139,169,235,.2);border-radius:12px;background:rgba(7,19,49,.58)
+}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-summary b{font-size:20px;color:#fff}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-summary span{font-size:10px;color:#aebfe5}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-list{display:grid;gap:7px}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-row{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;
+  border:1px solid rgba(139,169,235,.16);border-radius:11px;background:rgba(7,19,49,.42)
+}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-row>span{display:grid;gap:3px;min-width:0}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-row b{font-size:11px;color:#f2f6ff;overflow-wrap:anywhere}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-row small{font-size:9px;color:#9eb2df}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-row strong{flex:none;font-size:10px}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-row strong.is-out{color:#ff9ba9}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-row strong.is-low{color:#ffd17a}
+.ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-clear{padding:14px;border:1px solid rgba(65,208,166,.2);border-radius:11px;background:rgba(0,159,121,.09);color:#9ce8cd;font-size:11px}
+@media(max-width:520px){
+  .ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-summary{grid-template-columns:1fr}
+  .ra-admin-dashboard[data-admin-theme="dark"] .ra-admin-inventory-watch .ra-admin-panel-heading{flex-wrap:wrap}
+}
