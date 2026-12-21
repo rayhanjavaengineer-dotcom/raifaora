@@ -37,6 +37,11 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const [notice,setNotice]=useState('');
   const [busyOrder,setBusyOrder]=useState('');
   const [orderQueueView,setOrderQueueView]=useState('active');
+  const [orderSearch,setOrderSearch]=useState('');
+  const [orderStatusFilter,setOrderStatusFilter]=useState('all');
+  const [orderPaymentFilter,setOrderPaymentFilter]=useState('all');
+  const [orderPage,setOrderPage]=useState(1);
+  const ordersPerPage=10;
   const [saving,setSaving]=useState(false);
   const [editorOpen,setEditorOpen]=useState(false);
   const [editingId,setEditingId]=useState('');
@@ -316,6 +321,18 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const completedOrders=businessOrders.filter(o=>!o.archived_at&&o.status==='delivered'&&o.payment_status==='paid');
   const activeOrders=businessOrders.filter(o=>!o.archived_at&&!(o.status==='delivered'&&o.payment_status==='paid'));
   const orderQueue=orderQueueView==='archived'?archivedOrders:orderQueueView==='completed'?completedOrders:activeOrders;
+  const normalizedOrderSearch=orderSearch.trim().toLowerCase();
+  const filteredOrderQueue=orderQueue.filter(order=>{
+    const searchable=[order.order_code,order.id,order.customer_name,order.phone,order.district,order.area,order.address,order.tracking_number,order.shipping_provider].map(value=>String(value||'').toLowerCase());
+    return (!normalizedOrderSearch||searchable.some(value=>value.includes(normalizedOrderSearch)))&&
+      (orderStatusFilter==='all'||order.status===orderStatusFilter)&&
+      (orderPaymentFilter==='all'||(order.payment_status||'pending')===orderPaymentFilter);
+  });
+  const orderPageCount=Math.max(1,Math.ceil(filteredOrderQueue.length/ordersPerPage));
+  const safeOrderPage=Math.min(orderPage,orderPageCount);
+  const paginatedOrders=filteredOrderQueue.slice((safeOrderPage-1)*ordersPerPage,safeOrderPage*ordersPerPage);
+  const orderRangeStart=filteredOrderQueue.length?(safeOrderPage-1)*ordersPerPage+1:0;
+  const orderRangeEnd=Math.min(safeOrderPage*ordersPerPage,filteredOrderQueue.length);
   const visibleOrders=activeOrders.slice(0,6);
   const outOfStockProducts=activeProducts.filter(p=>Number(p.stock??0)<=0);
   const lowStockProducts=activeProducts.filter(p=>Number(p.stock??0)>0&&Number(p.stock??0)<=5).sort((a,b)=>Number(a.stock)-Number(b.stock));
@@ -409,7 +426,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
             :<div className="ra-admin-inventory-clear">No active products are currently at or below the low-stock threshold.</div>}
         </section>
       </div>}
-      {tab==='orders'&&<div className="ra-admin-overview"><div className="ra-admin-section-title"><div><span>ORDER QUEUE</span><h3>{orderQueueView==='archived'?'Archived orders':orderQueueView==='completed'?'Completed orders':'Active orders'}</h3></div><small>{orderQueue.length} records</small></div><div className="ra-admin-order-archive-tools"><button className={orderQueueView==='active'?'active':''} onClick={()=>setOrderQueueView('active')}>Active ({activeOrders.length})</button><button className={orderQueueView==='completed'?'active':''} onClick={()=>setOrderQueueView('completed')}>Completed ({completedOrders.length})</button><button className={orderQueueView==='archived'?'active':''} onClick={()=>setOrderQueueView('archived')}>Archived ({archivedOrders.length})</button></div>{orderQueue.length?orderQueue.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} completed={orderQueueView==='completed'} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})} onShipping={(shipping_provider,tracking_number)=>updateOrder(order,{shipping_provider,tracking_number})} onArchive={()=>archiveOrder(order,false)} onRestore={()=>archiveOrder(order,true)}/>):<div className="ra-admin-empty">{orderQueueView==='archived'?'কোনো Archived Order নেই।':orderQueueView==='completed'?'এখনো কোনো Completed Order নেই।':'কোনো Active Order পাওয়া যায়নি।'}</div>}</div>}
+      {tab==='orders'&&<div className="ra-admin-overview"><div className="ra-admin-section-title"><div><span>ORDER QUEUE</span><h3>{orderQueueView==='archived'?'Archived orders':orderQueueView==='completed'?'Completed orders':'Active orders'}</h3></div><small>{filteredOrderQueue.length} matching records</small></div><div className="ra-admin-order-archive-tools"><button className={orderQueueView==='active'?'active':''} onClick={()=>{setOrderQueueView('active');setOrderPage(1);}}>Active ({activeOrders.length})</button><button className={orderQueueView==='completed'?'active':''} onClick={()=>{setOrderQueueView('completed');setOrderPage(1);}}>Completed ({completedOrders.length})</button><button className={orderQueueView==='archived'?'active':''} onClick={()=>{setOrderQueueView('archived');setOrderPage(1);}}>Archived ({archivedOrders.length})</button></div><div className="ra-admin-order-filters"><label className="ra-admin-order-search"><span>Search orders</span><input type="search" value={orderSearch} onChange={event=>{setOrderSearch(event.target.value);setOrderPage(1);}} placeholder="Order ID, customer, phone, area or tracking no."/></label><label><span>Order status</span><select value={orderStatusFilter} onChange={event=>{setOrderStatusFilter(event.target.value);setOrderPage(1);}}><option value="all">All statuses</option>{statuses.map(status=><option key={status} value={status}>{status.toUpperCase()}</option>)}</select></label><label><span>Payment</span><select value={orderPaymentFilter} onChange={event=>{setOrderPaymentFilter(event.target.value);setOrderPage(1);}}><option value="all">All payments</option>{['pending','paid','failed','partially_refunded','refunded'].map(status=><option key={status} value={status}>{status.replaceAll('_',' ').toUpperCase()}</option>)}</select></label><button type="button" onClick={()=>{setOrderSearch('');setOrderStatusFilter('all');setOrderPaymentFilter('all');setOrderPage(1);}}>Clear filters</button></div>{filteredOrderQueue.length? <><div className="ra-admin-order-result-meta">Showing {orderRangeStart}–{orderRangeEnd} of {filteredOrderQueue.length} matching loaded orders</div>{paginatedOrders.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} completed={orderQueueView==='completed'} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})} onShipping={(shipping_provider,tracking_number)=>updateOrder(order,{shipping_provider,tracking_number})} onArchive={()=>archiveOrder(order,false)} onRestore={()=>archiveOrder(order,true)}/>)}<div className="ra-admin-order-pagination"><span>Page {safeOrderPage} of {orderPageCount}</span><div><button type="button" disabled={safeOrderPage<=1} onClick={()=>setOrderPage(page=>Math.max(1,page-1))}>← Previous</button><button type="button" disabled={safeOrderPage>=orderPageCount} onClick={()=>setOrderPage(page=>Math.min(orderPageCount,page+1))}>Next →</button></div></div></>:<div className="ra-admin-empty">{orderQueue.length?'কোনো অর্ডার এই Search/Filter-এর সঙ্গে মেলেনি।':orderQueueView==='archived'?'কোনো Archived Order নেই।':orderQueueView==='completed'?'এখনো কোনো Completed Order নেই।':'কোনো Active Order পাওয়া যায়নি।'}</div>}</div>}
       {tab==='tracking'&&<AdminTrackingModule supabaseUrl={supabaseUrl} supabaseKey={supabaseKey} session={session} orders={orders} onGoOrders={()=>setTab('orders')} onRefresh={load}/>}
       {tab==='reviews'&&<div className="ra-admin-overview">
         <div className="ra-admin-section-title"><div><span>CUSTOMER TRUST</span><h3>Review moderation</h3></div><small>{reviews.length} reviews · {reviews.filter(r=>r.moderation_status==='pending').length} pending</small></div>
