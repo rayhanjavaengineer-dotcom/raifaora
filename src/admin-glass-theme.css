@@ -770,3 +770,27 @@
  .ra-admin-dashboard[data-admin-theme] .ra-admin-inventory-ledger-actions{align-items:stretch;flex-direction:column}
  .ra-admin-dashboard[data-admin-theme] .ra-admin-inventory-ledger-actions button{width:100%}
 }
+
+
+/* Inventory adjustment portal must sit above the ledger backdrop itself.
+   A child z-index cannot escape its parent's stacking layer. */
+.ra-admin-inventory-adjust-backdrop{
+  position:fixed!important;
+  inset:0!important;
+  z-index:10080!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:14px!important;
+  background:rgba(5,12,9,.78)!important;
+  isolation:isolate;
+  pointer-events:auto!important;
+}
+.ra-admin-inventory-adjust-backdrop .ra-admin-inventory-adjust-modal{
+  position:relative!important;
+  z-index:1!important;
+  width:min(620px,100%);
+  max-height:min(86dvh,760px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  pointer-events:auto;
+}
