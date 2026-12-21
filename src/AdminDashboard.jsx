@@ -53,6 +53,13 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const [search,setSearch]=useState('');
   const [inventoryCategoryFilter,setInventoryCategoryFilter]=useState('all');
   const [inventoryStockFilter,setInventoryStockFilter]=useState('all');
+  const [inventoryLedgerProduct,setInventoryLedgerProduct]=useState(null);
+  const [inventoryMovements,setInventoryMovements]=useState([]);
+  const [inventoryLedgerLoading,setInventoryLedgerLoading]=useState(false);
+  const [inventoryAdjustmentOpen,setInventoryAdjustmentOpen]=useState(false);
+  const [inventoryAdjustmentDelta,setInventoryAdjustmentDelta]=useState('');
+  const [inventoryAdjustmentReason,setInventoryAdjustmentReason]=useState('');
+  const [inventoryAdjustmentBusy,setInventoryAdjustmentBusy]=useState(false);
   const headers = useMemo(()=>({ apikey:supabaseKey, Authorization:'Bearer '+session.access_token, 'Content-Type':'application/json' }),[supabaseKey,session.access_token]);
 
   const load = useCallback(async()=>{
@@ -313,6 +320,40 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
     }catch(e){setError('Restore করা যায়নি: '+e.message);}
   };
 
+
+  const openInventoryLedger=async product=>{
+    setInventoryLedgerProduct(product);setInventoryMovements([]);setInventoryLedgerLoading(true);setError('');setNotice('');
+    try{
+      const response=await fetch(supabaseUrl+'/rest/v1/inventory_stock_movements?select=id,event_type,quantity_delta,previous_stock,new_stock,order_id,reason,created_at,actor_user_id&product_id=eq.'+encodeURIComponent(product.id)+'&order=created_at.desc,id.desc&limit=100',{headers});
+      if(!response.ok)throw new Error((await response.text()).slice(0,260)||'Inventory ledger is not available yet.');
+      const rows=await response.json();setInventoryMovements(Array.isArray(rows)?rows:[]);
+    }catch(e){setError('Stock history লোড হয়নি: '+e.message);}
+    finally{setInventoryLedgerLoading(false);}
+  };
+  const submitInventoryAdjustment=async event=>{
+    event.preventDefault();
+    const delta=Number(inventoryAdjustmentDelta);
+    if(!Number.isSafeInteger(delta)||delta===0){setError('Stock পরিবর্তনের জন্য শূন্য ছাড়া পূর্ণসংখ্যা দিন।');return;}
+    if(!inventoryAdjustmentReason.trim()){setError('Stock adjustment-এর কারণ লিখুন।');return;}
+    if(!inventoryLedgerProduct)return;
+    setInventoryAdjustmentBusy(true);setError('');setNotice('');
+    try{
+      const response=await fetch(supabaseUrl+'/rest/v1/rpc/admin_adjust_raifaora_product_stock',{
+        method:'POST',headers,body:JSON.stringify({p_product_id:inventoryLedgerProduct.id,p_delta:delta,p_reason:inventoryAdjustmentReason.trim()})
+      });
+      if(!response.ok)throw new Error((await response.text()).slice(0,260)||'Stock adjustment failed');
+      const nextStock=Number(await response.json());
+      if(!Number.isSafeInteger(nextStock)||nextStock<0)throw new Error('Server returned an invalid stock quantity.');
+      const updatedProduct={...inventoryLedgerProduct,stock:nextStock};
+      setProducts(current=>current.map(item=>item.id===updatedProduct.id?updatedProduct:item));
+      setInventoryLedgerProduct(updatedProduct);
+      setInventoryAdjustmentOpen(false);setInventoryAdjustmentDelta('');setInventoryAdjustmentReason('');
+      setNotice('Stock adjustment সংরক্ষণ হয়েছে এবং Ledger-এ রেকর্ড হয়েছে।');
+      await openInventoryLedger(updatedProduct);
+    }catch(e){setError('Stock adjustment হয়নি: '+e.message);}
+    finally{setInventoryAdjustmentBusy(false);}
+  };
+
   const businessOrders=orders.filter(o=>!o.is_demo);
   const pending=businessOrders.filter(o=>!o.archived_at&&o.status==='pending').length;
   const paidRevenue=businessOrders.filter(o=>!o.archived_at&&o.payment_status==='paid'&&['confirmed','processing','shipped','delivered'].includes(o.status)).reduce((sum,o)=>sum+Number(o.total||0),0);
@@ -458,7 +499,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
         <div className="ra-admin-product-list">{filteredProducts.map(p=><article className="ra-admin-product" key={p.id}>
           <img src={p.image||''} alt={p.name} onError={e=>{e.currentTarget.style.visibility='hidden';}}/>
           <div className="ra-admin-product-main"><b>{p.name}</b><small>{p.sku||p.id} · {p.category}</small><strong>{money(p.price)} <small>· Stock {p.stock}</small></strong><span className={p.archived_at?'ra-admin-pill':'ra-admin-pill good'}>{p.archived_at?'Archived':p.active?'Active':'Inactive'}</span></div>
-          <div className="ra-admin-product-actions"><button onClick={()=>openEdit(p)}>Edit</button>{p.archived_at?<button onClick={()=>restoreProduct(p)}>Restore</button>:<><button onClick={()=>setProductActive(p,!p.active)}>{p.active?'Hide':'Publish'}</button><button className="danger" onClick={()=>archiveProduct(p)}>Archive</button></>}</div>
+          <div className="ra-admin-product-actions"><button type="button" onClick={()=>openInventoryLedger(p)}>Stock history</button><button onClick={()=>openEdit(p)}>Edit</button>{p.archived_at?<button onClick={()=>restoreProduct(p)}>Restore</button>:<><button onClick={()=>setProductActive(p,!p.active)}>{p.active?'Hide':'Publish'}</button><button className="danger" onClick={()=>archiveProduct(p)}>Archive</button></>}</div>
         </article>)}
         {!filteredProducts.length&&<div className="ra-admin-empty">কোনো পণ্য পাওয়া যায়নি। Add new product দিয়ে শুরু করো।</div>}</div>
       </div>}
@@ -479,6 +520,31 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       </div>}
       {tab==='store'&&<AdminManagementModules supabaseUrl={supabaseUrl} supabaseKey={supabaseKey} session={session} categories={categories} activeSection={storeSection} onSectionChange={setStoreSection}/>}
     </>}
+
+    {inventoryLedgerProduct&&<div className="ra-admin-editor-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setInventoryLedgerProduct(null);}}>
+      <section className="ra-admin-editor ra-admin-inventory-ledger-modal" role="dialog" aria-modal="true" aria-label="Inventory stock history">
+        <div className="ra-admin-editor-head"><div><span className="ra-admin-kicker">INVENTORY LEDGER</span><h3>{inventoryLedgerProduct.name}</h3><small>{inventoryLedgerProduct.sku||inventoryLedgerProduct.id} · Current stock: {inventoryLedgerProduct.stock}</small></div><button type="button" onClick={()=>{setInventoryLedgerProduct(null);setInventoryAdjustmentOpen(false);}}>✕</button></div>
+        <div className="ra-admin-inventory-ledger-actions"><span>Latest 100 stock movements</span><button className="ra-admin-primary" type="button" onClick={()=>{setInventoryAdjustmentDelta('');setInventoryAdjustmentReason('');setInventoryAdjustmentOpen(true);}}>＋ Adjust stock</button></div>
+        {inventoryLedgerLoading?<div className="ra-admin-empty">Loading stock history…</div>:inventoryMovements.length?<div className="ra-admin-inventory-ledger-list">
+          {inventoryMovements.map(movement=><article className="ra-admin-inventory-movement" key={movement.id}>
+            <div><b>{movement.event_type.replaceAll('_',' ').toUpperCase()}</b><small>{date(movement.created_at)}</small></div>
+            <strong className={Number(movement.quantity_delta)>=0?'is-increase':'is-decrease'}>{Number(movement.quantity_delta)>0?'+':''}{movement.quantity_delta}</strong>
+            <span>{movement.previous_stock===null?'Baseline':movement.previous_stock+' → '+movement.new_stock} units</span>
+            {movement.reason&&<p>{movement.reason}</p>}
+            {movement.order_id&&<small>Order: {movement.order_id}</small>}
+          </article>)}
+        </div>:<div className="ra-admin-empty">এই পণ্যের জন্য এখনো কোনো Stock Movement পাওয়া যায়নি। Migration 027 চালু হওয়ার পর নতুন movement রেকর্ড হবে।</div>}
+      </section>
+    </div>}
+    {inventoryAdjustmentOpen&&inventoryLedgerProduct&&<div className="ra-admin-editor-backdrop ra-admin-inventory-adjust-backdrop">
+      <form className="ra-admin-editor ra-admin-inventory-adjust-modal" onSubmit={submitInventoryAdjustment}>
+        <div className="ra-admin-editor-head"><div><span className="ra-admin-kicker">MANUAL STOCK ADJUSTMENT</span><h3>Adjust stock</h3><small>{inventoryLedgerProduct.name} · Current: {inventoryLedgerProduct.stock}</small></div><button type="button" onClick={()=>setInventoryAdjustmentOpen(false)}>✕</button></div>
+        <label>Stock change (+ to add, − to reduce) *<input required type="number" step="1" value={inventoryAdjustmentDelta} onChange={event=>setInventoryAdjustmentDelta(event.target.value)} placeholder="e.g. 10 or -2"/></label>
+        <label>Reason for adjustment *<textarea required rows="3" maxLength="240" value={inventoryAdjustmentReason} onChange={event=>setInventoryAdjustmentReason(event.target.value)} placeholder="e.g. Physical stock count correction"/></label>
+        <small>Stock কখনো শূন্যের নিচে নামবে না। প্রতিটি adjustment-এর সময়, আগের ও পরের quantity এবং কারণ Ledger-এ সংরক্ষিত হবে।</small>
+        <div className="ra-admin-editor-actions"><button type="button" onClick={()=>setInventoryAdjustmentOpen(false)}>Cancel</button><button className="ra-admin-primary" type="submit" disabled={inventoryAdjustmentBusy}>{inventoryAdjustmentBusy?'Saving…':'Save adjustment'}</button></div>
+      </form>
+    </div>}
     {categoryEditorOpen&&<div className="ra-admin-editor-backdrop"><form className="ra-admin-editor" onSubmit={saveCategory}>
       <div className="ra-admin-editor-head"><div><span className="ra-admin-kicker">RAIFAORA DEPARTMENTS</span><h3>{editingCategoryId?'Edit category':'Create category'}</h3></div><button type="button" onClick={()=>setCategoryEditorOpen(false)}>✕</button></div>
       <div className="ra-admin-form-grid"><label>Category key *<input required value={categoryForm.name} disabled={!!editingCategoryId} onChange={event=>setCategoryForm(value=>({...value,name:event.target.value}))} placeholder="e.g. Home & Living"/><small>{editingCategoryId?'Existing products link to this key; it stays fixed.':'Use a short English name. This becomes the product category key.'}</small></label><label>Display name *<input required value={categoryForm.display_name} onChange={event=>setCategoryForm(value=>({...value,display_name:event.target.value}))} placeholder="e.g. Home & Living"/></label></div>
