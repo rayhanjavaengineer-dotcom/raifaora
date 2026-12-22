@@ -3,6 +3,7 @@ import './admin-dashboard.css';
 import './admin-glass-theme.css';
 import AdminManagementModules from './AdminManagementModules.jsx';
 import AdminTrackingModule from './AdminTrackingModule.jsx';
+import AdminSalesReports from './AdminSalesReports.jsx';
 
 const money = value => '৳' + Number(value || 0).toLocaleString('en-BD');
 const date = value => value ? new Date(value).toLocaleString('en-BD', { dateStyle:'medium', timeStyle:'short' }) : '—';
@@ -10,6 +11,18 @@ const statuses = ['pending','confirmed','processing','shipped','delivered','canc
 const allowedOrderTransitions = { pending:['confirmed','cancelled'], confirmed:['processing','cancelled'], processing:['shipped','cancelled'], shipped:['delivered','returned'], delivered:['returned'], cancelled:[], returned:['refunded'], refunded:[] };
 const blankProduct = () => ({ id:'', sku:'', name:'', category:'Kitchen', subcategory_id:'', price:'', old_price:'', stock:'', description:'', image:'', attributes_json:'{}', active:true, featured:false, sort_order:0 });
 const safeFileName = name => name.normalize('NFKD').replace(/[^a-zA-Z0-9.-]+/g,'-').replace(/^-+|-+$/g,'').slice(-90) || 'product-image';
+const fetchAllOrderRows = async (url, headers) => {
+  const rows=[]; const pageSize=1000; let offset=0;
+  while(true){
+    const response=await fetch(url+'&limit='+pageSize,{headers:{...headers,Range:offset+'-'+(offset+pageSize-1),'Range-Unit':'items'}});
+    if(!response.ok) throw new Error('অর্ডার লোড করা যায়নি: '+(await response.text()).slice(0,220));
+    const page=await response.json(); rows.push(...page);
+    if(page.length<pageSize) break;
+    offset+=pageSize;
+    if(offset>=50000) break;
+  }
+  return rows;
+};
 
 export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSignOut }) {
   const [tab,setTab]=useState('overview');
@@ -67,16 +80,16 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
     setLoading(true);setError('');
     try {
       const [or,pr,rr,cr]=await Promise.all([
-        fetch(supabaseUrl+'/rest/v1/orders?select=id,order_code,customer_name,phone,district,area,address,note,items,subtotal,delivery_charge,total,status,payment_method,payment_status,tracking_number,shipping_provider,created_at,is_demo,archived_at&order=created_at.desc&limit=200',{headers}),
+        fetchAllOrderRows(supabaseUrl+'/rest/v1/orders?select=id,order_code,customer_name,phone,district,area,address,note,items,subtotal,delivery_charge,total,status,payment_method,payment_status,tracking_number,shipping_provider,created_at,is_demo,archived_at&order=created_at.desc',headers),
         fetch(supabaseUrl+'/rest/v1/products?select=id,sku,name,category,subcategory_id,price,old_price,stock,image,gallery_images,description,attributes,active,is_demo,archived_at,featured,sort_order&order=sort_order.asc,created_at.asc',{headers}),
         fetch(supabaseUrl+'/rest/v1/product_reviews?select=id,product_id,reviewer_name,rating,review_text,published,moderation_status,created_at&order=created_at.desc&limit=200',{headers}),
         fetch(supabaseUrl+'/rest/v1/categories?select=id,slug,name,display_name,name_bn,description,description_bn,image_url,image_alt,sort_order,active,created_at,updated_at&order=sort_order.asc,created_at.asc',{headers})
       ]);
-      if(!or.ok) throw new Error('অর্ডার লোড করা যায়নি: '+(await or.text()).slice(0,220));
+      
       if(!pr.ok) throw new Error('পণ্য লোড করা যায়নি: '+(await pr.text()).slice(0,220));
       if(!rr.ok) throw new Error('রিভিউ লোড করা যায়নি: '+(await rr.text()).slice(0,220));
       if(!cr.ok) throw new Error('ক্যাটাগরি লোড করা যায়নি: '+(await cr.text()).slice(0,220));
-      const [orderRows,productRows,reviewRows,categoryRows]=await Promise.all([or.json(),pr.json(),rr.json(),cr.json()]);
+      const [orderRows,productRows,reviewRows,categoryRows]=await Promise.all([or,pr.json(),rr.json(),cr.json()]);
       const subcategoryResponse=await fetch(supabaseUrl+'/rest/v1/category_subcategories?select=id,category_id,slug,name,name_bn,description,description_bn,sort_order,active,created_at,updated_at&order=sort_order.asc,created_at.asc',{headers});
       const subcategoryRows=subcategoryResponse.ok?await subcategoryResponse.json():[];
       setOrders(orderRows);setProducts(productRows);setReviews(reviewRows);setCategories(categoryRows);setSubcategories(Array.isArray(subcategoryRows)?subcategoryRows:[]);
@@ -386,7 +399,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const visibleOrders=activeOrders.slice(0,6);
   const outOfStockProducts=activeProducts.filter(p=>Number(p.stock??0)<=0);
   const lowStockProducts=activeProducts.filter(p=>Number(p.stock??0)>0&&Number(p.stock??0)<=5).sort((a,b)=>Number(a.stock)-Number(b.stock));
-  const salesDays=Array.from({length:7},(_,i)=>{const day=new Date();day.setHours(0,0,0,0);day.setDate(day.getDate()-(6-i));const next=new Date(day);next.setDate(next.getDate()+1);const value=businessOrders.filter(o=>!o.archived_at&&new Date(o.created_at)>=day&&new Date(o.created_at)<next&&['confirmed','processing','shipped','delivered'].includes(o.status)).reduce((sum,o)=>sum+Number(o.total||0),0);return {label:day.toLocaleDateString('en-BD',{day:'numeric',month:'short'}),value};});
+  const salesDays=Array.from({length:7},(_,i)=>{const day=new Date();day.setHours(0,0,0,0);day.setDate(day.getDate()-(6-i));const next=new Date(day);next.setDate(next.getDate()+1);const value=businessOrders.filter(o=>!o.archived_at&&o.payment_status==='paid'&&new Date(o.created_at)>=day&&new Date(o.created_at)<next&&['confirmed','processing','shipped','delivered'].includes(o.status)).reduce((sum,o)=>sum+Number(o.total||0),0);return {label:day.toLocaleDateString('en-BD',{day:'numeric',month:'short'}),value};});
   const salesMax=Math.max(1,...salesDays.map(d=>d.value));
   const salesChartPoints=salesDays.map((d,i)=>({x:12+i*112.5,y:188-(d.value/salesMax)*158,label:d.label,value:d.value}));
   const salesChartPath=salesChartPoints.map((p,i)=>(i?'L':'M')+' '+p.x+' '+p.y).join(' ');
@@ -402,7 +415,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       <nav id="ra-admin-navigation" className={`ra-admin-tabs ${mobileMenuOpen?'is-open':''}`} aria-label="Admin navigation">
         <div className="ra-admin-nav-brand"><span className="ra-admin-nav-mark">R</span><span><b>RAIFAORA</b><small>CONTROL CENTRE</small></span></div>
         <section className="ra-admin-nav-group"><h3>Dashboard</h3><button className={tab==='overview'?'active':''} onClick={()=>{setTab('overview');setMobileMenuOpen(false);}}>◈ <span>Overview</span></button></section>
-        <section className="ra-admin-nav-group"><h3>Sales</h3><button className={tab==='orders'?'active':''} onClick={()=>{setTab('orders');setMobileMenuOpen(false);}}>▤ <span>Orders</span></button><button className={tab==='tracking'?'active':''} onClick={()=>{setTab('tracking');setMobileMenuOpen(false);}}>↗ <span>Shipment Tracking</span></button></section>
+        <section className="ra-admin-nav-group"><h3>Sales</h3><button className={tab==='orders'?'active':''} onClick={()=>{setTab('orders');setMobileMenuOpen(false);}}>▤ <span>Orders</span></button><button className={tab==='reports'?'active':''} onClick={()=>{setTab('reports');setMobileMenuOpen(false);}}>▥ <span>Sales Reports</span></button><button className={tab==='tracking'?'active':''} onClick={()=>{setTab('tracking');setMobileMenuOpen(false);}}>↗ <span>Shipment Tracking</span></button></section>
         <section className="ra-admin-nav-group"><h3>Catalogue</h3>
           <button className={tab==='products'?'active':''} onClick={()=>{setTab('products');setMobileMenuOpen(false);}}>◇ <span>Products</span></button>
           <button className={tab==='categories'?'active':''} onClick={()=>{setTab('categories');setMobileMenuOpen(false);}}>▦ <span>Categories</span></button>
@@ -428,7 +441,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
         </div>
         <div className="ra-admin-premium-grid">
           <section className="ra-admin-glass-panel ra-admin-sales-panel">
-            <div className="ra-admin-panel-heading"><div><span>PERFORMANCE ANALYTICS</span><h3>Sales Overview</h3><small>Daily order value · last 7 days</small></div><span className="ra-admin-period-chip">7 DAYS</span></div>
+            <div className="ra-admin-panel-heading"><div><span>PERFORMANCE ANALYTICS</span><h3>Sales Overview</h3><small>Paid order value · last 7 days</small></div><span className="ra-admin-period-chip">7 DAYS</span></div>
             <div className="ra-admin-sales-chart">
               <div className="ra-admin-chart-y"><span>৳ max</span><span>৳ mid</span><span>৳ 0</span></div>
               <svg viewBox="0 0 700 210" role="img" aria-label="Daily order value for the last seven days" preserveAspectRatio="none">
@@ -477,6 +490,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
         </section>
       </div>}
       {tab==='orders'&&<div className="ra-admin-overview"><div className="ra-admin-section-title"><div><span>ORDER QUEUE</span><h3>{orderQueueView==='archived'?'Archived orders':orderQueueView==='completed'?'Completed orders':'Active orders'}</h3></div><small>{filteredOrderQueue.length} matching records</small></div><div className="ra-admin-order-archive-tools"><button className={orderQueueView==='active'?'active':''} onClick={()=>{setOrderQueueView('active');setOrderPage(1);}}>Active ({activeOrders.length})</button><button className={orderQueueView==='completed'?'active':''} onClick={()=>{setOrderQueueView('completed');setOrderPage(1);}}>Completed ({completedOrders.length})</button><button className={orderQueueView==='archived'?'active':''} onClick={()=>{setOrderQueueView('archived');setOrderPage(1);}}>Archived ({archivedOrders.length})</button></div><div className="ra-admin-order-filters"><label className="ra-admin-order-search"><span>Search orders</span><input type="search" value={orderSearch} onChange={event=>{setOrderSearch(event.target.value);setOrderPage(1);}} placeholder="Order ID, customer, phone, area or tracking no."/></label><label><span>Order status</span><select value={orderStatusFilter} onChange={event=>{setOrderStatusFilter(event.target.value);setOrderPage(1);}}><option value="all">All statuses</option>{statuses.map(status=><option key={status} value={status}>{status.toUpperCase()}</option>)}</select></label><label><span>Payment</span><select value={orderPaymentFilter} onChange={event=>{setOrderPaymentFilter(event.target.value);setOrderPage(1);}}><option value="all">All payments</option>{['pending','paid','failed','partially_refunded','refunded'].map(status=><option key={status} value={status}>{status.replaceAll('_',' ').toUpperCase()}</option>)}</select></label><button type="button" onClick={()=>{setOrderSearch('');setOrderStatusFilter('all');setOrderPaymentFilter('all');setOrderPage(1);}}>Clear filters</button></div>{filteredOrderQueue.length? <><div className="ra-admin-order-result-meta">Showing {orderRangeStart}–{orderRangeEnd} of {filteredOrderQueue.length} matching loaded orders</div>{paginatedOrders.map(order=><OrderCard key={order.id} order={order} busy={busyOrder===order.id} completed={orderQueueView==='completed'} onStatus={status=>updateOrder(order,{status})} onPayment={payment_status=>updateOrder(order,{payment_status})} onShipping={(shipping_provider,tracking_number)=>updateOrder(order,{shipping_provider,tracking_number})} onArchive={()=>archiveOrder(order,false)} onRestore={()=>archiveOrder(order,true)}/>)}<div className="ra-admin-order-pagination"><span>Page {safeOrderPage} of {orderPageCount}</span><div><button type="button" disabled={safeOrderPage<=1} onClick={()=>setOrderPage(page=>Math.max(1,page-1))}>← Previous</button><button type="button" disabled={safeOrderPage>=orderPageCount} onClick={()=>setOrderPage(page=>Math.min(orderPageCount,page+1))}>Next →</button></div></div></>:<div className="ra-admin-empty">{orderQueue.length?'কোনো অর্ডার এই Search/Filter-এর সঙ্গে মেলেনি।':orderQueueView==='archived'?'কোনো Archived Order নেই।':orderQueueView==='completed'?'এখনো কোনো Completed Order নেই।':'কোনো Active Order পাওয়া যায়নি।'}</div>}</div>}
+      {tab==='reports'&&<AdminSalesReports orders={orders} products={products}/>}
       {tab==='tracking'&&<AdminTrackingModule supabaseUrl={supabaseUrl} supabaseKey={supabaseKey} session={session} orders={orders} onGoOrders={()=>setTab('orders')} onRefresh={load}/>}
       {tab==='reviews'&&<div className="ra-admin-overview">
         <div className="ra-admin-section-title"><div><span>CUSTOMER TRUST</span><h3>Review moderation</h3></div><small>{reviews.length} reviews · {reviews.filter(r=>r.moderation_status==='pending').length} pending</small></div>
