@@ -243,7 +243,7 @@ function App() {
       const challenge=btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
       sessionStorage.setItem('raifaora-pkce-verifier',verifier);
       sessionStorage.setItem('raifaora-admin-oauth-pending','1');
-      const redirectTo=window.location.origin+adminRoutePath;
+      const redirectTo='https://raifaora-git-feature-admin-sal-852461-rayhanjavaengineer-dotcom.vercel.app'+adminRoutePath;
       const params=new URLSearchParams({provider:'google',redirect_to:redirectTo,code_challenge:challenge,code_challenge_method:'s256'});
       window.location.assign(supabaseUrl+'/auth/v1/authorize?'+params.toString());
     }catch(error){setAuthMessage(error.message||'Google sign-in শুরু করা যায়নি।');setAuthBusy(false);}
