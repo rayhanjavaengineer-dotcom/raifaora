@@ -242,7 +242,8 @@ function App() {
       const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
       const challenge=btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
       sessionStorage.setItem('raifaora-pkce-verifier',verifier);
-      const redirectTo=window.location.origin+window.location.pathname;
+      sessionStorage.setItem('raifaora-admin-oauth-pending','1');
+      const redirectTo=window.location.origin+adminRoutePath;
       const params=new URLSearchParams({provider:'google',redirect_to:redirectTo,code_challenge:challenge,code_challenge_method:'s256'});
       window.location.assign(supabaseUrl+'/auth/v1/authorize?'+params.toString());
     }catch(error){setAuthMessage(error.message||'Google sign-in শুরু করা যায়নি।');setAuthBusy(false);}
@@ -255,11 +256,17 @@ function App() {
   useEffect(()=>{
     let active=true;
     const finishAuth=async()=>{
+      const adminOAuthPending=sessionStorage.getItem('raifaora-admin-oauth-pending')==='1';
+      if(adminOAuthPending&&window.location.pathname.replace(/\\/+$/,'')!==adminRoutePath){
+        window.history.replaceState({},'',adminRoutePath+window.location.search+window.location.hash);
+        setAdminPanelOpen(true);
+      }
       const params=new URLSearchParams(window.location.search);
       const code=params.get('code');
       const oauthError=params.get('error_description')||params.get('error');
-      if(oauthError){window.history.replaceState({},'',window.location.pathname+window.location.hash);if(active){setAdminPanelOpen(true);setAdminState('error');setAuthMessage(decodeURIComponent(oauthError.replace(/\\+/g,' ')));}return;}
+      if(oauthError){sessionStorage.removeItem('raifaora-admin-oauth-pending');window.history.replaceState({},'',window.location.pathname+window.location.hash);if(active){setAdminPanelOpen(true);setAdminState('error');setAuthMessage(decodeURIComponent(oauthError.replace(/\\+/g,' ')));}return;}
       if(code){
+        sessionStorage.removeItem('raifaora-admin-oauth-pending');
         const verifier=sessionStorage.getItem('raifaora-pkce-verifier');
         sessionStorage.removeItem('raifaora-pkce-verifier');
         window.history.replaceState({},'',window.location.pathname+window.location.hash);
