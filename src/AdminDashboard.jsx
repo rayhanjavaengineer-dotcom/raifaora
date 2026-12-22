@@ -60,6 +60,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const [inventoryAdjustmentDelta,setInventoryAdjustmentDelta]=useState('');
   const [inventoryAdjustmentReason,setInventoryAdjustmentReason]=useState('');
   const [inventoryAdjustmentBusy,setInventoryAdjustmentBusy]=useState(false);
+  const [inventoryAdjustmentError,setInventoryAdjustmentError]=useState('');
   const headers = useMemo(()=>({ apikey:supabaseKey, Authorization:'Bearer '+session.access_token, 'Content-Type':'application/json' }),[supabaseKey,session.access_token]);
 
   const load = useCallback(async()=>{
@@ -333,10 +334,10 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const submitInventoryAdjustment=async event=>{
     event.preventDefault();
     const delta=Number(inventoryAdjustmentDelta);
-    if(!Number.isSafeInteger(delta)||delta===0){setError('Stock পরিবর্তনের জন্য শূন্য ছাড়া পূর্ণসংখ্যা দিন।');return;}
-    if(!inventoryAdjustmentReason.trim()){setError('Stock adjustment-এর কারণ লিখুন।');return;}
+    if(!Number.isSafeInteger(delta)||delta===0){setInventoryAdjustmentError('Stock পরিবর্তনের জন্য শূন্য ছাড়া পূর্ণসংখ্যা দিন।');return;}
+    if(!inventoryAdjustmentReason.trim()){setInventoryAdjustmentError('Stock adjustment-এর কারণ লিখুন।');return;}
     if(!inventoryLedgerProduct)return;
-    setInventoryAdjustmentBusy(true);setError('');setNotice('');
+    setInventoryAdjustmentBusy(true);setInventoryAdjustmentError('');setError('');setNotice('');
     try{
       const response=await fetch(supabaseUrl+'/rest/v1/rpc/admin_adjust_raifaora_product_stock',{
         method:'POST',headers,body:JSON.stringify({p_product_id:inventoryLedgerProduct.id,p_delta:delta,p_reason:inventoryAdjustmentReason.trim()})
@@ -350,7 +351,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       setInventoryAdjustmentOpen(false);setInventoryAdjustmentDelta('');setInventoryAdjustmentReason('');
       setNotice('Stock adjustment সংরক্ষণ হয়েছে এবং Ledger-এ রেকর্ড হয়েছে।');
       await openInventoryLedger(updatedProduct);
-    }catch(e){setError('Stock adjustment হয়নি: '+e.message);}
+    }catch(e){setInventoryAdjustmentError('Stock adjustment হয়নি: '+e.message);}
     finally{setInventoryAdjustmentBusy(false);}
   };
 
@@ -524,7 +525,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
     {inventoryLedgerProduct&&<div className="ra-admin-editor-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setInventoryLedgerProduct(null);}}>
       <section className="ra-admin-editor ra-admin-inventory-ledger-modal" role="dialog" aria-modal="true" aria-label="Inventory stock history">
         <div className="ra-admin-editor-head"><div><span className="ra-admin-kicker">INVENTORY LEDGER</span><h3>{inventoryLedgerProduct.name}</h3><small>{inventoryLedgerProduct.sku||inventoryLedgerProduct.id} · Current stock: {inventoryLedgerProduct.stock}</small></div><button type="button" onClick={()=>setInventoryLedgerProduct(null)}>✕</button></div>
-        <div className="ra-admin-inventory-ledger-actions"><span>Latest 100 stock movements</span><button className="ra-admin-primary" type="button" onClick={()=>{setInventoryAdjustmentDelta('');setInventoryAdjustmentReason('');setInventoryAdjustmentOpen(true);}}>＋ Adjust stock</button></div>
+        <div className="ra-admin-inventory-ledger-actions"><span>Latest 100 stock movements</span><button className="ra-admin-primary" type="button" onClick={()=>{setInventoryAdjustmentDelta('');setInventoryAdjustmentReason('');setInventoryAdjustmentError('');setInventoryAdjustmentOpen(true);}}>＋ Adjust stock</button></div>
         {inventoryLedgerLoading?<div className="ra-admin-empty">Loading stock history…</div>:inventoryMovements.length?<div className="ra-admin-inventory-ledger-list">
           {inventoryMovements.map(movement=><article className="ra-admin-inventory-movement" key={movement.id}>
             <div><b>{movement.event_type.replaceAll('_',' ').toUpperCase()}</b><small>{date(movement.created_at)}</small></div>
@@ -538,8 +539,9 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       {inventoryAdjustmentOpen&&<div className="ra-admin-editor-backdrop ra-admin-inventory-adjust-backdrop" role="presentation" onMouseDown={event=>event.stopPropagation()} style={{position:'absolute',inset:0,zIndex:2,display:'grid',placeItems:'center',padding:'16px',background:'rgba(3,10,7,.82)'}}>
         <form className="ra-admin-editor ra-admin-inventory-adjust-modal" role="dialog" aria-modal="true" aria-label="Manual stock adjustment" onSubmit={submitInventoryAdjustment} onMouseDown={event=>event.stopPropagation()} style={{position:'relative',zIndex:1,width:'min(620px,100%)',maxHeight:'min(86dvh,760px)',overflowY:'auto',overscrollBehavior:'contain',display:'grid',gap:13,padding:'clamp(18px,4vw,26px)',borderRadius:20,background:'#12221c',color:'#edf5ef',border:'1px solid rgba(219,239,226,.22)',boxShadow:'0 25px 80px rgba(0,0,0,.55)'}}>
           <div className="ra-admin-editor-head"><div><span className="ra-admin-kicker">MANUAL STOCK ADJUSTMENT</span><h3>Adjust stock</h3><small>{inventoryLedgerProduct.name} · Current: {inventoryLedgerProduct.stock}</small></div><button type="button" onClick={()=>setInventoryAdjustmentOpen(false)}>✕</button></div>
-          <label>Stock change (+ to add, − to reduce) *<input required type="number" step="1" value={inventoryAdjustmentDelta} onChange={event=>setInventoryAdjustmentDelta(event.target.value)} placeholder="e.g. 10 or -2"/></label>
-          <label>Reason for adjustment *<textarea required rows="3" maxLength="240" value={inventoryAdjustmentReason} onChange={event=>setInventoryAdjustmentReason(event.target.value)} placeholder="e.g. Physical stock count correction"/></label>
+          {inventoryAdjustmentError&&<div className="ra-admin-error" role="alert" aria-live="assertive" style={{display:'block',margin:'0',position:'relative',zIndex:2}}>{inventoryAdjustmentError}</div>}
+          <label>Stock change (+ to add, − to reduce) *<input required type="number" step="1" value={inventoryAdjustmentDelta} onChange={event=>{setInventoryAdjustmentDelta(event.target.value);setInventoryAdjustmentError('');}} placeholder="e.g. 10 or -2"/></label>
+          <label>Reason for adjustment *<textarea required rows="3" maxLength="240" value={inventoryAdjustmentReason} onChange={event=>{setInventoryAdjustmentReason(event.target.value);setInventoryAdjustmentError('');}} placeholder="e.g. Physical stock count correction"/></label>
           <small>Stock কখনো শূন্যের নিচে নামবে না। প্রতিটি adjustment-এর সময়, আগের ও পরের quantity এবং কারণ Ledger-এ সংরক্ষিত হবে।</small>
           <div className="ra-admin-editor-actions"><button type="button" onClick={()=>setInventoryAdjustmentOpen(false)}>Cancel</button><button className="ra-admin-primary" type="submit" disabled={inventoryAdjustmentBusy}>{inventoryAdjustmentBusy?'Saving…':'Save adjustment'}</button></div>
         </form>
