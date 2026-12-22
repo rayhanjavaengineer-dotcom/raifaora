@@ -191,7 +191,7 @@ function App() {
   const supabaseHeaders={apikey:supabaseKey,Authorization:'Bearer '+supabaseKey};
   const [authSession,setAuthSession]=useState(()=>{try{return JSON.parse(localStorage.getItem('raifaora-auth-session')||'null');}catch{return null;}});
   const [adminState,setAdminState]=useState('checking');
-  const [adminPanelOpen,setAdminPanelOpen]=useState(false);
+  const [adminPanelOpen,setAdminPanelOpen]=useState(()=>window.location.pathname.replace(/\/+$/,'')==='/raifaora-control');
   const [authBusy,setAuthBusy]=useState(false);
   const [authMessage,setAuthMessage]=useState('');
   const adminRoutePath='/raifaora-control';
