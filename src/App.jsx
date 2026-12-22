@@ -257,14 +257,14 @@ function App() {
     let active=true;
     const finishAuth=async()=>{
       const adminOAuthPending=sessionStorage.getItem('raifaora-admin-oauth-pending')==='1';
-      if(adminOAuthPending&&window.location.pathname.replace(/\\/+$/,'')!==adminRoutePath){
+      if(adminOAuthPending&&window.location.pathname.replace(/\/+$/,'')!==adminRoutePath){
         window.history.replaceState({},'',adminRoutePath+window.location.search+window.location.hash);
         setAdminPanelOpen(true);
       }
       const params=new URLSearchParams(window.location.search);
       const code=params.get('code');
       const oauthError=params.get('error_description')||params.get('error');
-      if(oauthError){sessionStorage.removeItem('raifaora-admin-oauth-pending');window.history.replaceState({},'',window.location.pathname+window.location.hash);if(active){setAdminPanelOpen(true);setAdminState('error');setAuthMessage(decodeURIComponent(oauthError.replace(/\\+/g,' ')));}return;}
+      if(oauthError){sessionStorage.removeItem('raifaora-admin-oauth-pending');window.history.replaceState({},'',window.location.pathname+window.location.hash);if(active){setAdminPanelOpen(true);setAdminState('error');setAuthMessage(decodeURIComponent(oauthError.replace(/\+/g,' ')));}return;}
       if(code){
         sessionStorage.removeItem('raifaora-admin-oauth-pending');
         const verifier=sessionStorage.getItem('raifaora-pkce-verifier');
