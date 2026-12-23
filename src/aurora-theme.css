@@ -2052,4 +2052,7 @@ img{max-width:100%;height:auto}
   .site>.top-trust-bar .top-trust-icon svg{width:15px!important;height:15px!important}
 }@media(min-width:768px){
   .site main>.hero.hero-product-led.hero-carousel{height:clamp(540px,calc(100svh - 300px),600px)!important;min-height:540px!important;max-height:600px!important}
+}@media(min-width:768px) and (max-width:1050px){
+  .site>.premium-header .nav{flex-wrap:nowrap!important;gap:clamp(12px,2vw,20px)!important}
+  .site>.premium-header .nav a{white-space:nowrap!important;flex:0 0 auto!important;letter-spacing:.8px!important}
 }
