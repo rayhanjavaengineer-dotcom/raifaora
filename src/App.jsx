@@ -564,7 +564,6 @@ function App() {
     setTrackingOpen(true);setTrackingToken(token);loadOrderTracking(token);
     window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search);
   },[]);
-  useEffect(()=>{if(!selectedProduct)return;const frame=window.requestAnimationFrame(()=>orderDeskRef.current?.scrollIntoView({behavior:'smooth',block:'center'}));return()=>window.cancelAnimationFrame(frame);},[selectedProduct]);
   const bn=lang==='বাং';
   const selectedGalleryImages=selectedProduct?[selectedProduct.image,...(selectedProduct.galleryImages||[])].filter((url,index,array)=>typeof url==='string'&&url.trim()&&array.indexOf(url)===index):[];
   const requestedPageSlug=window.location.pathname.match(/^\/pages\/([a-z0-9-]+)\/?$/i)?.[1]?.toLowerCase()||'';
