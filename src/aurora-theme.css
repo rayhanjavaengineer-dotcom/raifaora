@@ -1965,3 +1965,91 @@ img{max-width:100%;height:auto}
   .site main>.hero.hero-product-led.hero-carousel .hero-arrows button,
   .site main>.hero.hero-product-led.hero-carousel .hero-progress button{animation:none!important;transition:none!important}
 }
+
+/* Complete storefront transformation: stable hero, honest image-pending states and responsive polish. */
+.site main>.hero.hero-product-led.hero-carousel .hero-content,
+.site main>.hero.hero-product-led.hero-carousel .hero-content h1{
+  animation:none!important;opacity:1!important;transform:translateY(-50%)!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-content h1{
+  color:#fff!important;text-shadow:0 2px 24px rgba(0,0,0,.18)!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-content h1 em{color:#e7d19a!important}
+.site main>.hero.hero-product-led.hero-carousel .hero-visual:before{
+  content:"";position:absolute;z-index:0;inset:0 0 0 43%;pointer-events:none;
+  background:radial-gradient(ellipse at 68% 48%,rgba(221,190,120,.14),transparent 54%),repeating-linear-gradient(132deg,transparent 0 24px,rgba(235,220,176,.035) 25px 26px,transparent 27px 54px);
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-visual:after{
+  content:"";position:absolute;z-index:0;right:8%;top:50%;width:min(39vw,510px);aspect-ratio:1;
+  transform:translateY(-50%);border:1px solid rgba(224,199,137,.48);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at center,rgba(231,211,154,.08) 0 31%,transparent 31.3% 42%,rgba(224,199,137,.1) 42.3% 42.6%,transparent 42.9% 58%,rgba(224,199,137,.34) 58.2% 58.4%,transparent 58.7%),radial-gradient(circle,rgba(236,222,181,.075),transparent 68%);
+  box-shadow:0 0 0 22px rgba(224,199,137,.035),0 0 0 44px rgba(224,199,137,.025);
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{z-index:0}
+.site main>.hero.hero-product-led.hero-carousel .hero-image-pending{position:relative;z-index:2}
+.category-grid-five .category-photo-wrap{background:#e9e4d7!important}
+.category-grid-five .category-image-pending{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;text-align:center;color:#7a6942;background:radial-gradient(ellipse at 50% 35%,rgba(207,184,126,.23),transparent 54%),linear-gradient(145deg,#f2eee4,#e1dac9)}
+.category-grid-five .category-image-pending:before{content:"";width:62px;height:62px;border:1px solid rgba(145,119,62,.5);border-radius:50%;background:radial-gradient(circle,transparent 0 34%,rgba(145,119,62,.18) 35% 36%,transparent 37% 58%,rgba(145,119,62,.38) 59% 60%,transparent 61%);box-shadow:0 0 0 9px rgba(145,119,62,.045)}
+.category-grid-five .category-image-pending span{font-size:7px;letter-spacing:1.6px}
+.category-grid-five .category-image-pending b{font-size:7px;line-height:1.5;letter-spacing:.9px;font-weight:600}
+.category-grid-five .category-overlay{background:linear-gradient(0deg,rgba(8,31,24,.94),rgba(8,31,24,.48) 58%,rgba(8,31,24,.05))!important}
+.category-grid-five .category-card:focus-visible,.category-grid-five .category-card:focus-visible .category-overlay{outline:3px solid #b89345;outline-offset:3px}
+.site :where(button,a,input,select,textarea):focus-visible{outline:3px solid #b89345;outline-offset:3px}
+.site .premium-footer{padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(min-width:768px){
+  .site main>.hero.hero-product-led.hero-carousel{height:clamp(540px,calc(100svh - 250px),680px)!important;min-height:540px!important;max-height:680px!important}
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{padding-bottom:34px!important}
+}
+@media(max-width:767px){
+  .site main>.hero.hero-product-led.hero-carousel{height:clamp(470px,128vw,540px)!important;min-height:470px!important;max-height:540px!important}
+  .site main>.hero.hero-product-led.hero-carousel .hero-visual:before{inset:0 0 42% 0}
+  .site main>.hero.hero-product-led.hero-carousel .hero-visual:after{width:min(60vw,250px);right:50%;top:25%;transform:translate(50%,-50%);opacity:.72}
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{bottom:68px!important}
+  .site main>.hero.hero-product-led.hero-carousel .hero-content h1{transform:none!important}
+  .category-grid-five .category-image-pending:before{width:42px;height:42px}
+  .category-grid-five .category-image-pending{gap:8px;padding:10px}
+  .category-grid-five .category-image-pending b{font-size:6px}
+  .site .premium-footer{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 66px)}
+}
+@media(max-width:380px){
+  .site main>.hero.hero-product-led.hero-carousel{height:490px!important;min-height:490px!important;max-height:490px!important}
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{bottom:68px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .site *, .site *:before, .site *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+/* Mobile safe-area and carousel control collision correction. */
+.site main>.hero.hero-product-led.hero-carousel .hero-content{animation:none!important;opacity:1!important}
+.site main>.hero.hero-product-led.hero-carousel .hero-content h1{animation:none!important;opacity:1!important;transform:none!important}
+.site main>.hero.hero-product-led.hero-carousel:after{
+  background:radial-gradient(circle at 77% 48%,transparent 0 19%,rgba(230,208,151,.08) 19.2% 19.4%,transparent 19.7% 29%,rgba(230,208,151,.14) 29.2% 29.4%,transparent 29.7% 40%,rgba(230,208,151,.34) 40.2% 40.4%,transparent 40.7%),radial-gradient(ellipse at 78% 46%,rgba(218,185,112,.12),transparent 36%),repeating-linear-gradient(132deg,transparent 0 26px,rgba(235,220,176,.025) 27px 28px,transparent 29px 58px),linear-gradient(115deg,rgba(5,27,20,.3),transparent 55%,rgba(5,27,20,.12))!important;
+}
+@media(min-width:768px){.site main>.hero.hero-product-led.hero-carousel .hero-content{transform:translateY(-50%)!important}}
+@media(max-width:767px){
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{transform:none!important}
+  .site main>.hero.hero-product-led.hero-carousel .hero-carousel-controls{bottom:76px!important}
+  .site main>.hero.hero-product-led.hero-carousel{height:clamp(500px,137vw,560px)!important;min-height:500px!important;max-height:560px!important}
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{bottom:76px!important}
+}
+@media(max-width:380px){.site main>.hero.hero-product-led.hero-carousel{height:520px!important;min-height:520px!important;max-height:520px!important}}@media(max-width:767px){
+  .site main>.hero.hero-product-led.hero-carousel .hero-carousel-controls{top:14px!important;bottom:auto!important}
+  .site .promise{padding:10px 12px!important;gap:4px 8px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .site .promise>div{justify-content:flex-start!important;padding:5px 6px!important;gap:8px!important;border:0!important;min-width:0}
+  .site .promise svg{width:18px!important;height:18px!important;flex:none}
+  .site .promise b{font-size:8px!important;letter-spacing:0!important}
+  .site .promise small{font-size:7px!important;line-height:1.25}
+}@media(max-width:760px){
+  .site .top-trust-bar{padding:7px 12px!important}
+  .site .top-trust-item{min-height:50px!important;padding:5px 7px!important;gap:8px!important}
+  .site .top-trust-icon{width:30px!important;height:30px!important;flex-basis:30px!important}
+  .site .top-trust-copy b{font-size:7.5px!important;line-height:1.25!important;letter-spacing:.25px!important}
+  .site .top-trust-copy small{font-size:7px!important;line-height:1.25!important}
+}@media(max-width:760px){
+  .site>.top-trust-bar{padding:6px 12px!important}
+  .site>.top-trust-bar .top-trust-inner{row-gap:0!important}
+  .site>.top-trust-bar .top-trust-item{min-height:49px!important;padding:4px 6px!important;gap:7px!important}
+  .site>.top-trust-bar .top-trust-icon{width:28px!important;height:28px!important;flex-basis:28px!important}
+  .site>.top-trust-bar .top-trust-icon svg{width:15px!important;height:15px!important}
+}@media(min-width:768px){
+  .site main>.hero.hero-product-led.hero-carousel{height:clamp(540px,calc(100svh - 300px),600px)!important;min-height:540px!important;max-height:600px!important}
+}
