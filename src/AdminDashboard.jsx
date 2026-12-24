@@ -279,7 +279,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
   const saveProduct = async event=>{
     event.preventDefault();setSaving(true);setError('');setNotice('');
     try{
-      if(!form.name.trim()||!form.sku.trim()||!form.category||Number(form.price)<=0||!Number.isFinite(Number(form.stock))||Number(form.stock)<0)throw new Error('নাম, SKU, ক্যাটাগরি, সঠিক দাম ও স্টক পূরণ করুন।');
+      if(!form.name.trim()||!form.sku.trim()||!form.category||Number(form.price)<=0||(!editingId&&(!Number.isSafeInteger(Number(form.stock))||Number(form.stock)<0)))throw new Error('নাম, SKU, ক্যাটাগরি, সঠিক দাম এবং নতুন পণ্যের জন্য সঠিক Initial Stock পূরণ করুন।');
       let attributes={};
       try{attributes=JSON.parse(form.attributes_json||'{}');}catch{throw new Error('Specifications JSON সঠিক নয়।');}
       if(!attributes||typeof attributes!=='object'||Array.isArray(attributes))throw new Error('Specifications অবশ্যই JSON object হতে হবে।');
@@ -292,7 +292,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       const payload={
         id,sku:form.sku.trim(),name:form.name.trim(),category:form.category,subcategory_id:form.subcategory_id||null,
         price:Number(form.price),old_price:form.old_price===''?null:Number(form.old_price),
-        stock:Math.floor(Number(form.stock)),description:form.description.trim(),image,gallery_images,attributes,
+        ...(!editingId?{stock:Number(form.stock)}:{}),description:form.description.trim(),image,gallery_images,attributes,
         active:!!form.active,is_demo:false,featured:!!form.featured,
         sort_order:Number(form.sort_order)||0,updated_at:new Date().toISOString()
       };
@@ -586,7 +586,7 @@ export default function AdminDashboard({ supabaseUrl, supabaseKey, session, onSi
       <label>Product name *<input required value={form.name} onChange={e=>setForm(v=>({...v,name:e.target.value}))} placeholder="e.g. Signature Stainless Steel Cookware Set"/></label>
       <div className="ra-admin-form-grid"><label>SKU *<input required value={form.sku} onChange={e=>setForm(v=>({...v,sku:e.target.value}))} placeholder="RAI-P-000065" disabled={!!editingId}/></label><label>Category *<select value={form.category} onChange={e=>setForm(v=>({...v,category:e.target.value,subcategory_id:''}))}>{categories.filter(category=>category.active||category.name===form.category).map(category=><option key={category.id} value={category.name}>{category.display_name||category.name}</option>)}</select></label><label>Subcategory<select value={form.subcategory_id||''} onChange={e=>setForm(v=>({...v,subcategory_id:e.target.value}))}><option value="">No subcategory</option>{subcategories.filter(item=>(item.active||item.id===form.subcategory_id)&&categories.find(c=>c.id===item.category_id)?.name===form.category).map(item=><option key={item.id} value={item.id}>{item.name_bn?item.name+' · '+item.name_bn:item.name}</option>)}</select><small>Optional. Only subcategories under the selected category are shown.</small></label></div>
       <div className="ra-admin-form-grid"><label>Price (৳) *<input required type="number" min="1" step="1" value={form.price} onChange={e=>setForm(v=>({...v,price:e.target.value}))}/></label><label>Old price (৳)<input type="number" min="0" step="1" value={form.old_price} onChange={e=>setForm(v=>({...v,old_price:e.target.value}))}/></label></div>
-      <div className="ra-admin-form-grid"><label>Stock quantity *<input required type="number" min="0" step="1" value={form.stock} onChange={e=>setForm(v=>({...v,stock:e.target.value}))}/></label><label>Sort order<input type="number" step="1" value={form.sort_order} onChange={e=>setForm(v=>({...v,sort_order:e.target.value}))}/></label></div>
+      <div className="ra-admin-form-grid">{editingId?<label>Current stock<input type="number" value={form.stock} readOnly disabled/><small>Existing product stock can only be changed from Inventory → Stock Adjustment, with a required reason.</small></label>:<label>Initial stock *<input required type="number" min="0" step="1" value={form.stock} onChange={e=>setForm(v=>({...v,stock:e.target.value}))}/><small>Set the opening quantity when creating a new product.</small></label>}<label>Sort order<input type="number" step="1" value={form.sort_order} onChange={e=>setForm(v=>({...v,sort_order:e.target.value}))}/></label></div>
       <label>Description<textarea rows="3" value={form.description} onChange={e=>setForm(v=>({...v,description:e.target.value}))} placeholder="পণ্যের সংক্ষিপ্ত বিবরণ"/></label>
       <label>Product specifications (JSON)<textarea rows="5" value={form.attributes_json||"{}"} onChange={e=>setForm(v=>({...v,attributes_json:e.target.value}))} placeholder="Material, Colour, Size, Capacity"/></label>
       <small className="ra-admin-spec-help">ঐচ্ছিক। JSON object হিসেবে লিখুন। উদাহরণ: &#123;&quot;Material&quot;:&quot;Cotton&quot;,&quot;Size&quot;:&quot;XL&quot;&#125;</small>
