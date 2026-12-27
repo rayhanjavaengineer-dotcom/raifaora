@@ -17,11 +17,11 @@ const initialCategories = [
 // Bangladesh-relevant, licensed image is reviewed and explicitly approved.
 const approvedHomepageSlideImageUrls = new Set();
 const defaultHeroSlides = [
-  { key:"kitchen", category:"Kitchen", title:"A little more ease in every meal.", bnTitle:"রান্নাঘরে প্রতিদিনের সহজতা।", description:"Cookware, tableware, storage, utensils and clever kitchen essentials for everyday cooking.", bnDescription:"কুকওয়্যার, টেবিলওয়্যার, স্টোরেজ, রান্নার সরঞ্জাম ও প্রয়োজনীয় কিচেন সামগ্রী।", image:"", alt:"", position:"center" },
-  { key:"bedroom", category:"Bedroom", title:"Make room for better living.", bnTitle:"আরাম ও সৌন্দর্যে সাজুক ঘর।", description:"Beyond bedsheets: comforters, quilts, pillows, curtains, cushions, rugs and thoughtful home accents.", bnDescription:"শুধু বিছানার চাদর নয়—কমফোর্টার, কুইল্ট, বালিশ, পর্দা, কুশন, কার্পেট ও ঘর সাজানোর সামগ্রী।", image:"", alt:"", position:"center" },
+  { key:"kids", category:"Kids & Baby", title:"Little essentials. A lot of love.", bnTitle:"ছোট্টদের জন্য যত্নের আয়োজন।", description:"Kidswear, newborn essentials, toys, nursery, feeding and baby-care favourites.", bnDescription:"শিশুদের পোশাক, নবজাতকের সামগ্রী, খেলনা, নার্সারি, ফিডিং ও বেবি কেয়ার।", image:"", alt:"", position:"center" },
   { key:"women", category:"Women", displayLabel:"FASHION · WOMEN", title:"Modest style. Beautiful details.", bnTitle:"শালীন সাজে সৌন্দর্যের ছোঁয়া।", description:"Abayas, burqas, hijabs, khimars, niqabs, bangles, jewellery and selected cosmetics.", bnDescription:"আবায়া, বোরখা, হিজাব, খিমার, নিকাব, চুড়ি, গয়না ও নির্বাচিত কসমেটিক্স।", image:"", alt:"", position:"center" },
   { key:"men", category:"Men", displayLabel:"FASHION · MEN", title:"Tradition, with a modern point of view.", bnTitle:"ঐতিহ্যে আধুনিকতার ছোঁয়া।", description:"Panjabis, shirts, everyday essentials and occasion wear selected for men's style.", bnDescription:"পাঞ্জাবি, শার্ট, দৈনন্দিন পোশাক ও বিশেষ দিনের ফ্যাশন।", image:"", alt:"", position:"center" },
-  { key:"kids", category:"Kids & Baby", title:"Little essentials. A lot of love.", bnTitle:"ছোট্টদের জন্য যত্নের আয়োজন।", description:"Kidswear, newborn essentials, toys, nursery, feeding and baby-care favourites.", bnDescription:"শিশুদের পোশাক, নবজাতকের সামগ্রী, খেলনা, নার্সারি, ফিডিং ও বেবি কেয়ার।", image:"", alt:"", position:"center" }
+  { key:"kitchen", category:"Kitchen", title:"A little more ease in every meal.", bnTitle:"রান্নাঘরে প্রতিদিনের সহজতা।", description:"Cookware, tableware, storage, utensils and clever kitchen essentials for everyday cooking.", bnDescription:"কুকওয়্যার, টেবিলওয়্যার, স্টোরেজ, রান্নার সরঞ্জাম ও প্রয়োজনীয় কিচেন সামগ্রী।", image:"", alt:"", position:"center" },
+  { key:"bedroom", category:"Bedroom", title:"Make room for better living.", bnTitle:"আরাম ও সৌন্দর্যে সাজুক ঘর।", description:"Beyond bedsheets: comforters, quilts, pillows, curtains, cushions, rugs and thoughtful home accents.", bnDescription:"শুধু বিছানার চাদর নয়—কমফোর্টার, কুইল্ট, বালিশ, পর্দা, কুশন, কার্পেট ও ঘর সাজানোর সামগ্রী।", image:"", alt:"", position:"center" }
 ];
 const demoProductIds = new Set(['RAI-BD-001','RAI-BD-002','RAI-BD-003','RAI-BD-004','RAI-BD-005','RAI-BD-006','RAI-BD-007','RAI-BD-008','RAI-BD-009','RAI-BD-010','RAI-BD-011','RAI-BD-012','RAI-BD-013','RAI-BD-014','RAI-BD-015','RAI-BD-016','RAI-BD-017','RAI-BD-018','RAI-BD-019','RAI-BD-020','RAI-BD-021','RAI-BD-022','RAI-BD-023','RAI-BD-024','RAI-BD-025','RAI-BD-026','RAI-BD-027','RAI-BD-028','RAI-BD-029','RAI-BD-030','RAI-BD-031','RAI-BD-032','RAI-BD-033','RAI-BD-034','RAI-BD-035','RAI-BD-036','RAI-BD-037','RAI-BD-038','RAI-BD-039','RAI-BD-040','RAI-BD-041','RAI-BD-042','RAI-BD-043','RAI-BD-044','RAI-BD-045','RAI-BD-046','RAI-BD-047','RAI-BD-048','RAI-BD-049','RAI-BD-050']);
 const normalizeSearchText = value => String(value??'').toLocaleLowerCase().normalize('NFKD').replace(/[’']/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
@@ -387,7 +387,7 @@ function App() {
         const subcategoryRows=subcategoryResponse.ok?await subcategoryResponse.json():[];
         if(settingsResponse.ok){const settingsRows=await settingsResponse.json();if(settingsRows[0])setStoreSettings(settingsRows[0]);}
         if(!active)return;
-        const categoryPriority=new Map([['Kitchen',1],['Bedroom',2],['Women',3],['Men',4],['Kids & Baby',5]]);
+        const categoryPriority=new Map([['Kids & Baby',1],['Women',2],['Men',3],['Kitchen',4],['Bedroom',5]]);
         if(Array.isArray(categoryRows)){
           // An empty successful response means every category is inactive; do not
           // resurrect the built-in fallback departments in that case.
