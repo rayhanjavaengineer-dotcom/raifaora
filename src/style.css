@@ -1105,7 +1105,7 @@ body>.product-detail-overlay,body>.checkout-overlay{position:fixed;inset:0;isola
   .mobile-bottom-item.active{color:#e8ce8e}
   .mobile-bottom-item.active:before{content:"";position:absolute;top:-7px;width:22px;height:2px;border-radius:2px;background:#d4af37}
   .mobile-bottom-cart i{position:absolute;top:1px;left:calc(50% + 5px);min-width:16px;height:16px;padding:0 4px;display:grid;place-items:center;border-radius:99px;background:#d4af37;color:#123b2d;font:700 9px/1 'DM Sans',sans-serif;font-style:normal}
-  .site{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+  .site{padding-bottom:calc(54px + env(safe-area-inset-bottom))}
   .premium-footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 }
 
