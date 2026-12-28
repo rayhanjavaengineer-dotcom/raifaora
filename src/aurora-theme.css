@@ -2009,7 +2009,7 @@ img{max-width:100%;height:auto}
   .category-grid-five .category-image-pending:before{width:42px;height:42px}
   .category-grid-five .category-image-pending{gap:8px;padding:10px}
   .category-grid-five .category-image-pending b{font-size:6px}
-  .site .premium-footer{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 32px)}
+  .site .premium-footer{padding-bottom:env(safe-area-inset-bottom,0px)!important;margin-bottom:0!important}
 }
 @media(max-width:380px){
   .site main>.hero.hero-product-led.hero-carousel{height:490px!important;min-height:490px!important;max-height:490px!important}
