@@ -264,3 +264,88 @@ body{background:var(--ra-ivory);color:var(--ra-ink);font-feature-settings:"kern"
 @media(prefers-reduced-motion:reduce){
   .mobile-action-sheet,.mobile-action-sheet *{transition:none!important}
 }
+
+
+/* Refined bilingual mobile menu: restrained icons, clear grouping, gentle motion */
+.mobile-action-backdrop{
+  animation:ra-menu-backdrop-in .24s ease-out both;
+}
+.mobile-action-sheet{
+  animation:ra-menu-sheet-in .34s cubic-bezier(.2,.78,.22,1) both;
+  transform-origin:50% 100%;
+}
+.mobile-menu-group-label{
+  margin:8px 0 5px;padding:0 2px;
+  color:#d8bd80;font-size:8px;font-weight:650;
+  letter-spacing:2.1px;text-transform:uppercase;
+}
+.mobile-menu-group-secondary{
+  margin-top:17px;padding-top:15px;
+  border-top:1px solid rgba(246,242,233,.13);
+}
+.mobile-action-sheet .mobile-menu-link{
+  display:grid!important;grid-template-columns:38px minmax(0,1fr) 20px;
+  align-items:center;gap:12px;min-height:64px;
+  padding:10px 3px!important;border-top:1px solid rgba(246,242,233,.09)!important;
+  border-radius:0;color:#fffaf0!important;
+}
+.mobile-menu-link:before{display:none!important}
+.mobile-menu-link-icon{
+  display:grid;place-items:center;width:34px;height:34px;
+  border:1px solid rgba(197,165,104,.28);border-radius:11px;
+  background:rgba(197,165,104,.07);color:#dfc58e;
+}
+.mobile-menu-link-icon svg{width:16px;height:16px;stroke-width:1.65}
+.mobile-menu-link-copy{
+  display:flex;flex-direction:column;gap:3px;min-width:0;
+  color:#fffaf0;font-size:14px;font-weight:500;line-height:1.35;
+}
+.mobile-menu-link-copy small{
+  color:rgba(246,242,233,.58);font-size:10px;font-weight:400;
+  line-height:1.4;letter-spacing:.1px;
+}
+.mobile-menu-link-arrow{
+  width:17px;height:17px;color:#d8bd80!important;
+  transition:transform .22s ease,color .22s ease;
+}
+.mobile-action-sheet .mobile-menu-link:hover,
+.mobile-action-sheet .mobile-menu-link:focus-visible{
+  padding-left:7px!important;background:rgba(255,255,255,.025);
+}
+.mobile-action-sheet .mobile-menu-link:hover .mobile-menu-link-arrow{
+  transform:translateX(3px);color:#f0d89e!important;
+}
+.site.lang-bn .mobile-action-sheet{
+  font-family:"Noto Sans Bengali","Hind Siliguri","Noto Sans",sans-serif;
+}
+.site.lang-bn .mobile-sheet-head h2{
+  font-family:"Noto Sans Bengali","Hind Siliguri","Noto Sans",sans-serif!important;
+  font-size:clamp(23px,5.8vw,30px)!important;
+  font-weight:650!important;letter-spacing:0!important;line-height:1.3!important;
+}
+.site.lang-bn .mobile-menu-group-label{
+  font-size:10px;letter-spacing:.2px;font-weight:650;
+}
+.site.lang-bn .mobile-menu-link-copy{
+  font-family:"Noto Sans Bengali","Hind Siliguri","Noto Sans",sans-serif;
+  font-size:14px;font-weight:600;line-height:1.55;
+}
+.site.lang-bn .mobile-menu-link-copy small{
+  font-size:11px;font-weight:400;line-height:1.5;
+}
+@keyframes ra-menu-backdrop-in{
+  from{opacity:0}to{opacity:1}
+}
+@keyframes ra-menu-sheet-in{
+  from{opacity:0;transform:translateY(18px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(max-width:380px){
+  .mobile-action-sheet .mobile-menu-link{grid-template-columns:34px minmax(0,1fr) 18px;gap:10px;min-height:60px}
+  .mobile-menu-link-icon{width:31px;height:31px}
+  .mobile-menu-link-copy{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mobile-action-backdrop,.mobile-action-sheet{animation:none!important}
+  .mobile-menu-link-arrow{transition:none!important}
+}
