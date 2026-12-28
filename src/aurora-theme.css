@@ -2065,3 +2065,17 @@ img{max-width:100%;height:auto}
 @media(max-width:767px){.category-grid-five .category-card{height:clamp(188px,48vw,220px)!important}}
 @media(max-width:340px){.category-grid-five .category-overlay>span{font-size:5.25px!important;letter-spacing:.2px!important;white-space:nowrap!important;text-shadow:0 1px 2px rgba(8,31,24,.9)!important}}
 @media(min-width:381px) and (max-width:767px){.site main>.hero.hero-product-led.hero-carousel .hero-carousel-controls{top:clamp(85px,22vw,98px)!important}}
+
+
+/* Mobile hero QA correction: keep carousel controls below the copy and CTAs. */
+@media (max-width: 767px) {
+  .site main > .hero.hero-product-led.hero-carousel .hero-carousel-controls {
+    top: auto !important;
+    bottom: 12px !important;
+    left: 4% !important;
+    right: 4% !important;
+  }
+  .site main > .hero.hero-product-led.hero-carousel .hero-content {
+    bottom: 76px !important;
+  }
+}
