@@ -627,3 +627,11 @@ body{background:var(--ra-ivory);color:var(--ra-ink);font-feature-settings:"kern"
   .site>.top-trust-bar .top-trust-copy b{font-size:7.4px!important}
   .site>.top-trust-bar .top-trust-copy small{font-size:7px!important}
 }
+
+/* Responsive QA correction — prevent the hero media from touching the copy
+   on narrow 360–380px phones while keeping the compact hero height. */
+@media (max-width:380px){
+  .site main>.hero.hero-product-led.hero-carousel .hero-visual{
+    height:50%!important;
+  }
+}
