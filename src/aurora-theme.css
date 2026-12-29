@@ -1975,10 +1975,9 @@ img{max-width:100%;height:auto}
 .site main>.hero.hero-product-led.hero-carousel .hero-content h1 em{color:#e7d19a!important}
 /* Clean slideshow media: no decorative rings, line overlays or image blur. */
 .site main>.hero.hero-product-led.hero-carousel .hero-visual:before,
-.site main>.hero.hero-product-led.hero-carousel .hero-visual:after{
-  content:none!important;display:none!important;background:none!important;
-  background-image:none!important;filter:none!important;box-shadow:none!important;
-}
+/* Hero media is clean; no decorative glass ring or pseudo image layer. */
+.site main>.hero.hero-product-led.hero-carousel .hero-visual:before,
+.site main>.hero.hero-product-led.hero-carousel .hero-visual:after{content:none!important;display:none!important;background:none!important;box-shadow:none!important;filter:none!important}
 .site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{z-index:0}
 .site main>.hero.hero-product-led.hero-carousel .hero-image-pending{position:relative;z-index:2}
 .category-grid-five .category-photo-wrap{background:#e9e4d7!important}
@@ -1996,8 +1995,6 @@ img{max-width:100%;height:auto}
 }
 @media(max-width:767px){
   .site main>.hero.hero-product-led.hero-carousel{height:clamp(470px,128vw,540px)!important;min-height:470px!important;max-height:540px!important}
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual:before{inset:0 0 42% 0}
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual:after{width:min(60vw,250px);right:50%;top:25%;transform:translate(50%,-50%);opacity:.72}
   .site main>.hero.hero-product-led.hero-carousel .hero-content{bottom:68px!important}
   .site main>.hero.hero-product-led.hero-carousel .hero-content h1{transform:none!important}
   .category-grid-five .category-image-pending:before{width:42px;height:42px}
