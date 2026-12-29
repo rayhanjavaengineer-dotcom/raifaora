@@ -17,7 +17,7 @@ const initialCategories = [
 // Bangladesh-relevant, licensed image is reviewed and explicitly approved.
 const homepageSlideStorageBase = 'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/';
 const approvedHomepageSlideImageUrls = new Set([
-  '01-kids-baby.jpg',
+  '01-kids-baby-clean.jpg',
   '02-women.jpg',
   '03-men.jpg',
   '04-kitchen.jpg',
@@ -28,7 +28,7 @@ const approvedCategoryImageUrls = [
   homepageSlideStorageBase+encodeURIComponent('05-bedroom-home-living (2).jpg'),
   homepageSlideStorageBase+encodeURIComponent('03-men.jpg'),
   homepageSlideStorageBase+encodeURIComponent('02-women.jpg'),
-  homepageSlideStorageBase+encodeURIComponent('01-kids-baby.jpg')
+  homepageSlideStorageBase+encodeURIComponent('01-kids-baby-clean.jpg')
 ];
 const defaultHeroSlides = [
   { key:"kids", category:"Kids & Baby", title:"Little essentials. A lot of love.", bnTitle:"ছোট্টদের জন্য যত্নের আয়োজন।", description:"Kidswear, newborn essentials, toys, nursery, feeding and baby-care favourites.", bnDescription:"শিশুদের পোশাক, নবজাতকের সামগ্রী, খেলনা, নার্সারি, ফিডিং ও বেবি কেয়ার।", image:"", alt:"", position:"center" },
