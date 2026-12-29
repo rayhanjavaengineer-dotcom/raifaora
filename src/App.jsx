@@ -16,11 +16,11 @@ const initialCategories = [
 // Slideshow image candidates remain in migration/Admin content until a
 // Bangladesh-relevant, licensed image is reviewed and explicitly approved.
 const approvedHomepageSlideImageUrls = new Set([
-  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/01-kids-baby%20(1).jpg',
-  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/02-women%20(1).jpg',
-  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/03-men%20(1).jpg',
-  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/04-kitchen%20(1).jpg',
-  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/05-bedroom-home-living%20(1).jpg'
+  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/01-kids-baby%20(2).jpg',
+  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/02-women%20(2).jpg',
+  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/03-men%20(2).jpg',
+  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/04-kitchen%20(2).jpg',
+  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/05-bedroom-home-living%20(2).jpg'
 ]);
 const defaultHeroSlides = [
   { key:"kids", category:"Kids & Baby", title:"Little essentials. A lot of love.", bnTitle:"ছোট্টদের জন্য যত্নের আয়োজন।", description:"Kidswear, newborn essentials, toys, nursery, feeding and baby-care favourites.", bnDescription:"শিশুদের পোশাক, নবজাতকের সামগ্রী, খেলনা, নার্সারি, ফিডিং ও বেবি কেয়ার।", image:"", alt:"", position:"center" },
