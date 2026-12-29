@@ -905,3 +905,125 @@ html,body,#root{max-width:100%;overflow-x:clip}
     background:transparent!important;
   }
 }
+
+
+/* Canonical RAIFAORA hero system — one source of truth after legacy cleanup */
+.site main>.hero.hero-product-led.hero-carousel{
+  position:relative!important;display:block!important;isolation:isolate!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  height:clamp(560px,52vw,760px)!important;min-height:560px!important;max-height:760px!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  background:#0b3025!important;border:0!important;border-radius:0!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-visual{
+  position:absolute!important;display:block!important;inset:0!important;
+  width:100%!important;height:100%!important;overflow:hidden!important;
+  background:#0b3025!important;z-index:0!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-visual>img.hero-img{
+  position:absolute!important;display:block!important;inset:0!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  margin:0!important;padding:0!important;object-fit:cover!important;
+  object-position:var(--hero-position,center center)!important;
+  opacity:0!important;transform:none!important;background:transparent!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-visual>img.hero-img.active{opacity:1!important}
+.site main>.hero.hero-product-led.hero-carousel .hero-shade{
+  position:absolute!important;display:block!important;inset:0!important;z-index:1!important;
+  background:linear-gradient(90deg,rgba(5,27,20,.82) 0%,rgba(5,27,20,.58) 36%,rgba(5,27,20,.12) 72%,rgba(5,27,20,.02) 100%),linear-gradient(0deg,rgba(5,27,20,.32),transparent 42%)!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-content{
+  position:absolute!important;display:block!important;visibility:visible!important;opacity:1!important;
+  z-index:2!important;left:clamp(26px,7.5vw,120px)!important;right:auto!important;
+  top:48%!important;bottom:auto!important;transform:translateY(-48%)!important;
+  width:min(560px,46%)!important;max-width:560px!important;min-width:0!important;
+  padding:0!important;margin:0!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-kicker{
+  display:block!important;color:#ead6a1!important;font-size:9px!important;letter-spacing:2px!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-content h1{
+  display:block!important;color:#fff!important;max-width:100%!important;
+  font-size:clamp(42px,5vw,68px)!important;line-height:1.04!important;
+  letter-spacing:-1.2px!important;margin:16px 0 14px!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-content p{
+  display:block!important;color:rgba(255,255,255,.9)!important;
+  max-width:470px!important;font-size:14px!important;line-height:1.65!important;margin:0!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-buttons{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  flex-wrap:wrap!important;align-items:center!important;gap:12px 22px!important;margin-top:22px!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-buttons .btn.gold{
+  display:inline-flex!important;align-items:center!important;min-height:46px!important;
+  padding:0 19px!important;font-size:8px!important;white-space:nowrap!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-buttons .light-link{
+  display:inline-flex!important;color:#f5e7bd!important;font-size:9px!important;white-space:nowrap!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-carousel-controls{
+  position:absolute!important;display:grid!important;visibility:visible!important;opacity:1!important;
+  z-index:4!important;left:clamp(22px,5vw,76px)!important;right:clamp(22px,5vw,76px)!important;
+  bottom:18px!important;grid-template-columns:auto minmax(80px,1fr) auto!important;
+  align-items:center!important;gap:18px!important;width:auto!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-arrows{display:flex!important;align-items:center!important;gap:8px!important}
+.site main>.hero.hero-product-led.hero-carousel .hero-arrows button{
+  width:42px!important;height:42px!important;min-width:42px!important;border-radius:50%!important;
+}
+@media(min-width:768px) and (max-width:1100px){
+  .site main>.hero.hero-product-led.hero-carousel{height:clamp(500px,58vw,620px)!important;min-height:500px!important;max-height:620px!important}
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{left:5%!important;width:min(480px,52%)!important}
+  .site main>.hero.hero-product-led.hero-carousel .hero-content h1{font-size:clamp(38px,5vw,54px)!important}
+}
+@media(max-width:767px){
+  .site main>.hero.hero-product-led.hero-carousel{
+    width:100%!important;height:clamp(590px,155vw,680px)!important;
+    min-height:590px!important;max-height:680px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-visual{
+    inset:0 0 auto 0!important;width:100%!important;height:52%!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-visual>img.hero-img{
+    width:100%!important;height:100%!important;object-fit:cover!important;
+    object-position:var(--hero-position-mobile,center center)!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-shade{
+    background:linear-gradient(180deg,rgba(5,27,20,0) 0%,rgba(5,27,20,.02) 36%,#0b3025 52%,#0b3025 100%)!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{
+    left:20px!important;right:20px!important;top:auto!important;bottom:74px!important;
+    transform:none!important;width:auto!important;max-width:none!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-kicker{font-size:7px!important;letter-spacing:1.35px!important}
+  .site main>.hero.hero-product-led.hero-carousel .hero-content h1{
+    font-size:clamp(31px,8vw,42px)!important;line-height:1.04!important;
+    letter-spacing:-.6px!important;margin:9px 0 10px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-content p{
+    max-width:100%!important;font-size:clamp(11px,3vw,13px)!important;line-height:1.5!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-buttons{
+    gap:10px 15px!important;margin-top:14px!important;flex-wrap:wrap!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-buttons .btn.gold{
+    min-height:38px!important;padding:0 13px!important;font-size:7px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-buttons .light-link{font-size:8px!important}
+  .site main>.hero.hero-product-led.hero-carousel .hero-carousel-controls{
+    left:16px!important;right:16px!important;bottom:9px!important;
+    grid-template-columns:auto minmax(45px,1fr) auto!important;gap:8px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-arrows button{
+    width:34px!important;height:34px!important;min-width:34px!important;
+  }
+}
+@media(max-width:390px){
+  .site main>.hero.hero-product-led.hero-carousel{height:620px!important;min-height:620px!important;max-height:620px!important}
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{left:15px!important;right:15px!important;bottom:70px!important}
+  .site main>.hero.hero-product-led.hero-carousel .hero-content h1{font-size:30px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .site main>.hero.hero-product-led.hero-carousel .hero-visual>img.hero-img{transition:none!important}
+}
