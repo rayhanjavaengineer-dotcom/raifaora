@@ -643,3 +643,17 @@ body{background:var(--ra-ivory);color:var(--ra-ink);font-feature-settings:"kern"
     height:52%!important;
   }
 }
+
+/* Approved department imagery: use the full clean uploaded photograph,
+   with the editorial text panel remaining legible at the lower edge. */
+.category-photo-image{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  object-position:center;
+}
+.category-photo-wrap{overflow:hidden}
+.category-image-pending{display:none}
