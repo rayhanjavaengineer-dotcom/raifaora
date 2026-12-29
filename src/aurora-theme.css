@@ -1861,11 +1861,10 @@ img{max-width:100%;height:auto}
   background:radial-gradient(ellipse at 78% 46%,rgba(210,180,112,.12),transparent 36%),linear-gradient(115deg,#08291f 0%,#123c2e 55%,#0b3025 100%)!important;
 }
 .site main>.hero.hero-product-led.hero-carousel .hero-visual:before{
-  content:"";position:absolute;z-index:0;inset:-26px;
-  background-image:linear-gradient(100deg,rgba(8,39,29,.24),rgba(8,39,29,.04)),var(--hero-image,none);
-  background-size:cover;background-position:center;
-  filter:blur(24px) saturate(.72) brightness(.68);transform:scale(1.06);
+  content:none!important;display:none!important;background-image:none!important;filter:none!important;
 }
+/* legacy blurred duplicate disabled at source */
+/*
 .site main>.hero.hero-product-led.hero-carousel .hero-visual:after{
   content:"";position:absolute;z-index:0;right:9%;top:50%;
   width:min(34vw,460px);aspect-ratio:1;border:1px solid rgba(225,199,139,.28);
