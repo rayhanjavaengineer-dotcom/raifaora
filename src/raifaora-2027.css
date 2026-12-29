@@ -439,3 +439,29 @@ body{background:var(--ra-ivory);color:var(--ra-ink);font-feature-settings:"kern"
 @media(prefers-reduced-motion:reduce){
   .site main>.hero.hero-product-led.hero-carousel .hero-visual:before{filter:brightness(.65)!important}
 }
+
+/* Clean full-image hero: remove blurred duplicate backdrop while preserving
+   the complete source image with contain framing across screen sizes. */
+.site main>.hero.hero-product-led.hero-carousel .hero-visual:before{
+  display:none!important;
+  content:none!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-visual:after{
+  display:none!important;
+  content:none!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-visual{
+  background:var(--ra-forest,#173d2b)!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{
+  object-fit:contain!important;
+  object-position:center center!important;
+  filter:none!important;
+}
+@media(max-width:767px){
+  .site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{
+    padding:0!important;
+    object-fit:contain!important;
+    object-position:center center!important;
+  }
+}
