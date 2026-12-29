@@ -15,13 +15,21 @@ const initialCategories = [
 ];
 // Slideshow image candidates remain in migration/Admin content until a
 // Bangladesh-relevant, licensed image is reviewed and explicitly approved.
+const homepageSlideStorageBase = 'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/';
 const approvedHomepageSlideImageUrls = new Set([
-  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/01-kids-baby%20(2).jpg',
-  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/02-women%20(2).jpg',
-  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/03-men%20(2).jpg',
-  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/04-kitchen%20(2).jpg',
-  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/05-bedroom-home-living%20(2).jpg'
-]);
+  '01-kids-baby.jpg',
+  '02-women.jpg',
+  '03-men.jpg',
+  '04-kitchen.jpg',
+  '05-bedroom-home-living (2).jpg'
+].map(name=>homepageSlideStorageBase+encodeURIComponent(name)));
+const approvedCategoryImageUrls = [
+  homepageSlideStorageBase+encodeURIComponent('04-kitchen.jpg'),
+  homepageSlideStorageBase+encodeURIComponent('05-bedroom-home-living (2).jpg'),
+  homepageSlideStorageBase+encodeURIComponent('03-men.jpg'),
+  homepageSlideStorageBase+encodeURIComponent('02-women.jpg'),
+  homepageSlideStorageBase+encodeURIComponent('01-kids-baby.jpg')
+];
 const defaultHeroSlides = [
   { key:"kids", category:"Kids & Baby", title:"Little essentials. A lot of love.", bnTitle:"ছোট্টদের জন্য যত্নের আয়োজন।", description:"Kidswear, newborn essentials, toys, nursery, feeding and baby-care favourites.", bnDescription:"শিশুদের পোশাক, নবজাতকের সামগ্রী, খেলনা, নার্সারি, ফিডিং ও বেবি কেয়ার।", image:"", alt:"", position:"center" },
   { key:"women", category:"Women", displayLabel:"FASHION · WOMEN", title:"Modest style. Beautiful details.", bnTitle:"শালীন সাজে সৌন্দর্যের ছোঁয়া।", description:"Abayas, burqas, hijabs, khimars, niqabs, bangles, jewellery and selected cosmetics.", bnDescription:"আবায়া, বোরখা, হিজাব, খিমার, নিকাব, চুড়ি, গয়না ও নির্বাচিত কসমেটিক্স।", image:"", alt:"", position:"center" },
@@ -742,7 +750,7 @@ function App() {
          
          {catalogueStatus==='loading'&&<p className="catalogue-state" role="status">{bn?"পণ্যের তালিকা লোড হচ্ছে...":"Loading the product collection..."}</p>}{catalogueStatus==='error'&&<p className="catalogue-state catalogue-error" role="alert">{bn?"পণ্যের তালিকা এখন পাওয়া যাচ্ছে না। নিরাপত্তার জন্য কোনো ডেমো পণ্য দেখানো বা অর্ডার নেওয়া হচ্ছে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন।":"The product collection is temporarily unavailable. Demo products and checkout are disabled for your safety. Please try again later."}</p>}{catalogueStatus==='ready'&&(products.length===0?<div className="catalog-empty"><span className="catalog-empty-kicker">{bn?'যত্নে প্রস্তুত হচ্ছে':'THOUGHTFULLY IN THE MAKING'}</span><h3>{bn?'আমাদের সংগ্রহ আসছে শিগগিরই।':'A considered collection is on its way.'}</h3><p>{bn?'প্রকৃত পণ্যের ছবি, বিবরণ, মূল্য ও মজুত যাচাই সম্পন্ন হলেই RAIFAORA-তে যুক্ত করা হবে।':'We are preparing our first verified collection. Every product will be added only after its images, details, pricing and availability are confirmed.'}</p><a href="#categories" className="catalog-empty-link">{bn?'বিভাগগুলো ঘুরে দেখুন':'EXPLORE DEPARTMENTS'} <ArrowUpRight size={15}/></a></div>:<>{query&&<p className="results">Showing matches for “{query}”</p>}<div className="product-grid">{filtered.map(p=>renderProductCard(p))}</div>{filtered.length===0&&<p className="empty">{bn?'এই ফিল্টারে এখনো কোনো যাচাইকৃত পণ্য পাওয়া যায়নি। অন্য বিভাগ বা ফিল্টার বেছে দেখুন।':'No verified products match these filters yet. Try another department or clear the Featured filter.'}</p>}</>)}</section>
 
-      <section className="section categories" id="categories"><div className="section-head"><div><span className="eyebrow">{bn?"RAIFAORA সংগ্রহ":"SHOP THE RAIFAORA EDIT"}</span><h2>{bn?<>পছন্দের <em>বিভাগ</em></>:<>Shop by <em>Categories</em></>}</h2><p>{bn?"কিচেন · বেডরুম · পুরুষ ও নারীদের ফ্যাশন · শিশু ও বেবি—দৈনন্দিন জীবনের প্রয়োজন অনুযায়ী সাজানো।":"Kitchen · Bedroom · Fashion for Men & Women · Kids & Baby — thoughtfully arranged for everyday life."}</p></div><a className="text-link" href="#shop">{bn?"সব পণ্য দেখুন":"VIEW ALL PRODUCTS"} <ArrowUpRight size={15}/></a></div><div className="category-grid category-grid-five">{categories.slice(1).map((c,i)=><a className={'category-card category-card-led category-tone-'+i} href="#shop" key={c.name} onClick={()=>setCategory(c.name)}><div className="category-photo-wrap"><div className="category-image-pending" role="img" aria-label={bn?"যাচাইকৃত বাংলাদেশি ছবির অনুমোদনের অপেক্ষায়":"Awaiting approved Bangladesh-specific imagery"}><span>RAIFAORA · 0{i+1}</span><b>{bn?"বাংলাদেশি ছবির অপেক্ষায়":"IMAGE PENDING APPROVAL"}</b></div></div><div className="category-overlay"><span>RAIFAORA DEPARTMENT · 0{i+1}</span><h3>{bn?(c.name==='Men'?'পুরুষদের ফ্যাশন':c.name==='Women'?'নারীদের ফ্যাশন':c.bn):c.label}</h3><p>{bn?c.subline:(c.description||c.bn)}</p><b>{bn?'পণ্য দেখুন':'EXPLORE COLLECTION'} <ArrowUpRight size={15}/></b></div></a>)}</div></section>
+      <section className="section categories" id="categories"><div className="section-head"><div><span className="eyebrow">{bn?"RAIFAORA সংগ্রহ":"SHOP THE RAIFAORA EDIT"}</span><h2>{bn?<>পছন্দের <em>বিভাগ</em></>:<>Shop by <em>Categories</em></>}</h2><p>{bn?"কিচেন · বেডরুম · পুরুষ ও নারীদের ফ্যাশন · শিশু ও বেবি—দৈনন্দিন জীবনের প্রয়োজন অনুযায়ী সাজানো।":"Kitchen · Bedroom · Fashion for Men & Women · Kids & Baby — thoughtfully arranged for everyday life."}</p></div><a className="text-link" href="#shop">{bn?"সব পণ্য দেখুন":"VIEW ALL PRODUCTS"} <ArrowUpRight size={15}/></a></div><div className="category-grid category-grid-five">{categories.slice(1).map((c,i)=><a className={'category-card category-card-led category-tone-'+i} href="#shop" key={c.name} onClick={()=>setCategory(c.name)}><div className="category-photo-wrap"><img className="category-photo-image" src={approvedCategoryImageUrls[i]} alt={c.imageAlt||c.label||c.name} loading="lazy" decoding="async" onError={event=>{event.currentTarget.style.visibility='hidden';}} /></div><div className="category-overlay"><span>RAIFAORA DEPARTMENT · 0{i+1}</span><h3>{bn?(c.name==='Men'?'পুরুষদের ফ্যাশন':c.name==='Women'?'নারীদের ফ্যাশন':c.bn):c.label}</h3><p>{bn?c.subline:(c.description||c.bn)}</p><b>{bn?'পণ্য দেখুন':'EXPLORE COLLECTION'} <ArrowUpRight size={15}/></b></div></a>)}</div></section>
 
       {products.some(p=>p.featured&&!(p.old&&p.old>p.price&&p.stock>0))&&<section className="section curated-section" id="featured"><div className="section-head"><div><span className="eyebrow">{bn?"আপনার জন্য বাছাই করা":"HANDPICKED FOR YOU"}</span><h2>{bn?<>নির্বাচিত <em>পণ্য</em></>:<>The RAIFAORA <em>Edit</em></>}</h2><p>{bn?'যাচাইকৃত সংগ্রহ থেকে যত্নে বেছে নেওয়া পণ্য।':'A considered selection from our verified collection.'}</p></div><a className="text-link" href="#shop">{bn?"সব পণ্য দেখুন":"SHOP ALL"} <ArrowUpRight size={15}/></a></div><div className="product-grid curated-grid">{products.filter(p=>p.featured&&!(p.old&&p.old>p.price&&p.stock>0)).slice(0,5).map(p=>renderProductCard(p))}</div></section>}
 
