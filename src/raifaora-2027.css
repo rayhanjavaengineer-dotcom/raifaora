@@ -1082,3 +1082,53 @@ body{
     height:400px!important;min-height:400px!important;max-height:400px!important;
   }
 }
+
+
+/* Mobile hero CTA visibility — fit copy and both collection actions above nav */
+@media(max-width:640px){
+  .hero-product-led.hero-carousel{
+    height:390px!important;min-height:390px!important;max-height:390px!important;
+  }
+  .hero-product-led.hero-carousel .hero-visual{
+    height:43%!important;
+  }
+  .hero-product-led.hero-carousel .hero-shade{
+    background:linear-gradient(180deg,rgba(16,45,33,.02) 0%,rgba(16,45,33,.10) 31%,#102d21 45%,#102d21 100%)!important;
+  }
+  .hero-product-led.hero-carousel .hero-content{
+    left:18px!important;right:18px!important;bottom:55px!important;
+    padding:0!important;
+  }
+  .hero-product-led.hero-carousel .hero-kicker{
+    font-size:6px!important;letter-spacing:1.1px!important;
+  }
+  .hero-product-led.hero-carousel h1{
+    font-size:clamp(27px,6.8vw,33px)!important;
+    line-height:1.01!important;margin:5px 0 6px!important;
+  }
+  .hero-product-led.hero-carousel .hero-content p{
+    font-size:8px!important;line-height:1.35!important;margin:0!important;
+  }
+  .hero-product-led.hero-carousel .hero-buttons{
+    display:flex!important;align-items:center!important;
+    gap:9px!important;margin-top:8px!important;flex-wrap:nowrap!important;
+  }
+  .hero-product-led.hero-carousel .btn.gold{
+    min-height:30px!important;padding:0 9px!important;font-size:6px!important;
+    white-space:nowrap!important;
+  }
+  .hero-product-led.hero-carousel .btn.gold svg,
+  .hero-product-led.hero-carousel .light-link svg{width:11px!important;height:11px!important}
+  .hero-product-led.hero-carousel .light-link{
+    display:inline-flex!important;align-items:center!important;gap:4px!important;
+    font-size:6px!important;white-space:nowrap!important;
+  }
+  .hero-product-led.hero-carousel .hero-carousel-controls{bottom:7px!important}
+}
+@media(max-width:390px){
+  .hero-product-led.hero-carousel{
+    height:380px!important;min-height:380px!important;max-height:380px!important;
+  }
+  .hero-product-led.hero-carousel .hero-content{bottom:51px!important}
+  .hero-product-led.hero-carousel h1{font-size:27px!important}
+}
