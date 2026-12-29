@@ -139,7 +139,6 @@
   content:none!important;display:none!important;background-image:none!important;filter:none!important;
 }
 /* legacy blurred duplicate disabled at source */
-/*
 .site .hero-product-led.hero-carousel .hero-visual .hero-img{
   position:absolute!important;
   top:0!important;right:0!important;bottom:0!important;left:auto!important;
