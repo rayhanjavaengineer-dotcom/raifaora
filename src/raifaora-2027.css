@@ -1078,3 +1078,28 @@ html,body,#root{max-width:100%;overflow-x:clip}
   .site>.top-trust-bar .top-trust-copy b,
   .site>.top-trust-bar .top-trust-copy small{font-size:7px!important}
 }
+
+
+/* Mobile hero: preserve slideshow photo frame; reclaim only unused bottom space. */
+@media(max-width:767px){
+  .site main>.hero.hero-product-led.hero-carousel{
+    height:510px!important;min-height:510px!important;max-height:510px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-visual{
+    height:clamp(300px,82vw,322px)!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{
+    bottom:24px!important;
+  }
+}
+@media(max-width:390px){
+  .site main>.hero.hero-product-led.hero-carousel{
+    height:510px!important;min-height:510px!important;max-height:510px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-visual{
+    height:clamp(290px,82vw,320px)!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{
+    bottom:24px!important;
+  }
+}
