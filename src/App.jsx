@@ -702,15 +702,27 @@ function App() {
       <div className="actions"><button className="language-switch" type="button" onClick={()=>setLang(current=>current==='EN'?'বাং':'EN')} aria-label={bn?"Switch language to English":"Switch language to Bangla"}><span className={!bn?"selected":""}>EN</span><i aria-hidden="true"></i><span className={bn?"selected":""}>বাংলা</span></button><button className="icon-btn wishlist-action" onClick={()=>setWishlistOpen(true)} aria-label={'Wishlist, '+wishlist.length+' saved products'}><Heart/>{wishlist.length>0&&<i>{wishlist.length}</i>}</button></div>
     </header>
 
-    <section className="top-trust-bar" aria-label={bn?"RAIFAORA-এর সেবাসমূহ":"RAIFAORA service promises"}>
+    <section className="top-trust-bar" aria-label={bn?"RAIFAORA-এর সেবাসমূহ":"The RAIFAORA service experience"}>
       <div className="top-trust-inner">
-        <div className="top-trust-item"><span className="top-trust-icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 16.5h24v18H5zM29 22h7l7 7v5.5H29z"/><path d="M29 27h9M11 34.5a4 4 0 1 0 8 0M33 34.5a4 4 0 1 0 8 0"/><path d="M10 12h14M10 8h9"/></svg></span><span className="top-trust-copy"><b>{bn?"সারা দেশে ডেলিভারি":"Nationwide Delivery"}</b><small>{bn?"বাংলাদেশজুড়ে":"Across Bangladesh"}</small></span></div>
+        <div className="top-trust-item">
+          <span className="top-trust-icon trust-icon-delivery"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 18h31v25H8z"/><path d="M39 26h9l9 10v7H39z"/><path d="M44 27v9h12M14 12h20M14 7h13"/><circle cx="20" cy="46" r="5"/><circle cx="47" cy="46" r="5"/><path d="M25 46h17M8 36h31"/></svg><i>01</i></span>
+          <span className="top-trust-copy"><em>{bn?"ডেলিভারি":"DELIVERY"}</em><b>{bn?"সারা দেশে ডেলিভারি":"Nationwide Delivery"}</b><small>{bn?"বাংলাদেশজুড়ে":"Across Bangladesh"}</small></span>
+        </div>
         <span className="top-trust-divider" aria-hidden="true"></span>
-        <div className="top-trust-item"><span className="top-trust-icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 5.5 39 11v11c0 9.2-6.2 16.2-15 20.5C15.2 38.2 9 31.2 9 22V11z"/><path d="M18 23v-3.5a6 6 0 0 1 12 0V23"/><rect x="16" y="22" width="16" height="12" rx="2"/><path d="M24 26v4"/></svg></span><span className="top-trust-copy"><b>{bn?"নিরাপদ অর্ডার তথ্য":"Secure Order Details"}</b><small>{bn?"গ্রাহককে অগ্রাধিকার":"Customer-first service"}</small></span></div>
+        <div className="top-trust-item">
+          <span className="top-trust-icon trust-icon-care"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 7 51 14v14c0 13-8 22-19 29C21 50 13 41 13 28V14z"/><path d="M24 30v-5a8 8 0 0 1 16 0v5"/><rect x="21" y="29" width="22" height="17" rx="3"/><circle cx="32" cy="36" r="2"/><path d="M32 38v4"/></svg><i>02</i></span>
+          <span className="top-trust-copy"><em>{bn?"গ্রাহকসেবা":"CUSTOMER CARE"}</em><b>{bn?"নিরাপদ অর্ডার তথ্য":"Secure Order Details"}</b><small>{bn?"গ্রাহককে অগ্রাধিকার":"Customer-first service"}</small></span>
+        </div>
         <span className="top-trust-divider" aria-hidden="true"></span>
-        <div className="top-trust-item"><span className="top-trust-icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="m5 21 19-14 19 14"/><path d="M10 19v22h28V19M19 41V28h10v13"/><path d="M16 22h6v6h-6zM27 22h6v6h-6z"/></svg></span><span className="top-trust-copy"><b>{bn?"দৈনন্দিন জীবনের জন্য":"Made for Living"}</b><small>{bn?"প্রতিদিনের প্রয়োজনীয় পণ্য":"Everyday essentials"}</small></span></div>
+        <div className="top-trust-item">
+          <span className="top-trust-icon trust-icon-living"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="m7 29 25-20 25 20"/><path d="M14 27v29h36V27M27 56V39h10v17"/><path d="M20 32h7v7h-7zM38 32h7v7h-7z"/><path d="M9 56h46"/></svg><i>03</i></span>
+          <span className="top-trust-copy"><em>{bn?"দৈনন্দিন জীবন":"LIFESTYLE"}</em><b>{bn?"দৈনন্দিন জীবনের জন্য":"Made for Living"}</b><small>{bn?"প্রতিদিনের প্রয়োজনীয় পণ্য":"Everyday essentials"}</small></span>
+        </div>
         <span className="top-trust-divider" aria-hidden="true"></span>
-        <div className="top-trust-item"><span className="top-trust-icon"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 25v-4a16 16 0 0 1 32 0v4"/><path d="M8 24h7v12H12a4 4 0 0 1-4-4zM40 24h-7v12h3a4 4 0 0 0 4-4z"/><path d="M33 36.5c-2.2 3.5-5.7 5-10.5 5H20"/><path d="M20 38h-3a2.5 2.5 0 0 0 0 5h3a2.5 2.5 0 0 0 0-5z"/></svg></span><span className="top-trust-copy"><b>{bn?"সহায়তায় পাশে আছি":"Here to Help"}</b><small>{bn?"বন্ধুত্বপূর্ণ গ্রাহকসেবা":"Friendly support"}</small></span></div>
+        <div className="top-trust-item">
+          <span className="top-trust-icon trust-icon-support"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M11 34v-6a21 21 0 0 1 42 0v6"/><path d="M11 32h9v16h-5a4 4 0 0 1-4-4zM53 32h-9v16h5a4 4 0 0 0 4-4z"/><path d="M44 49c-3 5-8 7-15 7h-4"/><rect x="20" y="52" width="9" height="6" rx="3"/></svg><i>04</i></span>
+          <span className="top-trust-copy"><em>{bn?"সহায়তা":"WE ARE HERE"}</em><b>{bn?"সহায়তায় পাশে আছি":"Here to Help"}</b><small>{bn?"বন্ধুত্বপূর্ণ গ্রাহকসেবা":"Friendly support"}</small></span>
+        </div>
       </div>
     </section>
 
