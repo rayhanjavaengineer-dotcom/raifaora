@@ -747,7 +747,7 @@ function App() {
           <span className="eyebrow light hero-kicker">{bn?'রাইফাওরা · '+heroSlides[heroIndex].category:'RAIFAORA · '+(heroSlides[heroIndex].displayLabel||heroSlides[heroIndex].category.toUpperCase())}</span>
           <h1>{bn?heroSlides[heroIndex].bnTitle:heroSlides[heroIndex].title}</h1>
           <p>{bn?heroSlides[heroIndex].bnDescription:heroSlides[heroIndex].description}</p>
-          <div className="hero-buttons"><a className="btn gold" href="#categories" onClick={()=>setCategory(heroSlides[heroIndex].category)}>{bn?'বিভাগটি দেখুন':'EXPLORE '+heroSlides[heroIndex].category.toUpperCase()} <ArrowUpRight size={16}/></a><a className="text-link light-link" href="#shop" onClick={()=>setCategory(heroSlides[heroIndex].category)}>{bn?'পণ্য দেখুন':'VIEW COLLECTION'} <ArrowRight size={15}/></a></div>
+          
         </div>
         <div className="hero-carousel-controls">
           <span className="hero-count">{String(heroIndex+1).padStart(2,'0')} / {String(heroSlides.length).padStart(2,'0')}</span>
