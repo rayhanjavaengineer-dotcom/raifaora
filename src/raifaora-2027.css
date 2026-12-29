@@ -535,3 +535,22 @@ body{background:var(--ra-ivory);color:var(--ra-ink);font-feature-settings:"kern"
     margin-top:0!important;
   }
 }
+
+/* Final cleanup requested: remove all hero glass/ring/grid decorations.
+   These decorations are attached to the HERO ROOT, not the image element. */
+.site main>.hero.hero-product-led.hero-carousel::before,
+.site main>.hero.hero-product-led.hero-carousel::after{
+  content:none!important;
+  display:none!important;
+  opacity:0!important;
+  background:none!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-shade{
+  background:transparent!important;
+  background-image:none!important;
+  opacity:1!important;
+}
