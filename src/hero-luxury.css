@@ -186,7 +186,8 @@
     object-fit:contain!important;
     object-position:var(--hero-position-mobile,var(--hero-position,center))!important;
   }
-  .site .hero-product-led.hero-carousel .hero-visual:before{inset:-20px;background-position:center 38%;filter:blur(20px) saturate(.7) brightness(.58)}
+  .site .hero-product-led.hero-carousel .hero-visual:before,
+  .site .hero-product-led.hero-carousel .hero-visual:after{content:none!important;display:none!important;background:none!important;filter:none!important;}
 }
 @media(prefers-reduced-motion:reduce){
   .site .hero-product-led.hero-carousel .hero-visual .hero-img{transition:none!important}
