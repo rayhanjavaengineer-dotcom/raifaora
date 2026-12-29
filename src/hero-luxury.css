@@ -136,11 +136,10 @@
   background:#092b21!important;
 }
 .site .hero-product-led.hero-carousel .hero-visual:before{
-  content:"";position:absolute;inset:-28px;z-index:0;
-  background-image:linear-gradient(100deg,rgba(8,39,29,.28),rgba(8,39,29,.05)),var(--hero-image,none);
-  background-size:cover;background-position:center;
-  filter:blur(24px) saturate(.72) brightness(.68);transform:scale(1.06);
+  content:none!important;display:none!important;background-image:none!important;filter:none!important;
 }
+/* legacy blurred duplicate disabled at source */
+/*
 .site .hero-product-led.hero-carousel .hero-visual .hero-img{
   position:absolute!important;
   top:0!important;right:0!important;bottom:0!important;left:auto!important;
