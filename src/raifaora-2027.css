@@ -465,3 +465,38 @@ body{background:var(--ra-ivory);color:var(--ra-ink);font-feature-settings:"kern"
     object-position:center center!important;
   }
 }
+
+/* FINAL MOBILE HERO FIX — no image-derived backdrop or blur; enlarge the
+   original complete image inside a clean forest-green canvas. */
+.site main>.hero.hero-product-led.hero-carousel .hero-visual{
+  background:#102d21!important;
+  background-image:none!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-visual::before,
+.site main>.hero.hero-product-led.hero-carousel .hero-visual::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  filter:none!important;
+  opacity:0!important;
+  box-shadow:none!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{
+  object-fit:contain!important;
+  background:#102d21!important;
+  filter:none!important;
+}
+@media(max-width:767px){
+  .site main>.hero.hero-product-led.hero-carousel .hero-visual{
+    height:62%!important;
+    background:#102d21!important;
+    background-image:none!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{
+    width:100%!important;
+    height:100%!important;
+    padding:0!important;
+    object-fit:contain!important;
+    object-position:center center!important;
+  }
+}
