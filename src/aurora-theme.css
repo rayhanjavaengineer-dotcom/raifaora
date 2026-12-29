@@ -1973,15 +1973,11 @@ img{max-width:100%;height:auto}
   color:#fff!important;text-shadow:0 2px 24px rgba(0,0,0,.18)!important;
 }
 .site main>.hero.hero-product-led.hero-carousel .hero-content h1 em{color:#e7d19a!important}
-.site main>.hero.hero-product-led.hero-carousel .hero-visual:before{
-  content:"";position:absolute;z-index:0;inset:0 0 0 43%;pointer-events:none;
-  background:radial-gradient(ellipse at 68% 48%,rgba(221,190,120,.14),transparent 54%),repeating-linear-gradient(132deg,transparent 0 24px,rgba(235,220,176,.035) 25px 26px,transparent 27px 54px);
-}
+/* Clean slideshow media: no decorative rings, line overlays or image blur. */
+.site main>.hero.hero-product-led.hero-carousel .hero-visual:before,
 .site main>.hero.hero-product-led.hero-carousel .hero-visual:after{
-  content:"";position:absolute;z-index:0;right:8%;top:50%;width:min(39vw,510px);aspect-ratio:1;
-  transform:translateY(-50%);border:1px solid rgba(224,199,137,.48);border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle at center,rgba(231,211,154,.08) 0 31%,transparent 31.3% 42%,rgba(224,199,137,.1) 42.3% 42.6%,transparent 42.9% 58%,rgba(224,199,137,.34) 58.2% 58.4%,transparent 58.7%),radial-gradient(circle,rgba(236,222,181,.075),transparent 68%);
-  box-shadow:0 0 0 22px rgba(224,199,137,.035),0 0 0 44px rgba(224,199,137,.025);
+  content:none!important;display:none!important;background:none!important;
+  background-image:none!important;filter:none!important;box-shadow:none!important;
 }
 .site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{z-index:0}
 .site main>.hero.hero-product-led.hero-carousel .hero-image-pending{position:relative;z-index:2}
