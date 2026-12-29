@@ -635,3 +635,11 @@ body{background:var(--ra-ivory);color:var(--ra-ink);font-feature-settings:"kern"
     height:50%!important;
   }
 }
+
+/* Responsive QA correction — keep the photo and editorial copy distinct
+   on compact phones without changing the larger tablet/desktop composition. */
+@media (min-width:381px) and (max-width:430px){
+  .site main>.hero.hero-product-led.hero-carousel .hero-visual{
+    height:52%!important;
+  }
+}
