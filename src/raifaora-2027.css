@@ -505,3 +505,22 @@ body{background:var(--ra-ivory);color:var(--ra-ink);font-feature-settings:"kern"
     background-image:none!important;
   }
 }
+
+/* Compact homepage hero: remove the CTA row and slide pagination/arrows.
+   This also removes the oversized lower panel beneath the hero image. */
+.site main>.hero.hero-product-led.hero-carousel .hero-buttons{
+  display:none!important;
+}
+.site main>.hero.hero-product-led.hero-carousel .hero-carousel-controls{
+  display:none!important;
+}
+@media(max-width:767px){
+  .site main>.hero.hero-product-led.hero-carousel{
+    height:clamp(350px,96vw,430px)!important;
+    min-height:350px!important;
+    max-height:430px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{
+    bottom:24px!important;
+  }
+}
