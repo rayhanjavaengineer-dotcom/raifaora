@@ -1864,7 +1864,6 @@ img{max-width:100%;height:auto}
   content:none!important;display:none!important;background-image:none!important;filter:none!important;
 }
 /* legacy blurred duplicate disabled at source */
-/*
 .site main>.hero.hero-product-led.hero-carousel .hero-visual:after{
   content:"";position:absolute;z-index:0;right:9%;top:50%;
   width:min(34vw,460px);aspect-ratio:1;border:1px solid rgba(225,199,139,.28);
