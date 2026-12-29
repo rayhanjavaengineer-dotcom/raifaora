@@ -15,7 +15,13 @@ const initialCategories = [
 ];
 // Slideshow image candidates remain in migration/Admin content until a
 // Bangladesh-relevant, licensed image is reviewed and explicitly approved.
-const approvedHomepageSlideImageUrls = new Set();
+const approvedHomepageSlideImageUrls = new Set([
+  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/01-kids-baby.jpg',
+  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/02-women.jpg',
+  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/03-men.jpg',
+  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/04-kitchen.jpg',
+  'https://kkoqjmgttzqovzkxylna.supabase.co/storage/v1/object/public/raifaora-homepage-slides/05-bedroom-home-living.jpg'
+]);
 const defaultHeroSlides = [
   { key:"kids", category:"Kids & Baby", title:"Little essentials. A lot of love.", bnTitle:"ছোট্টদের জন্য যত্নের আয়োজন।", description:"Kidswear, newborn essentials, toys, nursery, feeding and baby-care favourites.", bnDescription:"শিশুদের পোশাক, নবজাতকের সামগ্রী, খেলনা, নার্সারি, ফিডিং ও বেবি কেয়ার।", image:"", alt:"", position:"center" },
   { key:"women", category:"Women", displayLabel:"FASHION · WOMEN", title:"Modest style. Beautiful details.", bnTitle:"শালীন সাজে সৌন্দর্যের ছোঁয়া।", description:"Abayas, burqas, hijabs, khimars, niqabs, bangles, jewellery and selected cosmetics.", bnDescription:"আবায়া, বোরখা, হিজাব, খিমার, নিকাব, চুড়ি, গয়না ও নির্বাচিত কসমেটিক্স।", image:"", alt:"", position:"center" },
