@@ -524,3 +524,14 @@ body{background:var(--ra-ivory);color:var(--ra-ink);font-feature-settings:"kern"
     bottom:24px!important;
   }
 }
+
+/* Remove the unnecessary blank space above the Shop the Collection section. */
+@media(max-width:767px){
+  .site main>.products.section{
+    padding-top:0!important;
+    margin-top:0!important;
+  }
+  .site main>.products.section>.section-head{
+    margin-top:0!important;
+  }
+}
