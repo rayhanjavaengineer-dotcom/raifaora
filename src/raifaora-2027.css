@@ -29,32 +29,6 @@ body{background:var(--ra-ivory);color:var(--ra-ink);font-feature-settings:"kern"
 .premium-header .icon-btn:hover{background:#f0eadc;border-color:#e5dcc8}
 .premium-header .language-switch{height:34px;border-color:#d9d0bc;background:#fffdf8}
 .premium-header .language-switch span.selected{background:var(--ra-forest)}
-.hero-product-led.hero-carousel{
-  position:relative;isolation:isolate;overflow:hidden;
-  min-height:clamp(590px,49vw,720px)!important;height:clamp(590px,49vw,720px)!important;max-height:780px!important;
-  background:radial-gradient(ellipse at 78% 48%,rgba(197,165,104,.16),transparent 34%),linear-gradient(120deg,#102d21 0%,#173d2b 54%,#244b36 100%)!important;
-}
-.hero-product-led.hero-carousel:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.28;background-image:linear-gradient(rgba(246,242,233,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(246,242,233,.07) 1px,transparent 1px);background-size:72px 72px;mask-image:linear-gradient(90deg,transparent,#000 45%,#000)}
-.hero-product-led.hero-carousel:after{content:"";position:absolute;z-index:0;pointer-events:none;width:min(54vw,760px);aspect-ratio:1;right:-10%;top:50%;transform:translateY(-50%);border:1px solid rgba(197,165,104,.22);border-radius:50%;box-shadow:0 0 0 42px rgba(197,165,104,.025),0 0 0 100px rgba(197,165,104,.02)}
-.hero-product-led.hero-carousel .hero-visual{z-index:0!important;left:0;width:100%;height:100%;display:grid;place-items:center}
-.hero-product-led.hero-carousel .hero-visual .hero-img{object-fit:cover!important;object-position:center!important;width:100%;height:100%;padding:0;transform:none!important}
-.hero-product-led.hero-carousel .hero-shade{z-index:1!important;background:linear-gradient(90deg,rgba(16,45,33,.94) 0%,rgba(16,45,33,.76) 36%,rgba(16,45,33,.18) 78%,rgba(16,45,33,.08) 100%),linear-gradient(0deg,rgba(9,29,21,.32),transparent 38%)!important}
-.hero-product-led.hero-carousel .hero-content{z-index:2!important;left:clamp(28px,8.5vw,136px);right:auto;top:50%;transform:translateY(-50%);width:min(570px,48%);max-width:570px;padding:clamp(22px,3vw,38px) 0;color:var(--ra-ivory)}
-.hero-product-led.hero-carousel .hero-image-pending{display:inline-flex;align-items:center;gap:9px;margin-bottom:23px;padding:9px 13px;border:1px solid rgba(197,165,104,.42);border-radius:999px;background:rgba(255,252,245,.07);color:#e7d7b4;font-size:8px;letter-spacing:1.5px;backdrop-filter:blur(12px)}
-.hero-product-led.hero-carousel .hero-image-pending:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ra-gold);box-shadow:0 0 10px rgba(197,165,104,.8)}
-.hero-product-led.hero-carousel .hero-kicker{color:#dfc58e;font-size:9px;letter-spacing:2.2px}
-.hero-product-led.hero-carousel .hero-editorial h1,.hero-product-led.hero-carousel h1{max-width:620px;margin:18px 0 20px;font-size:clamp(48px,5.6vw,82px);line-height:1.02;letter-spacing:-2.2px;font-weight:500;color:#fffaf0;text-wrap:balance}
-.hero-product-led.hero-carousel .hero-content p{max-width:430px;color:rgba(246,242,233,.78);font-size:14px;line-height:1.9}
-.hero-product-led.hero-carousel .hero-buttons{gap:22px;margin-top:32px}
-.hero-product-led.hero-carousel .btn.gold{min-height:54px;padding:0 24px;border:1px solid var(--ra-gold);background:var(--ra-gold);color:#172d22;border-radius:2px;font-size:9px;letter-spacing:1.45px;box-shadow:0 12px 28px rgba(0,0,0,.12)}
-.hero-product-led.hero-carousel .btn.gold:hover{background:#dfc58e;border-color:#dfc58e;transform:translateY(-2px)}
-.hero-product-led.hero-carousel .light-link{color:#f6f2e9;font-size:9px;letter-spacing:1.2px}
-.hero-product-led.hero-carousel .hero-carousel-controls{z-index:3;left:clamp(28px,5vw,76px);right:clamp(28px,5vw,76px);bottom:24px}
-.hero-product-led.hero-carousel .hero-count{color:#e8ddc6;font-variant-numeric:tabular-nums}
-.hero-product-led.hero-carousel .hero-progress button i{background:rgba(246,242,233,.3)}
-.hero-product-led.hero-carousel .hero-progress button.active i{background:var(--ra-gold)}
-.hero-product-led.hero-carousel .hero-arrows button{width:42px;height:42px;border-color:rgba(246,242,233,.4);background:rgba(246,242,233,.07)}
-.hero-product-led.hero-carousel .hero-arrows button:hover{background:var(--ra-gold);border-color:var(--ra-gold)}
 .section{padding:clamp(68px,7.5vw,112px) clamp(22px,7vw,112px)}
 .section-head{margin-bottom:38px}
 .section-head .eyebrow,.eyebrow{color:#9a7b43;font-size:9px;letter-spacing:2.15px}
@@ -112,9 +86,6 @@ body{background:var(--ra-ivory);color:var(--ra-ink);font-feature-settings:"kern"
   .premium-header .brand-emblem{width:42px;height:42px}
   .premium-header .brand-name{font-size:15px;letter-spacing:2.8px}
   .premium-header .nav{gap:16px}
-  .hero-product-led.hero-carousel{min-height:620px!important;height:620px!important}
-  .hero-product-led.hero-carousel .hero-content{left:6vw;width:52%}
-  .hero-product-led.hero-carousel .hero-visual{left:48%;width:52%}
   .category-grid-five{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:640px){
@@ -129,27 +100,6 @@ body{background:var(--ra-ivory);color:var(--ra-ink);font-feature-settings:"kern"
   .premium-header .icon-btn{width:34px;height:34px}
   .premium-header .language-switch{min-width:68px;height:30px;font-size:8px}
   .premium-header .nav{background:rgba(255,252,245,.98);box-shadow:0 18px 34px rgba(16,45,33,.12)}
-  /* Compact, image-first mobile carousel. */
-  .hero-product-led.hero-carousel{height:470px!important;min-height:470px!important;max-height:470px!important}
-  .hero-product-led.hero-carousel:before{background-size:46px 46px}
-  .hero-product-led.hero-carousel:after{width:94vw;right:-38%;top:26%;opacity:.4}
-  .hero-product-led.hero-carousel .hero-visual{left:0;top:0;width:100%;height:52%;opacity:1}
-  .hero-product-led.hero-carousel .hero-visual .hero-img{width:100%;height:100%;padding:0;object-fit:cover!important;object-position:center!important}
-  .hero-product-led.hero-carousel .hero-shade{background:linear-gradient(180deg,rgba(16,45,33,.04) 0%,rgba(16,45,33,.12) 34%,#102d21 53%,#102d21 100%)!important}
-  .hero-product-led.hero-carousel .hero-content{left:20px;right:20px;top:auto;bottom:66px;transform:none;width:auto;max-width:none;padding:0}
-  .hero-product-led.hero-carousel .hero-image-pending{display:none!important}
-  .hero-product-led.hero-carousel .hero-kicker{font-size:7px;letter-spacing:1.4px}
-  .hero-product-led.hero-carousel h1{font-size:clamp(30px,8vw,42px);letter-spacing:-1px;line-height:1.02;margin:9px 0}
-  .hero-product-led.hero-carousel .hero-content p{font-size:10px;line-height:1.5;max-width:440px;margin:0}
-  .hero-product-led.hero-carousel .hero-buttons{gap:14px;margin-top:14px;flex-wrap:wrap}
-  .hero-product-led.hero-carousel .btn.gold{min-height:39px;padding:0 13px;font-size:7px}
-  .hero-product-led.hero-carousel .light-link{font-size:7px}
-  .hero-product-led.hero-carousel .hero-carousel-controls{left:18px;right:18px;bottom:12px;gap:8px}
-  .hero-product-led.hero-carousel .hero-count{font-size:9px}
-  .hero-product-led.hero-carousel .hero-arrows{right:0;bottom:0;gap:5px}
-  .hero-product-led.hero-carousel .hero-arrows button{width:30px;height:30px}
-  .hero-product-led.hero-carousel .hero-arrows .hero-pause{display:none!important}
-  .hero-product-led.hero-carousel .hero-progress{max-width:50%;gap:5px}
   .section{padding:62px 19px}
   .section-head{align-items:flex-start;flex-direction:column;gap:15px;margin-bottom:26px}
   .section-head h2{font-size:clamp(36px,9vw,48px);letter-spacing:-1.2px}
@@ -170,18 +120,12 @@ body{background:var(--ra-ivory);color:var(--ra-ink);font-feature-settings:"kern"
   .premium-header{padding-inline:10px}
   .premium-header .brand-name{font-size:12px;letter-spacing:1.8px}
   .premium-header .language-switch{min-width:62px}
-  .hero-product-led.hero-carousel{height:680px!important;min-height:680px!important}
-  .hero-product-led.hero-carousel .hero-content{left:17px;right:17px;bottom:88px}
-  .hero-product-led.hero-carousel h1{font-size:37px}
   .category-grid-five .category-card{height:280px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .site *, .site *:before, .site *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
-
-/* Keep the carousel simple: no manual play/pause toggle. */
-.hero-product-led.hero-carousel .hero-pause{display:none!important}
 
 
 /* 2027 mobile navigation — compact, editorial bottom sheet */
@@ -347,181 +291,11 @@ body{background:var(--ra-ivory);color:var(--ra-ink);font-feature-settings:"kern"
   .mobile-action-backdrop,.mobile-action-sheet{animation:none!important}
   .mobile-menu-link-arrow{transition:none!important}
 }
-
-
-/* Responsive hero media: single clean source image, no duplicated backdrop. */
-/* Clean full-image hero: remove blurred duplicate backdrop while preserving
-   the complete source image with contain framing across screen sizes. */
-.site main>.hero.hero-product-led.hero-carousel .hero-visual:before{
-  display:none!important;
-  content:none!important;
-}
-.site main>.hero.hero-product-led.hero-carousel .hero-visual:after{
-  display:none!important;
-  content:none!important;
-}
-.site main>.hero.hero-product-led.hero-carousel .hero-visual{
-  background:var(--ra-forest,#173d2b)!important;
-}
-.site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{
-  object-fit:contain!important;
-  object-position:center center!important;
-  filter:none!important;
-}
-@media(max-width:767px){
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{
-    padding:0!important;
-    object-fit:contain!important;
-    object-position:center center!important;
-  }
-}
-
-/* FINAL MOBILE HERO FIX — no image-derived backdrop or blur; enlarge the
-   original complete image inside a clean forest-green canvas. */
-.site main>.hero.hero-product-led.hero-carousel .hero-visual{
-  background:#102d21!important;
-  background-image:none!important;
-}
-.site main>.hero.hero-product-led.hero-carousel .hero-visual::before,
-.site main>.hero.hero-product-led.hero-carousel .hero-visual::after{
-  content:none!important;
-  display:none!important;
-  background:none!important;
-  filter:none!important;
-  opacity:0!important;
-  box-shadow:none!important;
-}
-.site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{
-  object-fit:contain!important;
-  background:#102d21!important;
-  filter:none!important;
-}
-@media(max-width:767px){
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual{
-    height:62%!important;
-    background:#102d21!important;
-    background-image:none!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{
-    width:100%!important;
-    height:100%!important;
-    padding:0!important;
-    object-fit:contain!important;
-    object-position:center center!important;
-  }
-}
-
-/* Mobile slideshow final layout: render only the source image, no image-backed
-   pseudo-element, no blur, and start the image at the top edge of the hero. */
-.site main>.hero.hero-product-led.hero-carousel .hero-visual{
-  background:#102d21!important;
-  background-image:none!important;
-  overflow:hidden!important;
-}
-.site main>.hero.hero-product-led.hero-carousel .hero-visual::before,
-.site main>.hero.hero-product-led.hero-carousel .hero-visual::after{
-  content:none!important;
-  display:none!important;
-  background-image:none!important;
-  filter:none!important;
-}
-@media(max-width:767px){
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual{
-    top:0!important;
-    left:0!important;
-    right:0!important;
-    width:100%!important;
-    height:72%!important;
-    background:#102d21!important;
-    background-image:none!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{
-    display:block!important;
-    top:0!important;
-    left:0!important;
-    right:0!important;
-    width:100%!important;
-    height:100%!important;
-    max-width:100%!important;
-    padding:0!important;
-    object-fit:contain!important;
-    object-position:top center!important;
-    background:#102d21!important;
-    filter:none!important;
-  }
-}
-
-/* FINAL HERO PRESENTATION: one sharp image layer only.
-   The hero-shade is transparent over the photograph; copy remains legible
-   on the solid forest section below the media area. */
-.site main>.hero.hero-product-led.hero-carousel .hero-visual{
-  background:#102d21!important;
-  background-image:none!important;
-  overflow:hidden!important;
-}
-.site main>.hero.hero-product-led.hero-carousel .hero-visual::before,
-.site main>.hero.hero-product-led.hero-carousel .hero-visual::after{
-  content:none!important;
-  display:none!important;
-  background:none!important;
-  background-image:none!important;
-  border:0!important;
-  box-shadow:none!important;
-  filter:none!important;
-}
-.site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{
-  z-index:1!important;
-  display:block!important;
-  object-fit:contain!important;
-  object-position:center center!important;
-  filter:none!important;
-  transform:none!important;
-  background:transparent!important;
-}
-.site main>.hero.hero-product-led.hero-carousel .hero-shade{
-  background:transparent!important;
-  background-image:none!important;
-  opacity:1!important;
-  pointer-events:none!important;
-}
-@media(max-width:767px){
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual{
-    inset:0 0 auto!important;
-    height:54%!important;
-    background:#102d21!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{
-    inset:0!important;
-    width:100%!important;
-    height:100%!important;
-    padding:0!important;
-    object-fit:contain!important;
-    object-position:center center!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-shade{
-    background:transparent!important;
-    background-image:none!important;
-  }
-}
-
-/* Compact homepage hero: remove the CTA row and slide pagination/arrows.
-   This also removes the oversized lower panel beneath the hero image. */
-.site main>.hero.hero-product-led.hero-carousel .hero-buttons{
-  display:none!important;
-}
-.site main>.hero.hero-product-led.hero-carousel .hero-carousel-controls{
-  display:none!important;
-}
-@media(max-width:767px){
-  .site main>.hero.hero-product-led.hero-carousel{
-    height:clamp(350px,96vw,430px)!important;
-    min-height:350px!important;
-    max-height:430px!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-content{
-    bottom:24px!important;
-  }
-}
+@media(max-width:767px){}
+@media(max-width:767px){}
+@media(max-width:767px){}
+@media(max-width:767px){}
+@media(max-width:767px){}
 
 /* Remove the unnecessary blank space above the Shop the Collection section. */
 @media(max-width:767px){
@@ -533,29 +307,8 @@ body{background:var(--ra-ivory);color:var(--ra-ink);font-feature-settings:"kern"
     margin-top:0!important;
   }
 }
-
-/* Final cleanup requested: remove all hero glass/ring/grid decorations.
-   These decorations are attached to the HERO ROOT, not the image element. */
-.site main>.hero.hero-product-led.hero-carousel::before,
-.site main>.hero.hero-product-led.hero-carousel::after{
-  content:none!important;
-  display:none!important;
-  opacity:0!important;
-  background:none!important;
-  background-image:none!important;
-  border:0!important;
-  box-shadow:none!important;
-  filter:none!important;
-}
-.site main>.hero.hero-product-led.hero-carousel .hero-shade{
-  background:transparent!important;
-  background-image:none!important;
-  opacity:1!important;
-}
-@media(max-width:767px){
-}
-@media(max-width:360px){
-}
+@media(max-width:767px){}
+@media(max-width:360px){}
 
 /* Responsive QA correction — prevent the hero media from touching the copy
    on narrow 360–380px phones while keeping the compact hero height. */
@@ -586,104 +339,9 @@ body{background:var(--ra-ivory);color:var(--ra-ink);font-feature-settings:"kern"
 }
 .category-photo-wrap{overflow:hidden}
 .category-image-pending{display:none}
-
-
-/* RAIFAORA premium edge-to-edge hero media + restrained glass finish.
-   Keep the uploaded photograph sharp; use glass only as a fine frame,
-   never as a blur/filter over the image itself. */
-.site main>.hero.hero-product-led.hero-carousel{
-  overflow:hidden!important;
-}
-.site main>.hero.hero-product-led.hero-carousel .hero-visual{
-  left:50%!important;
-  right:auto!important;
-  width:100vw!important;
-  max-width:none!important;
-  margin-left:0!important;
-  transform:translateX(-50%)!important;
-  border:1px solid rgba(220,199,151,.42)!important;
-  border-radius:clamp(0px,1.2vw,14px)!important;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 12px 34px rgba(0,0,0,.13)!important;
-  background:#102d21!important;
-  overflow:hidden!important;
-}
-.site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{
-  width:100%!important;
-  height:100%!important;
-  max-width:none!important;
-  object-fit:cover!important;
-  object-position:center center!important;
-  padding:0!important;
-  filter:none!important;
-  transform:none!important;
-  background:transparent!important;
-}
-.site main>.hero.hero-product-led.hero-carousel .hero-visual:before{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  z-index:2!important;
-  inset:0!important;
-  pointer-events:none!important;
-  border:1px solid rgba(255,250,240,.16)!important;
-  background:linear-gradient(135deg,rgba(255,255,255,.10),transparent 24%,transparent 76%,rgba(197,165,104,.08))!important;
-  box-shadow:inset 0 1px rgba(255,255,255,.18),inset 0 -1px rgba(16,45,33,.12)!important;
-}
-.site main>.hero.hero-product-led.hero-carousel .hero-visual:after{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  z-index:3!important;
-  top:12px!important;
-  right:12px!important;
-  width:42px!important;
-  height:42px!important;
-  border-top:1px solid rgba(255,250,240,.48)!important;
-  border-right:1px solid rgba(255,250,240,.48)!important;
-  pointer-events:none!important;
-  background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,0))!important;
-}
-.site main>.hero.hero-product-led.hero-carousel .hero-shade{
-  background:transparent!important;
-  opacity:1!important;
-}
-@media(max-width:767px){
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual{
-    left:50%!important;
-    width:100vw!important;
-    height:54%!important;
-    border-radius:0!important;
-    border-left:0!important;
-    border-right:0!important;
-    box-shadow:inset 0 1px rgba(255,255,255,.16),inset 0 -1px rgba(197,165,104,.32)!important;
-    transform:translateX(-50%)!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{
-    inset:0!important;
-    width:100%!important;
-    height:100%!important;
-    object-fit:cover!important;
-    object-position:center center!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual:before{
-    border:0!important;
-    border-top:1px solid rgba(255,255,255,.20)!important;
-    border-bottom:1px solid rgba(197,165,104,.24)!important;
-    background:linear-gradient(180deg,rgba(255,255,255,.07),transparent 22%,transparent 78%,rgba(16,45,33,.10))!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual:after{
-    top:9px!important;right:10px!important;width:28px!important;height:28px!important;
-  }
-}
-@media(min-width:768px) and (max-width:1100px){
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual{
-    width:100vw!important;
-    border-radius:0!important;
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual{transition:none!important}
-}
+@media(max-width:767px){}
+@media(min-width:768px) and (max-width:1100px){}
+@media(prefers-reduced-motion:reduce){}
 
 
 /* RAIFAORA signature footer — luxury editorial hierarchy, responsive grid */
@@ -923,19 +581,13 @@ body{
 @media(prefers-reduced-motion:reduce){
  .site main .product-card,.site main .category-card{transition:none!important}
 }
-@media(max-width:900px){
-}
-@media(max-width:390px){
-}
-@media(max-width:900px){
-}
-@media(max-width:390px){
-}
+@media(max-width:900px){}
+@media(max-width:390px){}
+@media(max-width:900px){}
+@media(max-width:390px){}
 @media(prefers-reduced-motion:reduce){}
-@media(max-width:900px){
-}
-@media(prefers-reduced-transparency:reduce){
-}
+@media(max-width:900px){}
+@media(prefers-reduced-transparency:reduce){}
 @media(max-width:900px){}
 @media(max-width:390px){}
 @media(prefers-reduced-motion:reduce){}
@@ -1077,11 +729,7 @@ body{
   .hero-product-led.hero-carousel .light-link{font-size:6px!important}
   .hero-product-led.hero-carousel .hero-carousel-controls{bottom:9px!important}
 }
-@media (max-width:390px){
-  .hero-product-led.hero-carousel{
-    height:400px!important;min-height:400px!important;max-height:400px!important;
-  }
-}
+@media (max-width:390px){}
 
 
 /* Mobile hero CTA visibility — fit copy and both collection actions above nav */
@@ -1125,119 +773,21 @@ body{
   }
   .hero-product-led.hero-carousel .hero-carousel-controls{bottom:7px!important}
 }
-@media(max-width:390px){
-  .hero-product-led.hero-carousel{
-    height:380px!important;min-height:380px!important;max-height:380px!important;
-  }
-  .hero-product-led.hero-carousel .hero-content{bottom:51px!important}
-  .hero-product-led.hero-carousel h1{font-size:27px!important}
-}
+@media(max-width:390px){}
 
 
 /* Responsive integrity pass — final hero, viewport and navigation rules */
 html,body,#root{max-width:100%;overflow-x:clip}
 .site{width:100%;max-width:100%;min-width:0;overflow-x:clip!important}
 .site main{min-width:0;max-width:100%}
-.site main>.hero.hero-product-led.hero-carousel{width:100%;max-width:100%;box-sizing:border-box}
-.site main>.hero.hero-product-led.hero-carousel .hero-content{box-sizing:border-box;min-width:0}
-.site main>.hero.hero-product-led.hero-carousel .hero-content h1{overflow-wrap:normal;word-break:normal}
-.site main>.hero.hero-product-led.hero-carousel .hero-content p{overflow-wrap:anywhere}
-.site main>.hero.hero-product-led.hero-carousel .hero-buttons{min-width:0}
-.site main>.hero.hero-product-led.hero-carousel .hero-buttons a{max-width:100%;min-width:0}
-.site main>.hero.hero-product-led.hero-carousel .hero-carousel-controls{box-sizing:border-box;min-width:0}
-.site main>.hero.hero-product-led.hero-carousel .hero-progress{min-width:0}
-.site main>.hero.hero-product-led.hero-carousel .hero-arrows{flex:0 0 auto}
 
-@media(min-width:1200px){
-  .site main>.hero.hero-product-led.hero-carousel{
-    height:clamp(600px,48vw,720px)!important;
-    min-height:600px!important;max-height:720px!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-content{
-    left:max(6vw,calc((100vw - 1320px)/2))!important;
-    right:auto!important;top:50%!important;bottom:auto!important;
-    transform:translateY(-50%)!important;width:min(540px,44%)!important;
-    max-width:540px!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual{inset:0!important;width:100%!important;height:100%!important}
-}
-@media(min-width:768px) and (max-width:1199px){
-  .site main>.hero.hero-product-led.hero-carousel{
-    height:clamp(540px,58vw,650px)!important;
-    min-height:540px!important;max-height:650px!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-content{
-    left:5%!important;right:5%!important;top:50%!important;bottom:auto!important;
-    transform:translateY(-50%)!important;width:min(490px,52%)!important;
-    max-width:490px!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-content h1{
-    font-size:clamp(38px,4.7vw,58px)!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual{inset:0!important;width:100%!important;height:100%!important}
-  .site main>.hero.hero-product-led.hero-carousel .hero-buttons{flex-wrap:wrap!important}
-}
+@media(min-width:1200px){}
+@media(min-width:768px) and (max-width:1199px){}
 @media(max-width:767px){
-  .site main>.hero.hero-product-led.hero-carousel{
-    height:clamp(540px,145vw,620px)!important;
-    min-height:540px!important;max-height:620px!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual{
-    inset:0 0 auto!important;width:100%!important;height:43%!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-visual .hero-img{
-    width:100%!important;height:100%!important;object-fit:cover!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-shade{
-    background:linear-gradient(180deg,rgba(16,45,33,0) 0%,rgba(16,45,33,.06) 30%,#102d21 44%,#102d21 100%)!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-content{
-    left:18px!important;right:18px!important;top:auto!important;bottom:60px!important;
-    transform:none!important;width:auto!important;max-width:none!important;
-    padding:0!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-content h1{
-    font-size:clamp(31px,8vw,42px)!important;line-height:1.04!important;
-    margin:8px 0 9px!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-content p{
-    max-width:100%!important;font-size:clamp(10px,2.8vw,12px)!important;
-    line-height:1.55!important;margin:0!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-buttons{
-    display:flex!important;flex-wrap:wrap!important;align-items:center!important;
-    gap:9px 14px!important;margin-top:14px!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-buttons .btn.gold{
-    display:inline-flex!important;min-height:38px!important;
-    padding:0 13px!important;font-size:7px!important;white-space:nowrap!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-buttons .light-link{
-    display:inline-flex!important;font-size:8px!important;white-space:nowrap!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-carousel-controls{
-    left:16px!important;right:16px!important;top:auto!important;bottom:8px!important;
-    width:auto!important;
-  }
   .mobile-bottom-nav{min-height:68px!important}
 }
-@media(max-width:390px){
-  .site main>.hero.hero-product-led.hero-carousel{
-    height:560px!important;min-height:560px!important;max-height:560px!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-content{
-    left:15px!important;right:15px!important;bottom:57px!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-content h1{
-    font-size:30px!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-buttons{gap:8px!important}
-}
-@media(prefers-reduced-motion:reduce){
-  .site main>.hero.hero-product-led.hero-carousel *,
-  .site main>.hero.hero-product-led.hero-carousel *:before,
-  .site main>.hero.hero-product-led.hero-carousel *:after{animation:none!important;transition:none!important}
-}
+@media(max-width:390px){}
+@media(prefers-reduced-motion:reduce){}
 
 
 /* Root-cause repair: mobile hero image was constrained/contained by legacy rules. */
@@ -1319,14 +869,7 @@ html,body,#root{max-width:100%;overflow-x:clip}
     width:auto!important;z-index:5!important;
   }
 }
-@media(max-width:390px){
-  .site main>.hero.hero-product-led.hero-carousel{
-    height:580px!important;min-height:580px!important;max-height:580px!important;
-  }
-  .site main>.hero.hero-product-led.hero-carousel .hero-content{
-    left:15px!important;right:15px!important;bottom:64px!important;
-  }
-}
+@media(max-width:390px){}
 
 
 /* Definitive mobile media frame: escape inherited half-column sizing. */
