@@ -1489,3 +1489,96 @@ html,body,#root{max-width:100%;overflow-x:clip}
 @media(max-width:390px){
   .site>.top-trust-bar .top-trust-icon svg{width:20px!important;height:20px!important}
 }
+
+
+/* RAIFAORA header refresh — single-line bilingual promise + deep luxury palette.
+   Keeps existing header geometry and responsive sizing; visual treatment only. */
+.site>.announcement{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:clamp(7px,1.1vw,16px)!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  white-space:nowrap!important;
+  background:linear-gradient(105deg,#0a2b20 0%,#173d2b 48%,#0b3024 100%)!important;
+  color:#f4e8c7!important;
+  border-bottom:1px solid rgba(197,165,104,.52)!important;
+  letter-spacing:clamp(.35px,.11vw,1.25px)!important;
+}
+.site>.announcement .announcement-en,
+.site>.announcement .announcement-bn{
+  display:block!important;
+  flex:0 1 auto!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+  color:#f5e9c9!important;
+  line-height:1.15!important;
+  text-align:center!important;
+  text-shadow:0 1px 8px rgba(0,0,0,.16)!important;
+}
+.site>.announcement .announcement-en{
+  font-size:clamp(6px,.68vw,9px)!important;
+  letter-spacing:clamp(.35px,.13vw,1.55px)!important;
+  font-weight:700!important;
+}
+.site>.announcement .announcement-bn{
+  font-size:clamp(8px,.82vw,11px)!important;
+  letter-spacing:0!important;
+  font-weight:600!important;
+}
+.site>.announcement>i{
+  display:block!important;
+  flex:0 0 5px!important;
+  width:5px!important;height:5px!important;
+  margin:0!important;border-radius:50%!important;
+  background:#d9bb75!important;
+  box-shadow:0 0 9px rgba(217,187,117,.5)!important;
+}
+.site>.premium-header{
+  background:
+    radial-gradient(ellipse at 14% 0%,rgba(255,255,255,.12),transparent 42%),
+    linear-gradient(112deg,#173d2b 0%,#214b36 48%,#102f23 100%)!important;
+  border-bottom:1px solid rgba(197,165,104,.58)!important;
+  box-shadow:0 10px 30px rgba(7,31,22,.16),inset 0 1px rgba(255,255,255,.12)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(155%)!important;
+  backdrop-filter:blur(24px) saturate(155%)!important;
+}
+.site>.premium-header .brand-name{
+  color:#fff8e8!important;
+  text-shadow:0 1px 10px rgba(0,0,0,.15)!important;
+}
+.site>.premium-header .brand-name small{color:#d8c69a!important}
+.site>.premium-header .nav a{color:#f4ecd9!important}
+.site>.premium-header .nav a:hover{color:#e2c47e!important}
+.site>.premium-header .language-switch{
+  background:rgba(255,250,235,.94)!important;
+  border:1px solid rgba(220,194,137,.9)!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.9)!important;
+}
+.site>.premium-header .language-switch span{color:#536052!important}
+.site>.premium-header .language-switch span.selected{
+  background:linear-gradient(145deg,#1c4a34,#0e3023)!important;
+  color:#fff9e9!important;
+  box-shadow:0 2px 7px rgba(10,39,28,.2)!important;
+}
+.site>.premium-header .language-switch i{background:rgba(151,126,75,.38)!important}
+.site>.premium-header .wishlist-action{
+  color:#173d2b!important;
+  background:linear-gradient(145deg,#fffdf7,#eee6d2)!important;
+  border:1px solid rgba(220,194,137,.9)!important;
+  box-shadow:0 4px 14px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.95)!important;
+}
+@media(max-width:640px){
+  .site>.announcement{gap:5px!important;letter-spacing:0!important}
+  .site>.announcement .announcement-en{font-size:6px!important;letter-spacing:.35px!important}
+  .site>.announcement .announcement-bn{font-size:8px!important}
+  .site>.announcement>i{flex-basis:4px!important;width:4px!important;height:4px!important}
+}
+@media(max-width:380px){
+  .site>.announcement{gap:3px!important}
+  .site>.announcement .announcement-en{font-size:5.5px!important;letter-spacing:.15px!important}
+  .site>.announcement .announcement-bn{font-size:7px!important}
+}
