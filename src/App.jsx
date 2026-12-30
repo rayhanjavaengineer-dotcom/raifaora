@@ -705,22 +705,22 @@ function App() {
     <section className="top-trust-bar" aria-label={bn?"RAIFAORA-এর সেবাসমূহ":"The RAIFAORA service experience"}>
       <div className="top-trust-inner">
         <div className="top-trust-item">
-          <span className="top-trust-icon trust-icon-delivery"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M7 20h30v23H7z"/><path d="M37 27h10l10 10v6H37z"/><path d="M43 28v9h13"/><circle cx="19" cy="47" r="5"/><circle cx="47" cy="47" r="5"/><path d="M24 47h18M12 14h18M12 9h11"/><path d="M8 34h25" opacity=".55"/></svg><i>01</i></span>
+          <span className="top-trust-icon trust-icon-delivery"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M6 20h31v24H6z"/><path d="M37 27h10l11 10v7H37z"/><path d="M44 28v9h13"/><circle cx="19" cy="47" r="5"/><circle cx="47" cy="47" r="5"/><path d="M24 47h18M12 14h17"/><path d="M10 9h11M8 34h25"/><path d="m48 12 3 3 6-7" strokeWidth="2.4"/></svg><i>01</i></span>
           <span className="top-trust-copy"><em>{bn?"ডেলিভারি":"DELIVERY"}</em><b>{bn?"সারা দেশে ডেলিভারি":"Nationwide Delivery"}</b><small>{bn?"বাংলাদেশজুড়ে":"Across Bangladesh"}</small></span>
         </div>
         <span className="top-trust-divider" aria-hidden="true"></span>
         <div className="top-trust-item">
-          <span className="top-trust-icon trust-icon-care"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 6 51 13v15c0 13-7.5 22-19 29C20.5 50 13 41 13 28V13z"/><path d="M23 30v-6a9 9 0 0 1 18 0v6"/><rect x="20" y="29" width="24" height="18" rx="3"/><circle cx="32" cy="36" r="2.5"/><path d="M32 39v4M27 17h10"/></svg><i>02</i></span>
+          <span className="top-trust-icon trust-icon-care"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 5 52 13v15c0 14-8 23-20 30C20 51 12 42 12 28V13z"/><rect x="20" y="29" width="24" height="18" rx="4"/><path d="M24 29v-6a8 8 0 0 1 16 0v6"/><circle cx="32" cy="36" r="2.5"/><path d="M32 39v4M44 14l3 3 5-6"/></svg><i>02</i></span>
           <span className="top-trust-copy"><em>{bn?"গ্রাহকসেবা":"CUSTOMER CARE"}</em><b>{bn?"নিরাপদ অর্ডার তথ্য":"Secure Order Details"}</b><small>{bn?"গ্রাহককে অগ্রাধিকার":"Customer-first service"}</small></span>
         </div>
         <span className="top-trust-divider" aria-hidden="true"></span>
         <div className="top-trust-item">
-          <span className="top-trust-icon trust-icon-living"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="m7 28 25-20 25 20"/><path d="M13 27v29h38V27"/><path d="M25 56V39h14v17"/><path d="M19 33h7v7h-7zM38 33h7v7h-7z"/><path d="M9 56h46M32 8v8"/></svg><i>03</i></span>
+          <span className="top-trust-icon trust-icon-living"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="m6 28 26-21 26 21"/><path d="M13 26v30h38V26"/><path d="M25 56V39h14v17"/><path d="M18 32h8v8h-8zM38 32h8v8h-8z"/><path d="M9 56h46"/><path d="m47 8 1.5 4.5L53 14l-4.5 1.5L47 20l-1.5-4.5L41 14l4.5-1.5z"/></svg><i>03</i></span>
           <span className="top-trust-copy"><em>{bn?"দৈনন্দিন জীবন":"LIFESTYLE"}</em><b>{bn?"দৈনন্দিন জীবনের জন্য":"Made for Living"}</b><small>{bn?"প্রতিদিনের প্রয়োজনীয় পণ্য":"Everyday essentials"}</small></span>
         </div>
         <span className="top-trust-divider" aria-hidden="true"></span>
         <div className="top-trust-item">
-          <span className="top-trust-icon trust-icon-support"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 34v-7a22 22 0 0 1 44 0v7"/><path d="M10 32h10v17h-5a5 5 0 0 1-5-5zM54 32H44v17h5a5 5 0 0 0 5-5z"/><path d="M44 49c-3 6-9 9-17 9h-3"/><rect x="19" y="53" width="10" height="6" rx="3"/><path d="M25 16q7-5 14 0"/></svg><i>04</i></span>
+          <span className="top-trust-icon trust-icon-support"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M9 34v-7a23 23 0 0 1 46 0v7"/><path d="M9 31h11v18h-6a5 5 0 0 1-5-5zM55 31H44v18h6a5 5 0 0 0 5-5z"/><path d="M44 49c-3 7-9 10-18 10h-3"/><rect x="18" y="53" width="11" height="7" rx="3"/><path d="M26 15q6-5 12 0M45 9l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></svg><i>04</i></span>
           <span className="top-trust-copy"><em>{bn?"সহায়তা":"WE ARE HERE"}</em><b>{bn?"সহায়তায় পাশে আছি":"Here to Help"}</b><small>{bn?"বন্ধুত্বপূর্ণ গ্রাহকসেবা":"Friendly support"}</small></span>
         </div>
       </div>
