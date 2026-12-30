@@ -1166,3 +1166,28 @@ html,body,#root{max-width:100%;overflow-x:clip}
     left:15px!important;right:15px!important;
   }
 }
+
+
+/* Tighten only the mobile hero's trailing space after the copy. */
+@media(max-width:767px){
+  .site main>.hero.hero-product-led.hero-carousel{
+    height:450px!important;
+    min-height:450px!important;
+    max-height:450px!important;
+    padding-bottom:0!important;
+    box-sizing:border-box!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{
+    top:clamp(300px,85vw,320px)!important;
+  }
+}
+@media(max-width:390px){
+  .site main>.hero.hero-product-led.hero-carousel{
+    height:460px!important;
+    min-height:460px!important;
+    max-height:460px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{
+    top:clamp(295px,84vw,315px)!important;
+  }
+}
