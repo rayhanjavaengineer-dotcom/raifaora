@@ -1566,3 +1566,44 @@ img{max-width:100%;height:auto}
   .wishlist-panel .empty-cart{padding:24px 16px 22px!important}
   .wishlist-panel .empty-cart h3{font-size:20px!important}
 }
+
+
+/* Wishlist heading clearance: keep the eyebrow fully inside the panel header. */
+.shop-overlay>.wishlist-panel .wishlist-panel-head{
+  box-sizing:border-box!important;
+  min-height:88px!important;
+  height:auto!important;
+  padding:16px 18px 14px!important;
+  align-items:center!important;
+  overflow:visible!important;
+}
+.shop-overlay>.wishlist-panel .wishlist-panel-head>div{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:flex-start!important;
+  gap:4px!important;
+  min-height:0!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+.shop-overlay>.wishlist-panel .wishlist-panel-head .eyebrow{
+  display:block!important;
+  position:static!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:1.5!important;
+  min-height:12px!important;
+  overflow:visible!important;
+  transform:none!important;
+}
+.shop-overlay>.wishlist-panel .wishlist-panel-head h2{
+  margin:0!important;
+  line-height:1.15!important;
+}
+@media(max-width:640px){
+  .shop-overlay>.wishlist-panel .wishlist-panel-head{
+    min-height:82px!important;
+    padding:14px 15px 12px!important;
+  }
+}
