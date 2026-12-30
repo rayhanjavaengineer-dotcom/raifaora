@@ -1639,3 +1639,61 @@ img{max-width:100%;height:auto}
     padding:12px 15px!important;
   }
 }
+
+
+/* Root fix for Wishlist title clipping: give the heading a real line box and top inset. */
+.shop-overlay>.wishlist-panel>.wishlist-panel-head{
+  display:flex!important;
+  box-sizing:border-box!important;
+  height:auto!important;
+  min-height:94px!important;
+  padding:22px 20px 18px!important;
+  align-items:center!important;
+  overflow:visible!important;
+  contain:none!important;
+}
+.shop-overlay>.wishlist-panel>.wishlist-panel-head>div{
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  flex-direction:column!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  height:auto!important;
+  overflow:visible!important;
+  padding:0!important;
+  margin:0!important;
+  transform:none!important;
+}
+.shop-overlay>.wishlist-panel>.wishlist-panel-head .eyebrow{
+  display:none!important;
+}
+.shop-overlay>.wishlist-panel>.wishlist-panel-head h2{
+  display:block!important;
+  position:static!important;
+  box-sizing:content-box!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:5px 0 3px!important;
+  line-height:1.38!important;
+  overflow:visible!important;
+  transform:none!important;
+  clip-path:none!important;
+}
+.shop-overlay>.wishlist-panel>.wishlist-panel-head .wishlist-close-btn{
+  align-self:center!important;
+  margin:0!important;
+  transform:none!important;
+}
+@media(max-width:640px){
+  .shop-overlay>.wishlist-panel>.wishlist-panel-head{
+    min-height:88px!important;
+    padding:19px 16px 15px!important;
+  }
+  .shop-overlay>.wishlist-panel>.wishlist-panel-head h2{
+    padding-top:6px!important;
+    padding-bottom:4px!important;
+    line-height:1.4!important;
+  }
+}
