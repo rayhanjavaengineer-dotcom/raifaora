@@ -1128,3 +1128,41 @@ html,body,#root{max-width:100%;overflow-x:clip}
     transform:translateY(-34%)!important;
   }
 }
+
+
+/* Mobile hero copy follows the photo directly; retain the existing glass fade. */
+@media(max-width:767px){
+  .site main>.hero.hero-product-led.hero-carousel{
+    height:clamp(535px,142vw,585px)!important;
+    min-height:535px!important;max-height:585px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-visual{
+    height:clamp(290px,82vw,322px)!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-shade{
+    background:linear-gradient(180deg,
+      rgba(5,27,20,0) 0%,
+      rgba(5,27,20,.02) 48%,
+      rgba(5,27,20,.42) 56%,
+      rgba(11,48,37,.94) 63%,
+      #0b3025 72%,
+      #0b3025 100%)!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{
+    top:clamp(305px,85vw,340px)!important;
+    bottom:auto!important;
+    left:20px!important;right:20px!important;
+    transform:none!important;
+    width:auto!important;max-width:none!important;
+  }
+}
+@media(max-width:390px){
+  .site main>.hero.hero-product-led.hero-carousel{
+    height:clamp(525px,145vw,565px)!important;
+    min-height:525px!important;max-height:565px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{
+    top:clamp(300px,85vw,330px)!important;
+    left:15px!important;right:15px!important;
+  }
+}
