@@ -705,22 +705,22 @@ function App() {
     <section className="top-trust-bar" aria-label={bn?"RAIFAORA-এর সেবাসমূহ":"The RAIFAORA service experience"}>
       <div className="top-trust-inner">
         <div className="top-trust-item">
-          <span className="top-trust-icon trust-icon-delivery"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 18h31v25H8z"/><path d="M39 26h9l9 10v7H39z"/><path d="M44 27v9h12M14 12h20M14 7h13"/><circle cx="20" cy="46" r="5"/><circle cx="47" cy="46" r="5"/><path d="M25 46h17M8 36h31"/></svg><i>01</i></span>
+          <span className="top-trust-icon trust-icon-delivery"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M7 20h30v23H7z"/><path d="M37 27h10l10 10v6H37z"/><path d="M43 28v9h13"/><circle cx="19" cy="47" r="5"/><circle cx="47" cy="47" r="5"/><path d="M24 47h18M12 14h18M12 9h11"/><path d="M8 34h25" opacity=".55"/></svg><i>01</i></span>
           <span className="top-trust-copy"><em>{bn?"ডেলিভারি":"DELIVERY"}</em><b>{bn?"সারা দেশে ডেলিভারি":"Nationwide Delivery"}</b><small>{bn?"বাংলাদেশজুড়ে":"Across Bangladesh"}</small></span>
         </div>
         <span className="top-trust-divider" aria-hidden="true"></span>
         <div className="top-trust-item">
-          <span className="top-trust-icon trust-icon-care"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 7 51 14v14c0 13-8 22-19 29C21 50 13 41 13 28V14z"/><path d="M24 30v-5a8 8 0 0 1 16 0v5"/><rect x="21" y="29" width="22" height="17" rx="3"/><circle cx="32" cy="36" r="2"/><path d="M32 38v4"/></svg><i>02</i></span>
+          <span className="top-trust-icon trust-icon-care"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 6 51 13v15c0 13-7.5 22-19 29C20.5 50 13 41 13 28V13z"/><path d="M23 30v-6a9 9 0 0 1 18 0v6"/><rect x="20" y="29" width="24" height="18" rx="3"/><circle cx="32" cy="36" r="2.5"/><path d="M32 39v4M27 17h10"/></svg><i>02</i></span>
           <span className="top-trust-copy"><em>{bn?"গ্রাহকসেবা":"CUSTOMER CARE"}</em><b>{bn?"নিরাপদ অর্ডার তথ্য":"Secure Order Details"}</b><small>{bn?"গ্রাহককে অগ্রাধিকার":"Customer-first service"}</small></span>
         </div>
         <span className="top-trust-divider" aria-hidden="true"></span>
         <div className="top-trust-item">
-          <span className="top-trust-icon trust-icon-living"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="m7 29 25-20 25 20"/><path d="M14 27v29h36V27M27 56V39h10v17"/><path d="M20 32h7v7h-7zM38 32h7v7h-7z"/><path d="M9 56h46"/></svg><i>03</i></span>
+          <span className="top-trust-icon trust-icon-living"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="m7 28 25-20 25 20"/><path d="M13 27v29h38V27"/><path d="M25 56V39h14v17"/><path d="M19 33h7v7h-7zM38 33h7v7h-7z"/><path d="M9 56h46M32 8v8"/></svg><i>03</i></span>
           <span className="top-trust-copy"><em>{bn?"দৈনন্দিন জীবন":"LIFESTYLE"}</em><b>{bn?"দৈনন্দিন জীবনের জন্য":"Made for Living"}</b><small>{bn?"প্রতিদিনের প্রয়োজনীয় পণ্য":"Everyday essentials"}</small></span>
         </div>
         <span className="top-trust-divider" aria-hidden="true"></span>
         <div className="top-trust-item">
-          <span className="top-trust-icon trust-icon-support"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M11 34v-6a21 21 0 0 1 42 0v6"/><path d="M11 32h9v16h-5a4 4 0 0 1-4-4zM53 32h-9v16h5a4 4 0 0 0 4-4z"/><path d="M44 49c-3 5-8 7-15 7h-4"/><rect x="20" y="52" width="9" height="6" rx="3"/></svg><i>04</i></span>
+          <span className="top-trust-icon trust-icon-support"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M10 34v-7a22 22 0 0 1 44 0v7"/><path d="M10 32h10v17h-5a5 5 0 0 1-5-5zM54 32H44v17h5a5 5 0 0 0 5-5z"/><path d="M44 49c-3 6-9 9-17 9h-3"/><rect x="19" y="53" width="10" height="6" rx="3"/><path d="M25 16q7-5 14 0"/></svg><i>04</i></span>
           <span className="top-trust-copy"><em>{bn?"সহায়তা":"WE ARE HERE"}</em><b>{bn?"সহায়তায় পাশে আছি":"Here to Help"}</b><small>{bn?"বন্ধুত্বপূর্ণ গ্রাহকসেবা":"Friendly support"}</small></span>
         </div>
       </div>
