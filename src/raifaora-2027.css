@@ -1103,3 +1103,28 @@ html,body,#root{max-width:100%;overflow-x:clip}
     bottom:24px!important;
   }
 }
+
+
+/* Hero composition: lift editorial copy and reduce unused desktop vertical space. */
+@media(min-width:768px){
+  .site main>.hero.hero-product-led.hero-carousel{
+    height:clamp(520px,44vw,680px)!important;
+    min-height:520px!important;
+    max-height:680px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{
+    top:36%!important;
+    transform:translateY(-36%)!important;
+  }
+}
+@media(min-width:768px) and (max-width:1100px){
+  .site main>.hero.hero-product-led.hero-carousel{
+    height:clamp(480px,52vw,570px)!important;
+    min-height:480px!important;
+    max-height:570px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{
+    top:34%!important;
+    transform:translateY(-34%)!important;
+  }
+}
