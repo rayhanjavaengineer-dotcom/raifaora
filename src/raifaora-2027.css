@@ -1255,3 +1255,122 @@ html,body,#root{max-width:100%;overflow-x:clip}
   }
   .site>.top-trust-bar{padding:16px max(64px,calc((100vw - 1440px)/2))!important}
 }
+
+
+/* Premium high-contrast editorial sections: offers, best sellers and categories.
+   Color/contrast only — no mobile geometry or spacing changes. */
+.site main>.section.offers-section,
+.site main>.section.bestseller-section{
+  background:
+    radial-gradient(ellipse at 94% 0%,rgba(197,165,104,.16),transparent 34%),
+    linear-gradient(145deg,#fffdf7 0%,#f3efe4 100%)!important;
+  color:#173d2b!important;
+  border:1px solid rgba(174,145,83,.5)!important;
+  box-shadow:0 18px 44px rgba(23,61,43,.09),inset 0 1px rgba(255,255,255,.95)!important;
+}
+.site main>.section.offers-section:before,
+.site main>.section.bestseller-section:before{
+  opacity:.2!important;
+  background:repeating-linear-gradient(135deg,transparent 0 28px,rgba(150,120,70,.045) 29px,transparent 30px)!important;
+}
+.site main>.section.offers-section .section-head,
+.site main>.section.bestseller-section .section-head{
+  border-bottom:1px solid rgba(125,103,61,.28)!important;
+}
+.site main>.section.offers-section .section-head .eyebrow,
+.site main>.section.bestseller-section .section-head .eyebrow{
+  color:#79602f!important;
+  text-shadow:none!important;
+}
+.site main>.section.offers-section .section-head h2,
+.site main>.section.bestseller-section .section-head h2{
+  color:#173d2b!important;
+  text-shadow:none!important;
+}
+.site main>.section.offers-section .section-head h2 em,
+.site main>.section.bestseller-section .section-head h2 em{
+  color:#a27d35!important;
+}
+.site main>.section.offers-section .section-head p,
+.site main>.section.bestseller-section .section-head p{
+  color:#46564b!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+.site main>.section.offers-section .section-head>.text-link,
+.site main>.section.bestseller-section .section-head>.text-link{
+  color:#173d2b!important;
+  border-color:#a98a4b!important;
+}
+.site main>.section.offers-section .offer-mark{
+  background:#173d2b!important;
+  color:#fff9e9!important;
+  border-color:#c5a568!important;
+  box-shadow:0 5px 15px rgba(23,61,43,.12)!important;
+}
+.site main>.section.offers-section .product-card,
+.site main>.section.bestseller-section .product-card{
+  background:#fffefa!important;
+  border:1px solid rgba(169,138,75,.38)!important;
+  box-shadow:0 8px 24px rgba(23,61,43,.09)!important;
+}
+.site main>.section.offers-section .product-info,
+.site main>.section.bestseller-section .product-info{
+  background:#fffefa!important;
+}
+.site main>.section.offers-section .product-info h3,
+.site main>.section.bestseller-section .product-info h3,
+.site main>.section.offers-section .product-info .price,
+.site main>.section.bestseller-section .product-info .price{
+  color:#173d2b!important;
+}
+.site main>.section.offers-section .product-info .product-category,
+.site main>.section.bestseller-section .product-info .product-category,
+.site main>.section.offers-section .product-info .product-desc,
+.site main>.section.bestseller-section .product-info .product-desc{
+  color:#59665c!important;
+  opacity:1!important;
+}
+.site main>.section.categories{
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(197,165,104,.13),transparent 32%),
+    linear-gradient(145deg,#fffdf8 0%,#f1eee4 100%)!important;
+  color:#173d2b!important;
+}
+.site main>.section.categories .section-head .eyebrow{
+  color:#806632!important;
+  opacity:1!important;
+}
+.site main>.section.categories .section-head h2{
+  color:#173d2b!important;
+  text-shadow:none!important;
+}
+.site main>.section.categories .section-head h2 em{
+  color:#a27d35!important;
+}
+.site main>.section.categories .section-head p{
+  color:#4e5b51!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+.site main>.section.categories .section-head>.text-link{
+  color:#173d2b!important;
+}
+.site main>.section.categories .category-card-led .category-overlay{
+  background:linear-gradient(180deg,rgba(7,31,23,.05) 0%,rgba(7,31,23,.28) 34%,rgba(7,31,23,.91) 100%)!important;
+  color:#fffdf6!important;
+}
+.site main>.section.categories .category-card-led .category-overlay span,
+.site main>.section.categories .category-card-led .category-overlay b{
+  color:#f0d994!important;
+  opacity:1!important;
+}
+.site main>.section.categories .category-card-led .category-overlay h3{
+  color:#fffdf6!important;
+  text-shadow:0 2px 12px rgba(0,0,0,.32)!important;
+}
+.site main>.section.categories .category-card-led .category-overlay p{
+  color:#f7f4eb!important;
+  opacity:1!important;
+  text-shadow:0 1px 8px rgba(0,0,0,.35)!important;
+}
