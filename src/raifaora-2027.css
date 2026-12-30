@@ -1374,3 +1374,74 @@ html,body,#root{max-width:100%;overflow-x:clip}
   opacity:1!important;
   text-shadow:0 1px 8px rgba(0,0,0,.35)!important;
 }
+
+
+/* Water-glass Trust Bar — visual surface and icon finish only.
+   Existing responsive dimensions and spacing remain untouched. */
+.site>.top-trust-bar{
+  background:
+    radial-gradient(ellipse at 14% -18%,rgba(255,255,255,.68),transparent 42%),
+    radial-gradient(ellipse at 88% 120%,rgba(197,220,204,.24),transparent 46%),
+    linear-gradient(118deg,rgba(255,255,255,.24),rgba(235,245,239,.12) 48%,rgba(255,255,255,.22))!important;
+  border-top:1px solid rgba(255,255,255,.86)!important;
+  border-bottom:1px solid rgba(175,151,103,.34)!important;
+  box-shadow:0 16px 44px rgba(15,52,38,.08),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.28)!important;
+  -webkit-backdrop-filter:blur(42px) saturate(205%) brightness(1.08)!important;
+  backdrop-filter:blur(42px) saturate(205%) brightness(1.08)!important;
+}
+.site>.top-trust-bar:before{
+  opacity:1!important;
+  background:
+    linear-gradient(112deg,rgba(255,255,255,.24),transparent 34%,rgba(255,255,255,.12) 68%,transparent),
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.34),transparent 58%)!important;
+}
+.site>.top-trust-bar .top-trust-item{
+  background:
+    linear-gradient(138deg,rgba(255,255,255,.43),rgba(255,255,255,.19) 48%,rgba(231,242,235,.22))!important;
+  border:1px solid rgba(255,255,255,.88)!important;
+  box-shadow:
+    0 12px 30px rgba(14,52,37,.075),
+    inset 0 1px 0 rgba(255,255,255,.98),
+    inset 0 -1px 0 rgba(255,255,255,.34)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(190%)!important;
+  backdrop-filter:blur(28px) saturate(190%)!important;
+}
+.site>.top-trust-bar .top-trust-icon{
+  background:
+    radial-gradient(circle at 28% 18%,rgba(255,255,255,1),rgba(255,255,255,.83) 42%,rgba(225,235,225,.55) 100%)!important;
+  border:1px solid rgba(167,143,91,.66)!important;
+  box-shadow:
+    0 8px 22px rgba(20,54,39,.12),
+    inset 0 2px 5px rgba(255,255,255,.98),
+    inset 0 -5px 11px rgba(147,124,76,.13)!important;
+}
+.site>.top-trust-bar .top-trust-icon:before{
+  border-color:rgba(167,143,91,.5)!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9)!important;
+}
+.site>.top-trust-bar .top-trust-icon:after{
+  background:linear-gradient(145deg,#e4d19a,#aa8746)!important;
+  box-shadow:0 1px 4px rgba(83,65,29,.2)!important;
+}
+.site>.top-trust-bar .top-trust-icon svg{
+  stroke:#173d2b!important;
+  stroke-width:1.65!important;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))!important;
+}
+.site>.top-trust-bar .top-trust-icon i{
+  background:linear-gradient(145deg,#1d5039,#0d3023)!important;
+  border-color:rgba(255,255,255,.95)!important;
+  box-shadow:0 3px 9px rgba(13,48,35,.2)!important;
+}
+@media(prefers-reduced-transparency:reduce){
+  .site>.top-trust-bar{
+    background:#edf1e9!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  .site>.top-trust-bar .top-trust-item{
+    background:#f8f8f2!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+}
