@@ -1607,3 +1607,35 @@ img{max-width:100%;height:auto}
     padding:14px 15px 12px!important;
   }
 }
+
+
+/* Final Wishlist header cleanup: remove clipped micro-label, center the title cleanly. */
+.shop-overlay>.wishlist-panel .wishlist-panel-head{
+  min-height:76px!important;
+  height:auto!important;
+  padding:14px 18px!important;
+  align-items:center!important;
+}
+.shop-overlay>.wishlist-panel .wishlist-panel-head>div{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:flex-start!important;
+  padding:0!important;
+  margin:0!important;
+}
+.shop-overlay>.wishlist-panel .wishlist-panel-head .eyebrow{
+  display:none!important;
+}
+.shop-overlay>.wishlist-panel .wishlist-panel-head h2{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:1.2!important;
+}
+@media(max-width:640px){
+  .shop-overlay>.wishlist-panel .wishlist-panel-head{
+    min-height:72px!important;
+    padding:12px 15px!important;
+  }
+}
