@@ -1582,3 +1582,56 @@ html,body,#root{max-width:100%;overflow-x:clip}
   .site>.announcement .announcement-en{font-size:5.5px!important;letter-spacing:.15px!important}
   .site>.announcement .announcement-bn{font-size:7px!important}
 }
+
+
+/* RAIFAORA wordmark — immediate premium character-by-character entrance. */
+.site>.premium-header .brand-name{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:7px!important;
+  min-width:0!important;
+  color:#f8f1df!important;
+  text-shadow:0 2px 14px rgba(0,0,0,.16)!important;
+}
+.site>.premium-header .brand-name-text{
+  display:inline-block!important;
+  width:max-content!important;
+  max-width:100%!important;
+  white-space:nowrap!important;
+  overflow:visible!important;
+  color:transparent!important;
+  background:linear-gradient(100deg,#fff9e8 0%,#e9d39b 38%,#fffdf5 68%,#d8bd78 100%)!important;
+  background-size:220% 100%!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  clip-path:inset(0 100% 0 0)!important;
+  animation:raifaora-wordmark-reveal .78s steps(8,end) 0s both,raifaora-wordmark-sheen 2.4s ease-out .78s both!important;
+}
+.site>.premium-header .brand-name:after{
+  width:clamp(46px,5.2vw,76px)!important;
+  height:2px!important;
+  margin-top:0!important;
+  background:linear-gradient(90deg,#9d7b3c 0%,#f0d998 45%,rgba(240,217,152,0) 100%)!important;
+  box-shadow:0 1px 7px rgba(221,190,111,.22)!important;
+}
+.site>.premium-header .brand-name small{
+  color:#d9c99f!important;
+  letter-spacing:1.65px!important;
+  font-weight:600!important;
+}
+@keyframes raifaora-wordmark-reveal{
+  from{clip-path:inset(0 100% 0 0)}
+  to{clip-path:inset(0 0 0 0)}
+}
+@keyframes raifaora-wordmark-sheen{
+  from{background-position:100% 50%}
+  to{background-position:0% 50%}
+}
+@media(prefers-reduced-motion:reduce){
+  .site>.premium-header .brand-name-text{
+    animation:none!important;
+    clip-path:none!important;
+  }
+}
