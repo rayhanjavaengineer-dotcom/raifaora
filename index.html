@@ -3,16 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0B3D2E" />
+    <meta name="theme-color" content="#173D2B" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=raifaora-signature-v3" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="application-name" content="RAIFAORA Admin Control Center" />
-    <meta name="description" content="Discover thoughtfully selected kids, women’s, men’s, kitchen and bedroom essentials from RAIFAORA. Smart Shopping. Better Living." />
+    <meta name="application-name" content="RAIFAORA" />
+    <meta name="description" content="Shop thoughtfully selected fashion, kitchen, bedroom and everyday lifestyle essentials from RAIFAORA. Smart Shopping. Better Living." />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <link rel="canonical" href="https://raifaora.vercel.app/" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RAIFAORA" />
+    <meta property="og:url" content="https://raifaora.vercel.app/" />
     <meta property="og:title" content="RAIFAORA | Smart Shopping. Better Living." />
     <meta property="og:description" content="Thoughtfully selected everyday essentials for kids, women, men, kitchen and bedroom." />
     <meta name="color-scheme" content="light" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="RAIFAORA | Smart Shopping. Better Living." />
+    <meta name="twitter:description" content="Thoughtfully selected everyday essentials for better living." />
     <title>RAIFAORA | Smart Shopping. Better Living.</title>
+    <script>
+      if (window.location.pathname.replace(/\/+$/, '') === '/raifaora-control') {
+        document.querySelector('link[rel="manifest"]')?.setAttribute('href', '/raifaora-admin.webmanifest');
+        document.querySelector('meta[name="application-name"]')?.setAttribute('content', 'RAIFAORA Admin Control Center');
+        document.title = 'RAIFAORA Admin Control Center';
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
