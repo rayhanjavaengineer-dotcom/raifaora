@@ -1888,3 +1888,102 @@ html,body,#root{max-width:100%;overflow-x:clip}
     font-size:18.5px!important;letter-spacing:1.6px!important;
   }
 }
+
+
+/* Final first-viewport refinement: compact trust cards and bring collection forward. */
+@media(max-width:767px){
+  .site>.top-trust-bar{
+    padding:4px 7px!important;
+    margin:0!important;
+  }
+  .site>.top-trust-bar .top-trust-inner{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:4px!important;
+    align-items:stretch!important;
+  }
+  .site>.top-trust-bar .top-trust-divider{display:none!important}
+  .site>.top-trust-bar .top-trust-item{
+    min-height:49px!important;
+    height:49px!important;
+    padding:4px 6px!important;
+    gap:6px!important;
+    border-radius:9px 4px 9px 4px!important;
+  }
+  .site>.top-trust-bar .top-trust-icon{
+    flex:0 0 28px!important;
+    width:28px!important;height:28px!important;
+  }
+  .site>.top-trust-bar .top-trust-icon svg{
+    width:14px!important;height:14px!important;
+  }
+  .site>.top-trust-bar .top-trust-icon i{
+    right:-5px!important;bottom:-4px!important;
+    width:15px!important;height:15px!important;font-size:5px!important;
+  }
+  .site>.top-trust-bar .top-trust-copy{gap:2px!important}
+  .site>.top-trust-bar .top-trust-copy em{font-size:5.2px!important;line-height:1.1!important}
+  .site>.top-trust-bar .top-trust-copy b{font-size:7.2px!important;line-height:1.15!important}
+  .site>.top-trust-bar .top-trust-copy small{font-size:6.7px!important;line-height:1.12!important}
+
+  .site main>.hero.hero-product-led.hero-carousel{
+    height:420px!important;
+    min-height:420px!important;
+    max-height:420px!important;
+    margin:0 0 4px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-visual{
+    height:286px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-shade{
+    background:linear-gradient(180deg,
+      rgba(5,27,20,0) 0%,
+      rgba(5,27,20,.03) 47%,
+      rgba(5,27,20,.40) 57%,
+      rgba(11,48,37,.94) 66%,
+      #0b3025 76%,
+      #0b3025 100%)!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{
+    top:268px!important;
+    bottom:auto!important;
+    left:16px!important;right:16px!important;
+    transform:none!important;
+    width:auto!important;max-width:none!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-content h1{
+    font-size:clamp(30px,8.2vw,38px)!important;
+    line-height:1.02!important;
+    margin:8px 0 7px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-content p{
+    max-width:100%!important;
+    font-size:11.5px!important;
+    line-height:1.35!important;
+    margin:0!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-carousel-controls{
+    bottom:8px!important;
+  }
+  .site main>.section.products{
+    padding-top:22px!important;
+  }
+}
+@media(max-width:390px){
+  .site>.top-trust-bar .top-trust-item{
+    min-height:46px!important;height:46px!important;
+    padding:3px 5px!important;gap:5px!important;
+  }
+  .site>.top-trust-bar .top-trust-icon{
+    flex-basis:26px!important;width:26px!important;height:26px!important;
+  }
+  .site>.top-trust-bar .top-trust-icon svg{width:13px!important;height:13px!important}
+  .site>.top-trust-bar .top-trust-copy em{font-size:4.8px!important}
+  .site>.top-trust-bar .top-trust-copy b{font-size:6.8px!important}
+  .site>.top-trust-bar .top-trust-copy small{font-size:6.2px!important}
+  .site main>.hero.hero-product-led.hero-carousel{
+    height:405px!important;min-height:405px!important;max-height:405px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel .hero-visual{height:274px!important}
+  .site main>.hero.hero-product-led.hero-carousel .hero-content{top:256px!important}
+}
