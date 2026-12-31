@@ -1705,3 +1705,116 @@ html,body,#root{max-width:100%;overflow-x:clip}
     animation:none!important;transform:none!important;filter:none!important;
   }
 }
+
+
+/* First-screen vertical rhythm: remove unused masthead bands, keep the logo prominent. */
+.site>.premium-header{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  grid-template-rows:92px!important;
+  min-height:92px!important;
+  height:auto!important;
+  padding:6px clamp(18px,4vw,56px)!important;
+  align-items:center!important;
+  align-content:center!important;
+  row-gap:0!important;
+  column-gap:clamp(12px,2vw,28px)!important;
+}
+.site>.premium-header>.brand{
+  grid-column:1!important;
+  grid-row:1!important;
+  justify-self:start!important;
+  align-self:center!important;
+}
+.site>.premium-header>.nav{
+  grid-column:2!important;
+  grid-row:1!important;
+  align-self:center!important;
+  justify-self:center!important;
+  min-height:0!important;
+  border-top:0!important;
+}
+.site>.premium-header>.actions{
+  grid-column:3!important;
+  grid-row:1!important;
+  justify-self:end!important;
+  align-self:center!important;
+  position:static!important;
+}
+.site>.top-trust-bar{
+  margin-top:0!important;
+  padding-top:10px!important;
+  padding-bottom:10px!important;
+}
+.site main>.hero.hero-product-led.hero-carousel{
+  margin-top:0!important;
+  margin-bottom:12px!important;
+}
+.site main>.products.section{
+  padding-top:34px!important;
+}
+@media(max-width:767px){
+  .site>.premium-header{
+    display:flex!important;
+    justify-content:space-between!important;
+    align-items:center!important;
+    min-height:80px!important;
+    height:80px!important;
+    padding:6px 14px!important;
+    column-gap:10px!important;
+  }
+  .site>.premium-header>.brand{
+    grid-column:auto!important;
+    grid-row:auto!important;
+    max-width:calc(100% - 130px)!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    align-self:center!important;
+  }
+  .site>.premium-header>.nav{display:none!important}
+  .site>.premium-header>.actions{
+    display:flex!important;
+    position:static!important;
+    flex:0 0 auto!important;
+    align-self:center!important;
+    margin:0!important;
+  }
+  .site>.top-trust-bar{
+    padding-top:8px!important;
+    padding-bottom:8px!important;
+  }
+  .site main>.hero.hero-product-led.hero-carousel{
+    margin-top:0!important;
+    margin-bottom:8px!important;
+  }
+  .site main>.products.section{
+    padding-top:28px!important;
+  }
+}
+@media(max-width:390px){
+  .site>.premium-header{
+    min-height:76px!important;
+    height:76px!important;
+    padding:5px 10px!important;
+  }
+  .site>.premium-header>.brand{max-width:calc(100% - 122px)!important}
+}
+@media(min-width:768px) and (max-width:1050px){
+  .site>.premium-header{
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+    grid-template-rows:86px!important;
+    min-height:86px!important;
+    padding:6px 20px!important;
+  }
+  .site>.premium-header>.brand{max-width:none!important}
+  .site>.premium-header .brand-emblem{width:64px!important;height:64px!important;flex-basis:64px!important}
+  .site>.premium-header .brand-name{font-size:22px!important}
+}
+@media(min-width:1200px){
+  .site>.premium-header{
+    grid-template-rows:104px!important;
+    min-height:104px!important;
+    padding-top:5px!important;
+    padding-bottom:5px!important;
+  }
+}
