@@ -1584,7 +1584,7 @@ html,body,#root{max-width:100%;overflow-x:clip}
 }
 
 
-/* RAIFAORA wordmark — per-character entrance, complete within two seconds. */
+/* RAIFAORA wordmark — explicit browser-safe staggered letter reveal. */
 .site>.premium-header .brand-name{
   display:flex!important;
   flex-direction:column!important;
@@ -1613,9 +1613,20 @@ html,body,#root{max-width:100%;overflow-x:clip}
 .site>.premium-header .brand-name-letter{
   display:inline-block!important;
   opacity:0!important;
-  transform:translateY(.22em)!important;
-  animation:raifaora-letter-in .34s cubic-bezier(.2,.72,.25,1) calc(var(--letter-index)*.21s) both!important;
+  transform:translateY(7px)!important;
+  animation-name:raifaora-letter-in!important;
+  animation-duration:.34s!important;
+  animation-timing-function:cubic-bezier(.2,.72,.25,1)!important;
+  animation-fill-mode:forwards!important;
 }
+.site>.premium-header .brand-name-letter:nth-child(1){animation-delay:0s!important}
+.site>.premium-header .brand-name-letter:nth-child(2){animation-delay:.21s!important}
+.site>.premium-header .brand-name-letter:nth-child(3){animation-delay:.42s!important}
+.site>.premium-header .brand-name-letter:nth-child(4){animation-delay:.63s!important}
+.site>.premium-header .brand-name-letter:nth-child(5){animation-delay:.84s!important}
+.site>.premium-header .brand-name-letter:nth-child(6){animation-delay:1.05s!important}
+.site>.premium-header .brand-name-letter:nth-child(7){animation-delay:1.26s!important}
+.site>.premium-header .brand-name-letter:nth-child(8){animation-delay:1.47s!important}
 .site>.premium-header .brand-name:after{
   display:block!important;
   width:clamp(46px,5.2vw,76px)!important;
@@ -1625,7 +1636,7 @@ html,body,#root{max-width:100%;overflow-x:clip}
   box-shadow:0 1px 7px rgba(221,190,111,.22)!important;
   transform:scaleX(0)!important;
   transform-origin:left center!important;
-  animation:raifaora-underline-in .42s ease-out 1.82s both!important;
+  animation:raifaora-underline-in .42s ease-out 1.82s forwards!important;
 }
 .site>.premium-header .brand-name small{
   color:#d9c99f!important;
@@ -1633,7 +1644,7 @@ html,body,#root{max-width:100%;overflow-x:clip}
   font-weight:600!important;
 }
 @keyframes raifaora-letter-in{
-  from{opacity:0;transform:translateY(.22em)}
+  from{opacity:0;transform:translateY(7px)}
   to{opacity:1;transform:translateY(0)}
 }
 @keyframes raifaora-wordmark-sheen{
