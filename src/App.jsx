@@ -393,7 +393,7 @@ function App() {
         const [categoryResponse,slideResponse,settingsResponse]=await Promise.all([
           fetch(supabaseUrl+'/rest/v1/categories?select=slug,name,display_name,name_bn,description,description_bn,image_url,image_alt,sort_order&active=eq.true&order=sort_order.asc',{headers:supabaseHeaders}),
           fetch(supabaseUrl+'/rest/v1/homepage_slides?select=slug,category_slug,title,title_bn,description,description_bn,image_url,image_alt,image_position,sort_order&active=eq.true&order=sort_order.asc',{headers:supabaseHeaders}),
-          fetch(supabaseUrl+'/rest/v1/store_settings?select=store_name,tagline,tagline_bn,support_phone,whatsapp_number,delivery_settings,public_payment_settings,maintenance_mode&singleton=eq.true&limit=1',{headers:supabaseHeaders})
+          fetch(supabaseUrl+'/rest/v1/store_settings?select=store_name,tagline,tagline_bn,support_phone,whatsapp_number,delivery_settings,maintenance_mode&singleton=eq.true&limit=1',{headers:supabaseHeaders})
         ]);
         if(!categoryResponse.ok||!slideResponse.ok)throw new Error('Managed store content is not available yet');
         const [categoryRows,slideRows]=await Promise.all([categoryResponse.json(),slideResponse.json()]);
