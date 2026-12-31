@@ -1584,7 +1584,7 @@ html,body,#root{max-width:100%;overflow-x:clip}
 }
 
 
-/* RAIFAORA responsive wordmark — visible per-letter entrance and balanced sizing. */
+/* RAIFAORA responsive wordmark — visible fallback plus staggered motion. */
 .site>.premium-header{
   min-height:104px!important;
   height:auto!important;
@@ -1605,9 +1605,7 @@ html,body,#root{max-width:100%;overflow-x:clip}
   flex:0 0 clamp(58px,6.2vw,82px)!important;
 }
 .site>.premium-header .brand-monogram{
-  width:100%!important;
-  height:100%!important;
-  object-fit:contain!important;
+  width:100%!important;height:100%!important;object-fit:contain!important;
 }
 .site>.premium-header .brand-name{
   display:flex!important;
@@ -1628,24 +1626,27 @@ html,body,#root{max-width:100%;overflow-x:clip}
   max-width:100%!important;
   white-space:nowrap!important;
   overflow:visible!important;
-  color:transparent!important;
+  color:#f5e8c7!important;
   background:linear-gradient(100deg,#fff9e8 0%,#e9d39b 38%,#fffdf5 68%,#d8bd78 100%)!important;
   background-size:220% 100%!important;
   background-position:100% 50%!important;
-  background-clip:text!important;
-  -webkit-background-clip:text!important;
-  -webkit-text-fill-color:transparent!important;
-  clip-path:none!important;
   animation:raifaora-wordmark-sheen 1.25s ease-out 1.95s both!important;
+}
+@supports (-webkit-background-clip:text){
+  .site>.premium-header .brand-name-text{
+    background-clip:text!important;
+    -webkit-background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;
+  }
 }
 .site>.premium-header .brand-name-letter{
   display:inline-block!important;
-  opacity:0!important;
-  visibility:hidden!important;
-  transform:translate3d(0,10px,0) scale(.94)!important;
-  filter:blur(4px)!important;
-  animation:raifaora-letter-in .42s cubic-bezier(.2,.72,.25,1) forwards!important;
-  will-change:opacity,transform,filter;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:translate3d(0,0,0)!important;
+  filter:none!important;
+  animation:raifaora-letter-rise .42s cubic-bezier(.2,.72,.25,1) both!important;
+  will-change:transform,filter;
 }
 .site>.premium-header .brand-name-letter:nth-child(1){animation-delay:0s!important}
 .site>.premium-header .brand-name-letter:nth-child(2){animation-delay:.23s!important}
@@ -1662,9 +1663,9 @@ html,body,#root{max-width:100%;overflow-x:clip}
   margin-top:0!important;
   background:linear-gradient(90deg,#9d7b3c 0%,#f0d998 45%,rgba(240,217,152,0) 100%)!important;
   box-shadow:0 1px 7px rgba(221,190,111,.22)!important;
-  transform:scaleX(0)!important;
+  transform:scaleX(1)!important;
   transform-origin:left center!important;
-  animation:raifaora-underline-in .42s ease-out 2.02s forwards!important;
+  animation:raifaora-underline-in .42s ease-out 2.02s both!important;
 }
 .site>.premium-header .brand-name small{
   color:#d9c99f!important;
@@ -1674,72 +1675,39 @@ html,body,#root{max-width:100%;overflow-x:clip}
   line-height:1.35!important;
 }
 .site>.premium-header>.actions{flex:0 0 auto!important}
-@keyframes raifaora-letter-in{
-  0%{opacity:0;visibility:hidden;transform:translate3d(0,10px,0) scale(.94);filter:blur(4px)}
-  1%{visibility:visible}
-  100%{opacity:1;visibility:visible;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+@keyframes raifaora-letter-rise{
+  from{transform:translate3d(0,10px,0) scale(.94);filter:blur(4px)}
+  to{transform:translate3d(0,0,0) scale(1);filter:blur(0)}
 }
 @keyframes raifaora-wordmark-sheen{
   from{background-position:100% 50%}
   to{background-position:0% 50%}
 }
 @keyframes raifaora-underline-in{
-  from{transform:scaleX(0)}
+  from{transform:scaleX(.08)}
   to{transform:scaleX(1)}
 }
 @media(max-width:900px){
-  .site>.premium-header{
-    min-height:88px!important;
-    padding:10px 20px!important;
-  }
+  .site>.premium-header{min-height:88px!important;padding:10px 20px!important}
   .site>.premium-header>.brand{max-width:calc(100% - 158px)!important}
-  .site>.premium-header .brand-emblem{
-    width:58px!important;height:58px!important;flex-basis:58px!important;
-  }
-  .site>.premium-header .brand-name{
-    font-size:20px!important;letter-spacing:2.3px!important;
-  }
+  .site>.premium-header .brand-emblem{width:58px!important;height:58px!important;flex-basis:58px!important}
+  .site>.premium-header .brand-name{font-size:20px!important;letter-spacing:2.3px!important}
 }
 @media(max-width:640px){
-  .site>.premium-header{
-    min-height:86px!important;
-    padding:10px 16px!important;
-    column-gap:10px!important;
-  }
-  .site>.premium-header>.brand{
-    max-width:calc(100% - 132px)!important;
-    gap:11px!important;
-  }
-  .site>.premium-header .brand-emblem{
-    width:55px!important;height:55px!important;flex-basis:55px!important;
-  }
-  .site>.premium-header .brand-name{
-    font-size:18px!important;
-    letter-spacing:2px!important;
-    gap:5px!important;
-  }
-  .site>.premium-header .brand-name small{
-    font-size:6.1px!important;
-    letter-spacing:.65px!important;
-  }
+  .site>.premium-header{min-height:86px!important;padding:10px 16px!important;column-gap:10px!important}
+  .site>.premium-header>.brand{max-width:calc(100% - 132px)!important;gap:11px!important}
+  .site>.premium-header .brand-emblem{width:55px!important;height:55px!important;flex-basis:55px!important}
+  .site>.premium-header .brand-name{font-size:18px!important;letter-spacing:2px!important;gap:5px!important}
+  .site>.premium-header .brand-name small{font-size:6.1px!important;letter-spacing:.65px!important}
   .site>.premium-header .brand-name:after{width:54px!important}
   .site>.premium-header>.actions{gap:7px!important}
 }
 @media(max-width:390px){
   .site>.premium-header{padding-inline:10px!important}
-  .site>.premium-header>.brand{
-    max-width:calc(100% - 124px)!important;
-    gap:8px!important;
-  }
-  .site>.premium-header .brand-emblem{
-    width:49px!important;height:49px!important;flex-basis:49px!important;
-  }
-  .site>.premium-header .brand-name{
-    font-size:15.5px!important;letter-spacing:1.45px!important;
-  }
-  .site>.premium-header .brand-name small{
-    font-size:5.1px!important;letter-spacing:.45px!important;
-  }
+  .site>.premium-header>.brand{max-width:calc(100% - 124px)!important;gap:8px!important}
+  .site>.premium-header .brand-emblem{width:49px!important;height:49px!important;flex-basis:49px!important}
+  .site>.premium-header .brand-name{font-size:15.5px!important;letter-spacing:1.45px!important}
+  .site>.premium-header .brand-name small{font-size:5.1px!important;letter-spacing:.45px!important}
   .site>.premium-header .language-switch{min-width:72px!important}
   .site>.premium-header .wishlist-action{width:32px!important;min-width:32px!important;height:32px!important}
 }
