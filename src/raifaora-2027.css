@@ -1869,3 +1869,22 @@ html,body,#root{max-width:100%;overflow-x:clip}
   .site>.top-trust-bar .top-trust-copy b{font-size:7px!important}
   .site>.top-trust-bar .top-trust-copy small{font-size:6.5px!important}
 }
+
+
+/* Mobile brand identity: slightly larger emblem and wordmark without growing header height. */
+@media(max-width:767px){
+  .site>.premium-header .brand-emblem{
+    width:68px!important;height:68px!important;flex-basis:68px!important;
+  }
+  .site>.premium-header .brand-name{
+    font-size:22px!important;letter-spacing:2.25px!important;
+  }
+}
+@media(max-width:390px){
+  .site>.premium-header .brand-emblem{
+    width:59px!important;height:59px!important;flex-basis:59px!important;
+  }
+  .site>.premium-header .brand-name{
+    font-size:18.5px!important;letter-spacing:1.6px!important;
+  }
+}
