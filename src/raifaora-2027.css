@@ -1584,100 +1584,81 @@ html,body,#root{max-width:100%;overflow-x:clip}
 }
 
 
-/* RAIFAORA responsive wordmark — visible fallback plus staggered motion. */
+/* RAIFAORA responsive identity — replayable 3-second logo entrance. */
 .site>.premium-header{
-  min-height:104px!important;
+  min-height:110px!important;
   height:auto!important;
-  padding:12px clamp(18px,4vw,56px)!important;
+  padding:13px clamp(18px,4vw,56px)!important;
   column-gap:clamp(12px,2vw,28px)!important;
 }
 .site>.premium-header>.brand{
-  display:flex!important;
-  flex:1 1 auto!important;
-  min-width:0!important;
-  max-width:calc(100% - 190px)!important;
-  align-items:center!important;
-  gap:clamp(12px,1.6vw,22px)!important;
+  display:flex!important;flex:1 1 auto!important;min-width:0!important;
+  max-width:calc(100% - 190px)!important;align-items:center!important;
+  gap:clamp(13px,1.7vw,24px)!important;
 }
 .site>.premium-header .brand-emblem{
-  width:clamp(58px,6.2vw,82px)!important;
-  height:clamp(58px,6.2vw,82px)!important;
-  flex:0 0 clamp(58px,6.2vw,82px)!important;
+  width:clamp(64px,6.8vw,92px)!important;
+  height:clamp(64px,6.8vw,92px)!important;
+  flex:0 0 clamp(64px,6.8vw,92px)!important;
 }
 .site>.premium-header .brand-monogram{
   width:100%!important;height:100%!important;object-fit:contain!important;
+  animation:raifaora-emblem-arrive .75s cubic-bezier(.2,.72,.25,1) both!important;
 }
 .site>.premium-header .brand-name{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:flex-start!important;
-  gap:7px!important;
-  min-width:0!important;
-  color:#f8f1df!important;
-  font-size:clamp(21px,2vw,28px)!important;
-  line-height:1.12!important;
-  letter-spacing:clamp(2px,.24vw,3.4px)!important;
-  font-weight:700!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  gap:8px!important;min-width:0!important;color:#f8f1df!important;
+  font-size:clamp(23px,2.15vw,31px)!important;line-height:1.12!important;
+  letter-spacing:clamp(2.2px,.27vw,3.8px)!important;font-weight:700!important;
   text-shadow:0 2px 14px rgba(0,0,0,.16)!important;
 }
 .site>.premium-header .brand-name-text{
-  display:inline-flex!important;
-  width:max-content!important;
-  max-width:100%!important;
-  white-space:nowrap!important;
-  overflow:visible!important;
-  color:#f5e8c7!important;
+  display:inline-flex!important;width:max-content!important;max-width:100%!important;
+  white-space:nowrap!important;overflow:visible!important;color:#f5e8c7!important;
   background:linear-gradient(100deg,#fff9e8 0%,#e9d39b 38%,#fffdf5 68%,#d8bd78 100%)!important;
-  background-size:220% 100%!important;
-  background-position:100% 50%!important;
-  animation:raifaora-wordmark-sheen 1.25s ease-out 1.95s both!important;
+  background-size:220% 100%!important;background-position:100% 50%!important;
+  animation:raifaora-wordmark-sheen 1.2s ease-out 2.65s both!important;
 }
 @supports (-webkit-background-clip:text){
   .site>.premium-header .brand-name-text{
-    background-clip:text!important;
-    -webkit-background-clip:text!important;
+    background-clip:text!important;-webkit-background-clip:text!important;
     -webkit-text-fill-color:transparent!important;
   }
 }
 .site>.premium-header .brand-name-letter{
-  display:inline-block!important;
-  opacity:1!important;
-  visibility:visible!important;
-  transform:translate3d(0,0,0)!important;
-  filter:none!important;
-  animation:raifaora-letter-rise .42s cubic-bezier(.2,.72,.25,1) both!important;
+  display:inline-block!important;opacity:1!important;visibility:visible!important;
+  transform:translate3d(0,0,0)!important;filter:none!important;
+  animation:raifaora-letter-rise .48s cubic-bezier(.2,.72,.25,1) both!important;
   will-change:transform,filter;
 }
 .site>.premium-header .brand-name-letter:nth-child(1){animation-delay:0s!important}
-.site>.premium-header .brand-name-letter:nth-child(2){animation-delay:.23s!important}
-.site>.premium-header .brand-name-letter:nth-child(3){animation-delay:.46s!important}
-.site>.premium-header .brand-name-letter:nth-child(4){animation-delay:.69s!important}
-.site>.premium-header .brand-name-letter:nth-child(5){animation-delay:.92s!important}
-.site>.premium-header .brand-name-letter:nth-child(6){animation-delay:1.15s!important}
-.site>.premium-header .brand-name-letter:nth-child(7){animation-delay:1.38s!important}
-.site>.premium-header .brand-name-letter:nth-child(8){animation-delay:1.61s!important}
+.site>.premium-header .brand-name-letter:nth-child(2){animation-delay:.34s!important}
+.site>.premium-header .brand-name-letter:nth-child(3){animation-delay:.68s!important}
+.site>.premium-header .brand-name-letter:nth-child(4){animation-delay:1.02s!important}
+.site>.premium-header .brand-name-letter:nth-child(5){animation-delay:1.36s!important}
+.site>.premium-header .brand-name-letter:nth-child(6){animation-delay:1.70s!important}
+.site>.premium-header .brand-name-letter:nth-child(7){animation-delay:2.04s!important}
+.site>.premium-header .brand-name-letter:nth-child(8){animation-delay:2.38s!important}
 .site>.premium-header .brand-name:after{
-  display:block!important;
-  width:clamp(58px,6vw,84px)!important;
-  height:2px!important;
+  display:block!important;width:clamp(64px,6.5vw,92px)!important;height:2px!important;
   margin-top:0!important;
   background:linear-gradient(90deg,#9d7b3c 0%,#f0d998 45%,rgba(240,217,152,0) 100%)!important;
   box-shadow:0 1px 7px rgba(221,190,111,.22)!important;
-  transform:scaleX(1)!important;
-  transform-origin:left center!important;
-  animation:raifaora-underline-in .42s ease-out 2.02s both!important;
+  transform:scaleX(1)!important;transform-origin:left center!important;
+  animation:raifaora-underline-in .45s ease-out 2.65s both!important;
 }
 .site>.premium-header .brand-name small{
-  color:#d9c99f!important;
-  font-size:clamp(6px,.62vw,8px)!important;
-  letter-spacing:clamp(.65px,.1vw,1.25px)!important;
-  font-weight:600!important;
-  line-height:1.35!important;
+  color:#d9c99f!important;font-size:clamp(6.3px,.65vw,8.5px)!important;
+  letter-spacing:clamp(.7px,.11vw,1.35px)!important;font-weight:600!important;line-height:1.35!important;
 }
 .site>.premium-header>.actions{flex:0 0 auto!important}
+@keyframes raifaora-emblem-arrive{
+  from{opacity:.65;transform:translateY(9px) scale(.94);filter:blur(3px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
 @keyframes raifaora-letter-rise{
-  from{transform:translate3d(0,10px,0) scale(.94);filter:blur(4px)}
-  to{transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+  0%{transform:translate3d(0,15px,0) scale(.92);filter:blur(5px)}
+  100%{transform:translate3d(0,0,0) scale(1);filter:blur(0)}
 }
 @keyframes raifaora-wordmark-sheen{
   from{background-position:100% 50%}
@@ -1688,31 +1669,39 @@ html,body,#root{max-width:100%;overflow-x:clip}
   to{transform:scaleX(1)}
 }
 @media(max-width:900px){
-  .site>.premium-header{min-height:88px!important;padding:10px 20px!important}
+  .site>.premium-header{min-height:94px!important;padding:11px 20px!important}
   .site>.premium-header>.brand{max-width:calc(100% - 158px)!important}
-  .site>.premium-header .brand-emblem{width:58px!important;height:58px!important;flex-basis:58px!important}
-  .site>.premium-header .brand-name{font-size:20px!important;letter-spacing:2.3px!important}
+  .site>.premium-header .brand-emblem{width:64px!important;height:64px!important;flex-basis:64px!important}
+  .site>.premium-header .brand-name{font-size:22px!important;letter-spacing:2.5px!important}
 }
 @media(max-width:640px){
-  .site>.premium-header{min-height:86px!important;padding:10px 16px!important;column-gap:10px!important}
+  .site>.premium-header{min-height:92px!important;padding:11px 16px!important;column-gap:10px!important}
   .site>.premium-header>.brand{max-width:calc(100% - 132px)!important;gap:11px!important}
-  .site>.premium-header .brand-emblem{width:55px!important;height:55px!important;flex-basis:55px!important}
-  .site>.premium-header .brand-name{font-size:18px!important;letter-spacing:2px!important;gap:5px!important}
-  .site>.premium-header .brand-name small{font-size:6.1px!important;letter-spacing:.65px!important}
-  .site>.premium-header .brand-name:after{width:54px!important}
+  .site>.premium-header .brand-emblem{width:62px!important;height:62px!important;flex-basis:62px!important}
+  .site>.premium-header .brand-name{font-size:20px!important;letter-spacing:2.15px!important;gap:6px!important}
+  .site>.premium-header .brand-name small{font-size:6.3px!important;letter-spacing:.68px!important}
+  .site>.premium-header .brand-name:after{width:60px!important}
   .site>.premium-header>.actions{gap:7px!important}
 }
 @media(max-width:390px){
   .site>.premium-header{padding-inline:10px!important}
   .site>.premium-header>.brand{max-width:calc(100% - 124px)!important;gap:8px!important}
-  .site>.premium-header .brand-emblem{width:49px!important;height:49px!important;flex-basis:49px!important}
-  .site>.premium-header .brand-name{font-size:15.5px!important;letter-spacing:1.45px!important}
-  .site>.premium-header .brand-name small{font-size:5.1px!important;letter-spacing:.45px!important}
+  .site>.premium-header .brand-emblem{width:54px!important;height:54px!important;flex-basis:54px!important}
+  .site>.premium-header .brand-name{font-size:17px!important;letter-spacing:1.55px!important}
+  .site>.premium-header .brand-name small{font-size:5.2px!important;letter-spacing:.48px!important}
   .site>.premium-header .language-switch{min-width:72px!important}
   .site>.premium-header .wishlist-action{width:32px!important;min-width:32px!important;height:32px!important}
 }
 @media(min-width:1200px){
-  .site>.premium-header{min-height:112px!important}
-  .site>.premium-header .brand-emblem{width:88px!important;height:88px!important;flex-basis:88px!important}
-  .site>.premium-header .brand-name{font-size:29px!important;letter-spacing:3.6px!important}
+  .site>.premium-header{min-height:120px!important}
+  .site>.premium-header .brand-emblem{width:96px!important;height:96px!important;flex-basis:96px!important}
+  .site>.premium-header .brand-name{font-size:32px!important;letter-spacing:4px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .site>.premium-header .brand-monogram,
+  .site>.premium-header .brand-name-letter,
+  .site>.premium-header .brand-name-text,
+  .site>.premium-header .brand-name:after{
+    animation:none!important;transform:none!important;filter:none!important;
+  }
 }
